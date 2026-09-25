@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\title{Literature Review Assignment}
+\author{Meghan Herbert}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Google Scholar Profile and Google Alerts}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{Google Scholar Screenshot of profile.png}
+  \caption{My Google Scholar profile.}
+  \label{fig:scholar}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{Google Scholar Alerts.png}
+  \caption{My Google Alerts for monitoring research topics.}
+  \label{fig:alerts}
+\end{figure}
+
+\clearpage
+\section{Journal Comparison}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of the three selected journals. Review-time statistics are for 2025.}
+  \label{tab:journals}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}*{3}{>{\raggedright\arraybackslash}X}@{}}
+    \toprule
+    \textbf{Information} & \textbf{APS} & \textbf{AVS} & \textbf{Optics Express} \\
+    \midrule
+    Full journal name & Physical Review Applied~\cite{apsAbout} & Journal of Vacuum Science \& Technology B: Nanotechnology and Microelectronics~\cite{jvbAbout} & Optics Express~\cite{oeAbout} \\
+    \addlinespace
+    Publisher & American Physical Society (APS)~\cite{apsAbout} & American Vacuum Society (AVS), through AIP Publishing~\cite{jvbAbout} & Optica Publishing Group~\cite{oeAbout} \\
+    \addlinespace
+    Publication frequency & Monthly~\cite{apsHome} & Bimonthly~\cite{jvbIssue} & Biweekly~\cite{oeAbout} \\
+    \addlinespace
+    Approximate articles per issue & 84~\cite{apsAbout,apsHome} & 30--31~\cite{jvbAbout,jvbIssue} & 122~\cite{oeIssue} \\
+    \addlinespace
+    Review time & 56 days~\cite{apsAbout} & 28 days~\cite{jvbAbout} & 32 days~\cite{oeTimes} \\
+    \bottomrule
+  \end{tabularx}
+  \par\smallskip
+  \begin{minipage}{\linewidth}
+    \footnotesize
+    \textit{Note:} The Optics Express count is for one sample issue.
+    Review times refer to first decisions: after peer review (APS),
+    an average (AVS), and a median (Optics Express).
+  \end{minipage}
+\end{table}
+
+\section{Recent Literature and Critical Review Selection}
+Recent research on microelectromechanical systems (MEMS) micromirrors has
+focused on improving optical performance through device architecture, scanning
+methods, and actuator design. Digital micromirror devices (DMDs) use individually
+addressable micromirror arrays to control reflected light, enabling applications
+such as programmable slit selection in astronomical spectroscopy~\cite{article1}.
+In scanning applications, two-axis MEMS mirrors can generate Lissajous patterns
+through sinusoidal actuation at different frequencies. Recent investigations
+have explored phase-shifted scanning trajectories to improve spatial coverage
+and image quality~\cite{article2}. Electrothermal bimorph actuators provide
+another approach to two-dimensional scanning, although mechanical coupling
+between the two axes can introduce distortion. An asymmetric bimorph actuator
+design using mismatched beam lengths has demonstrated reduced cross-axis
+coupling while maintaining resonant operation~\cite{article3}. Together, these
+developments highlight the importance of micromirror architecture, actuator
+geometry, and scanning control in improving MEMS-based optical systems.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

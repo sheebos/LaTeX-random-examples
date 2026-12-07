@@ -1,0 +1,286 @@
+% Compile with pdfLaTeX from this repository's root folder.
+\documentclass[11pt,letterpaper]{article}
+\pdfminorversion=7
+\usepackage[margin=.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,array,tabularx,enumitem,xcolor,graphicx,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\newcount\workcount
+\newcommand{\work}[1]{\par\begingroup\color{black!20}\workcount=0\loop\ifnum\workcount<#1\vspace{.22in}\hrule height.2pt\advance\workcount by1\repeat\endgroup\par}
+\newcommand{\question}[3]{\newpage{\Large\bfseries #1. #2}\par\textbf{#3 points}\par\hrule\vspace{5pt}}
+\newcommand{\partq}[3]{\par\textbf{(#1) [#2 points]} #3\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\SE}{\mathrm{SE}}
+\begin{document}
+{\LARGE\bfseries ENGR-701 Statistics Practice Test}\par
+{\large Homework-style version \quad\textbullet\quad 100 points}
+
+Name: \hrulefill\qquad Date: \rule{1.4in}{.4pt}
+
+\textbf{How to use this test}
+\begin{itemize}[leftmargin=*,itemsep=5pt]
+\item Answer all 12 questions. Questions 1--11 are modeled on the supplied homework and account for \textbf{90 points}; Question 12 adds \textbf{10 points of lecture extensions}.
+\item Try it untimed first, or allow about \textbf{150 minutes} for a full practice attempt. This is a suggested study budget, not an official exam duration or a measured student completion time.
+\item Use a scientific calculator and the lookup page at the end. If you want to rehearse with your statistics cheat sheet, keep it available. Keep the separate worked key closed until you finish.
+\item Show formulas, substitutions, units, hypotheses, and conclusions. Give a table-based bound when an exact $p$-value is unavailable. Reasonable rounding is accepted; retain extra digits until the end. Round required sample sizes upward.
+\item Choose the direction of a hypothesis test from the question, before using the observed result. A failure to reject does not establish equality or prove the null hypothesis.
+\item For Welch's approximate df, use the next lower integer row supplied in the table. Use that row consistently for the CI, decision, and probability bound.
+\item Use the provided writing space or extra paper labeled with the question number. Drawings need clear axes, units, and a caption where requested.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{clrc}
+Question & Topic & Points & Your score\\\hline
+1 & Correlation and random processes & 6 & \rule{.45in}{.3pt}\\
+2 & Why sample variance uses $n-1$ & 6 & \rule{.45in}{.3pt}\\
+3 & Read and question a box plot & 8 & \rule{.45in}{.3pt}\\
+4 & Confidence intervals and sample size & 9 & \rule{.45in}{.3pt}\\
+5 & Monte Carlo precision and runtime & 7 & \rule{.45in}{.3pt}\\
+6 & One-sided testing, errors, and power & 12 & \rule{.45in}{.3pt}\\
+7 & Two-sided sensor test & 7 & \rule{.45in}{.3pt}\\
+8 & Two known-SD populations and a figure & 9 & \rule{.45in}{.3pt}\\
+9 & Welch versus pooled t tests & 10 & \rule{.45in}{.3pt}\\
+10 & Paired measurements & 8 & \rule{.45in}{.3pt}\\
+11 & One-way ANOVA from observations & 8 & \rule{.45in}{.3pt}\\
+12 & Lecture extensions & 10 & \rule{.45in}{.3pt}\\\hline
+ & Total & 100 & \rule{.45in}{.3pt}
+\end{tabular}
+\end{center}
+
+{\small Original, unofficial practice questions with synthetic data, based on the supplied \textit{Statistics Homework--Solutions} and Oct. 15--29 statistics slides. The worked key includes a question-to-source map. This resource is not a prediction of the instructor's exam.}
+
+\question{1}{Correlation and random processes}{6}
+\partq{a}{2}{Two nonconstant random variables have correlation coefficient $\rho_{X,Y}=-1$. Describe their relationship in one sentence. Does this imply that $Y=-X$?}
+\work{5}
+\partq{b}{3}{For the random process $\{X(t,\omega):t\in I,\omega\in\Omega\}$, identify the object obtained when you (i) fix $t$ and vary $\omega$; (ii) fix $\omega$ and vary $t$; (iii) fix both.}
+\work{8}
+\partq{c}{1}{Under the course's terminology, how does the index set of a finite random vector differ from that of a random process?}
+\work{5}
+
+\question{2}{Why divide by $n-1$?}{6}
+Let $X_1,\ldots,X_n$ be i.i.d. with mean $\mu$, variance $\sigma^2<\infty$, and $n>1$. Define
+\[
+M_n=\frac1n\sum_{i=1}^nX_i,\qquad s^2=\frac1{n-1}\sum_{i=1}^n(X_i-M_n)^2.
+\]
+Show that $s^2$ is unbiased for $\sigma^2$. You may use
+\[
+\sum_{i=1}^n(X_i-M_n)^2=\sum_{i=1}^n(X_i-\mu)^2-n(M_n-\mu)^2,
+\]
+as well as $\E[M_n]=\mu$ and $\Var(M_n)=\sigma^2/n$.
+\partq{a}{4}{Take expectations of the identity and simplify to obtain $\E[s^2]$. Show the steps.}
+\work{12}
+\partq{b}{2}{If the same sum of squared deviations were divided by $n$ instead, what would its expectation be? State the direction of its bias.}
+\work{7}
+
+\question{3}{Read the plot and question the caption}{8}
+Four controllers are each tried on 12 independent tasks. The response is the number of completed steps; zero denotes failure. The figure's caption states: ``Dots show individual trials; boxes show $Q_1$, median, and $Q_3$.'' It does not explain the whiskers.
+\begin{center}
+\includegraphics[width=.93\textwidth]{output/pdf/stats_test_figures/controller_boxplots.pdf}
+\end{center}
+\partq{a}{3}{For B, read $Q_1$ and $Q_3$ from the figure and compute the IQR and Tukey upper fence. Would the highest dot be flagged? Its next-highest observation is 22. Where would a Tukey upper whisker stop?}
+\work{4}
+\partq{b}{2}{What whisker convention does the published figure suggest? Explain why stating the convention matters.}
+\work{3}
+\partq{c}{2}{Does this figure alone settle whether the \emph{population means} of B and C differ? Give a reason and name an appropriate type of follow-up analysis.}
+\work{3}
+\partq{d}{1}{Which controller failed in every trial shown? Does this establish that it will fail on every future task?}
+\work{2}
+
+\question{4}{Confidence and precision for a process mean}{9}
+A stable manufacturing process has known population SD $\sigma=12$ MPa. A random sample of $n=64$ independent Gaussian strength measurements has mean $\bar x=208$ MPa.
+\partq{a}{2}{Identify the population parameter $\theta$, its estimator, and the estimator's standard error. Compute the standard error.}
+\work{4}
+\partq{b}{3}{Compute the 90\%, 95\%, and 99\% confidence intervals for the population mean. Give the margin of error of each and explain the width ordering.}
+\work{7}
+\partq{c}{2}{Write a report sentence for the 95\% result, explaining the meaning of the confidence level. Does this interval contain 95\% of individual measurements?}
+\work{4}
+\partq{d}{2}{How many measurements are needed for a 95\% margin of error of at most 1 MPa? Recalculate if process improvements reduce the known population SD to 8 MPa.}
+\work{5}
+
+\question{5}{Monte Carlo output as a sample}{7}
+A simulation returns deflection $Y_i=g(\mathbf X^{(i)})$ in mm. Runs use i.i.d. input vectors, and outputs have finite variance. The target is $\theta=\E[g(\mathbf X)]$. From 900 runs, $\bar y=7.60$ mm and the sample SD is $s_Y=2.40$ mm. These runs took 3 minutes.
+\partq{a}{2}{Write an estimator for $\theta$. Explain why it is unbiased, and name the theorem supporting an approximately normal confidence interval for many runs.}
+\work{6}
+\partq{b}{2}{Use the course's large-sample normal method to compute the estimated standard error and a 95\% CI for $\theta$.}
+\work{6}
+\partq{c}{3}{Treat 2.40 mm as a pilot SD. Estimate the total number of runs required for a 95\% margin of error of at most 0.05 mm. Assuming runtime is proportional to run count, estimate both total runtime and additional runtime after the pilot. Explain why the run requirement is an estimate.}
+\work{8}
+
+\question{6}{Detect a shortfall, then assess power}{12}
+A supplier claims that a component's population mean lifetime is at least 1000 hours. The buyer is concerned only about a lower mean. The known population SD is 80 hours. The buyer planned a test with $\alpha=.05$, then sampled 64 independent Gaussian lifetimes and observed $\bar x=982$ hours.
+\partq{a}{2}{Define the parameter, state $H_0$ and $H_1$, and justify the tail direction.}
+\work{3}
+\partq{b}{3}{Compute SE, $z_{\rm obs}$, the $p$-value, and the decision at $.05$. Would this sample reject at $.01$?}
+\work{4}
+\partq{c}{2}{For the original $.05$ test, express the rejection region as a cutoff for $\bar x$. Describe a Type I error and its probability when $\mu=1000$.}
+\work{4}
+\partq{d}{3}{Suppose the true mean is 970 hours. Describe a Type II error, then calculate $\beta$ and power for the original $.05$ test. Use the supplied normal-table entries to bound or interpolate the result.}
+\work{5}
+\partq{e}{2}{For a separately planned $.01$ test with the same $n$, find the new cutoff, $\beta$, and power at $\mu=970$. How did the two error probabilities change? What would increasing $n$ do to power at a fixed $\alpha$ and fixed shortfall?}
+\work{4}
+
+\question{7}{A two-sided calibration check}{7}
+A pressure sensor is tested at a reference pressure of 50 kPa. Its known population SD is 2 kPa. From 25 independent Gaussian readings, $\bar x=50.8$ kPa. A mean error in either direction matters; $\alpha=.05$ was chosen in advance.
+\partq{a}{1}{Define the population parameter and state the hypotheses.}
+\work{4}
+\partq{b}{2}{Compute the standard error and observed $z$. Write the $p$-value as the \emph{sum of two tail probabilities}, then calculate it.}
+\work{6}
+\partq{c}{2}{State the decision and explain what the $p$-value means in this calibration study.}
+\work{5}
+\partq{d}{2}{Compute a 95\% CI for the population mean and use it to check your test decision. Can you change to a one-sided test after seeing the positive sample error? Explain.}
+\work{6}
+
+\question{8}{Two populations with known SDs}{9}
+Independent random samples of 25 components from each coating are tested. Lifetimes are Gaussian. The population SDs are known:
+\begin{center}
+\begin{tabular}{lrrr}
+Coating & $n$ & Sample mean (h) & Known population SD (h)\\\hline
+Standard & 25 & 80 & 12\\
+New & 25 & 92 & 16
+\end{tabular}
+\end{center}
+\partq{a}{3}{For $\Delta=\mu_N-\mu_S$, state the two-sided hypotheses. Give the mean and variance of $D=\bar X_N-\bar X_S$ under $H_0$, justify the variance, and identify the null distribution of $D/\SE_D$.}
+\work{4}
+\partq{b}{3}{Compute $\SE_D$, observed $z$, and two-sided $p$. Decide at $.05$, and compute a 95\% CI for $\Delta$.}
+\work{4}
+\begin{center}
+\includegraphics[width=.70\textwidth]{output/pdf/stats_test_figures/coating_means.pdf}
+\end{center}
+\partq{c}{2}{The figure shows the sample means and $\pm1$ \emph{population SD}. Add a bracket with the $p$-value (three decimals). Write a caption stating $n$, the whisker meaning, the test, and the result.}
+\work{2}
+\partq{d}{1}{The SD whiskers overlap. Does that contradict a statistically significant test result? Explain.}
+\work{2}
+
+\question{9}{Welch and pooled analyses}{10}
+Independent random samples from two suppliers give the following strength summaries. Assume Gaussian populations with unknown SDs; equal population variances are not assumed.
+\begin{center}
+\begin{tabular}{lrrr}
+Supplier & $n$ & Sample mean (MPa) & Sample SD (MPa)\\\hline
+A & 8 & 107 & 4\\
+B & 12 & 100 & 10
+\end{tabular}
+\end{center}
+Use $H_0:\mu_A-\mu_B=0$ versus $H_1:\mu_A-\mu_B\ne0$ and $\alpha=.05$.
+\partq{a}{1}{Which test is the default, and why is this not a paired design?}
+\work{3}
+\partq{b}{4}{Perform Welch's test: compute SE, $t_W$, approximate df, the table row used, and a 95\% CI for $\mu_A-\mu_B$. State the critical value, decision, and table-based $p$ bound.}
+\work{8}
+\partq{c}{3}{For comparison, impose equal variances and perform the pooled test: compute pooled variance $s_p^2$, SE, $t_P$, df, the critical value, decision, and a table-based $p$ bound.}
+\work{6}
+\partq{d}{2}{Do the decisions differ? Which analysis would you report as primary here, and why? Does a difference between sample SDs alone prove unequal population variances?}
+\work{4}
+
+\question{10}{Paired measurements on matched units}{8}
+Six bars are each split into two halves. Each pair receives treatments A and B with left/right allocation randomized. Corrosion depths are measured in $\mu$m. Different bars are independent; assume Gaussian within-bar differences.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+Bar & 1 & 2 & 3 & 4 & 5 & 6\\\hline
+A & 11 & 14 & 10 & 17 & 15 & 18\\
+B & 10 & 12 & 10 & 14 & 13 & 14
+\end{tabular}
+\end{center}
+\partq{a}{2}{Explain the pairing. Define $D=A-B$, the population parameter, and the two-sided hypotheses.}
+\work{4}
+\partq{b}{3}{Compute all differences, their sample mean and unbiased sample variance, SE, observed $t$, and df.}
+\work{8}
+\partq{c}{3}{At $.05$, state the critical value, decision, a table-based two-sided $p$ bound, and a 95\% CI for the population mean difference. Interpret the sign in terms of corrosion protection.}
+\work{8}
+
+\question{11}{One-way ANOVA from raw observations}{8}
+Three treatments are applied to independent specimens. The response is strength (MPa). Assume the model $Y_{ij}=\mu_i+\varepsilon_{ij}$, where errors are i.i.d. $N(0,\sigma^2)$.
+\begin{center}
+\begin{tabular}{lrl}
+Treatment & $n_i$ & Observations (MPa)\\\hline
+A & 3 & 8, 10, 12\\
+B & 4 & 10, 12, 14, 12\\
+C & 3 & 14, 16, 18
+\end{tabular}
+\end{center}
+\partq{a}{1}{State $H_0$, $H_1$, $k$, $N$, and the between/within degrees of freedom.}
+\work{3}
+\partq{b}{2}{Compute group means, unbiased group variances, and the sample-size-weighted grand mean.}
+\work{5}
+\partq{c}{3}{Compute $SS_W$, $SS_B$, $MS_W$, $MS_B$, and $F$. Verify that $MS_W$ is a degrees-of-freedom-weighted average of the sample variances. Complete an ANOVA table, including the total SS and total df.}
+\work{8}
+\partq{d}{2}{At $.05$, state the critical value, $p$ bound, and conclusion. Does rejection establish that \emph{every pair} differs? Name a follow-up analysis and the assumptions that support this F test.}
+\work{5}
+
+\question{12}{Lecture extensions}{10}
+\textbf{These questions extend beyond the homework's direct calculations.}
+An inspection has binary variables $X$ (defect indicator) and $Y$ (rework indicator), with joint pmf:
+\begin{center}
+\begin{tabular}{c|cc}
+ & $Y=0$ & $Y=1$\\\hline
+$X=0$ & .50 & .10\\
+$X=1$ & .10 & .30
+\end{tabular}
+\end{center}
+\partq{a}{2}{Compute $P(X=1)$, $P(Y=1)$, and $P(Y=1\mid X=1)$.}
+\work{3}
+\partq{b}{2}{Are $X$ and $Y$ independent? Verify using one joint probability and the product of marginals. If two variables instead have zero covariance, must they be independent?}
+\work{3}
+\partq{c}{2}{Calculate $\E[X]$, $\E[Y]$, $\E[XY]$, and $\operatorname{Cov}(X,Y)$. Interpret its sign.}
+\work{4}
+\partq{d}{2}{For a single Gaussian population with unknown SD, explain why $(\bar X-\mu_0)/(s/\sqrt n)$ has a t rather than an exact standard normal null distribution. Give its df. Is $s$ itself generally unbiased for $\sigma$?}
+\work{4}
+\partq{e}{2}{Distinguish the roles of the LLN and CLT for a large i.i.d. sample with finite variance. Does either theorem require individual observations to become Gaussian as $n$ increases?}
+\work{3}
+
+\newpage
+{\Large\bfseries Lookup page}\par
+All needed distribution values are supplied here. For an exact value not listed, a bound or interpolation is sufficient. Values are rounded.
+
+\textbf{Standard normal left-tail probabilities:} $\Phi(z)=P(Z\le z)$.
+For $z>0$, $\Phi(-z)=1-\Phi(z)$.
+\begin{center}
+\begin{tabular}{cr@{\qquad}cr@{\qquad}cr}
+$z$ & $\Phi(z)$ & $z$ & $\Phi(z)$ & $z$ & $\Phi(z)$\\\hline
+.67 & .7486 & .68 & .7517 & 1.35 & .9115\\
+1.36 & .9131 & 1.80 & .9641 & 2.00 & .9772\\
+3.00 & .9987 & & & &
+\end{tabular}
+\end{center}
+
+\textbf{Normal critical values:} $P(Z>z_q)=q$.
+\begin{center}
+\begin{tabular}{c|rrrrr}
+$q$ & .10 & .05 & .025 & .01 & .005\\\hline
+$z_q$ & 1.282 & 1.645 & 1.960 & 2.326 & 2.576
+\end{tabular}
+\end{center}
+For a lower-tail level-$\alpha$ test, use $-z_\alpha$. For a two-sided level-$\alpha$ test or $(1-\alpha)$ CI, use $z_{\alpha/2}$.
+
+\textbf{Student t critical values:} $P(T_\nu>t_{q,\nu})=q$.
+The headings are \emph{one-tail} probabilities.
+\begin{center}
+\begin{tabular}{c|rrrrr}
+df $\nu$ & $q=.10$ & $.05$ & $.025$ & $.01$ & $.005$\\\hline
+5 & 1.476 & 2.015 & 2.571 & 3.365 & 4.032\\
+15 & 1.341 & 1.753 & 2.131 & 2.602 & 2.947\\
+18 & 1.330 & 1.734 & 2.101 & 2.552 & 2.878
+\end{tabular}
+\end{center}
+For Welch's df between available integers, use the next lower integer row. For a two-sided test, double the one-tail probability bound. The resulting inference uses this conservative df approximation.
+
+\textbf{F critical values:} $P(F_{d_1,d_2}>F_q)=q$.
+\begin{center}
+\begin{tabular}{cc|rr}
+Numerator df $d_1$ & Denominator df $d_2$ & $q=.05$ & $q=.01$\\\hline
+2 & 7 & 4.737 & 9.547
+\end{tabular}
+\end{center}
+ANOVA uses the upper tail. Do not double the F-tail probability.
+
+\textbf{Tail-convention reminder}
+\[
+\begin{array}{ll}
+\text{Upper-tailed z test:}&p=1-\Phi(z_{\rm obs}),\\[3pt]
+\text{Lower-tailed z test:}&p=\Phi(z_{\rm obs}),\\[3pt]
+\text{Two-sided z test:}&p=\Phi(-|z_{\rm obs}|)+1-\Phi(|z_{\rm obs}|).
+\end{array}
+\]
+For a two-sided normal critical value, the \emph{combined} tail area beyond $\pm z_{\alpha/2}$ is $\alpha$; each tail has area $\alpha/2$.
+\end{document}

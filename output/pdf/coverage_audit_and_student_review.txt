@@ -1,0 +1,195 @@
+ENGR-701 STATISTICS NOTES: COVERAGE AUDIT AND STUDENT REVIEW
+Prepared December 3, 2026. Separate from the physical exam sheet.
+
+Sources reviewed
+
+H = Solutions_Statistics_Homework.pdf, all 23 pages, including questions 1-14
+    and appendices A1-A4. The solutions file contains the questions themselves.
+S = 20261015_to_20261029_Statistics-1.pdf, all 129 PDF pages.
+A = 2026_09_08_2026_09_10_AI_Fluency.pdf, all 30 PDF pages.
+Page references below are PDF page numbers (the statistics slide numbers match).
+Exam details and the additional origin-of-answers disclosure requirement came
+from the user's request, not a separately supplied exam announcement.
+
+Sheet map: Front = PDF page 1; Back = PDF page 2. Section letters A-K appear
+in shaded headings. J spans Front column 2 (p bounds) and Back column 2 (t tables).
+
+Homework coverage
+
+HW | Topic / source pages                  | Included / location | Condensation
+---|---------------------------------------|---------------------|-------------
+1  | Perfect negative correlation; H1      | Yes, Front B        | Formula and one-sentence interpretation; nonzero finite SD condition.
+2  | Processes, fixed t/outcome, index; H1  | Yes, Front D        | All four conceptual cases; no measure-theory derivations.
+3  | Unbiased sample variance proof; H1-2  | Yes, Front B        | Course expansion retained via second moments and E[X_j M_n]; routine repeated algebra condensed.
+4  | Box plots, fences, comparison; H3-4   | Yes, Front C        | Tukey/min-max distinction, fence example, zero runs, uncertainty; original model figures and every model name omitted.
+5  | Mean CI, SE, confidence, n; H5-6      | Yes, Front F        | 95% numerical CI and both n targets; 90/99% intervals obtained with listed critical values rather than separately printed.
+6  | Monte Carlo mean, CLT, n, time; H6-7  | Yes, Front F; B/D   | Unbiasedness, consistency, CI, pilot SD, total runs/time; no code or simulation required.
+7  | Parameters, hypotheses, errors; H7-8 | Yes, Back G/H       | Both water and bearing contexts compressed; general recipe supplies parameter/units and sidedness.
+8  | Lower z test, change alpha; H8-9      | Yes, Back G         | SE, z, both cutoffs/decisions, p added by AI calculation.
+9  | Two-tail z, p interpretation; H9-10  | Yes, Back G; Front E| Tail conversion, decision, contextual p meaning; no software commands.
+10 | Independent known-SD means; H10-12   | Yes, Back G; Front C| Difference variance/SE, z, p, plotting instructions and overlap; finished bar chart omitted in favor of hand-drawing recipe.
+11 | Rejection cutoff, beta, power; H12-14| Yes, Back H         | Both alpha examples, null versus true mean, n/power effect; general lower/two-tail power formulas added as standard extensions.
+12 | Welch versus pooled t; H14-16        | Yes, Back I/J       | Both SE/t/df/decision examples, Welch CI, assumptions, variance ratio, pairing distinction. Table df21 contrasted with exact-df benchmark.
+13 | Paired t and CI; H16-17              | Yes, Back I         | All differences, mean, variance, SE/t/df, CI, decision and benchmark p; no repeated long arithmetic.
+14 | One-way ANOVA; H17-18               | Yes, Back K         | Model, weighted mean, both SS/MS/df, F, decision, follow-up, assumptions, variance weights. Raw data and full arithmetic table omitted.
+A1-4| Normal critical/CDF, t/F values; H19-23| Yes, Front E/J; Back J/K| Actual normal conventions retained; software instructions replaced by generic t/F table instructions and honest p bounds.
+
+Lecture supplements and limitations
+
+S pages | Topic                            | Included / location | Omission or compression
+--------|----------------------------------|---------------------|------------------------
+4-18    | Probability spaces, events, independence, conditioning, pmf/pdf/CDF, joint distributions | Partial, Front D/E; Back G | Event rules and univariate pmf/pdf expectation present; formal sigma-field/measurability definitions, joint CDF formulas omitted for space; marginalization/independence (Front D) and joint expectation sums/integrals (Back G) included.
+19-20   | Random vectors and processes     | Yes, Front D        | Course finite/infinite index convention retained.
+21-27   | Expectation, functions, raw/central moments, covariance, correlation, orthogonality | Yes, Front B; Back G | Univariate and bivariate expectation rules and variance identity included; higher-dimensional extensions condensed.
+28      | Autocorrelation/autocovariance   | Yes, Back G         | Compact R_X, K_X and time-specific variance formulas added with thinner margins; interpretation compressed.
+31-40   | Population/sample, sample mean, LLNs, CLT, unbiased variance | Yes, Front A/B/D/F | Weak/strong LLN distinction and standardized-mean CLT retained; sum-form CLT included in Front D; Taylor-series analogy omitted.
+41-53   | Median/mode, robustness, plots, quantiles, Tukey, misleading summaries | Yes/partial, Front C | Interpolation and interpretation included. Histogram=scanned distribution shape; scatter=relationship; empirical CDF=quantiles. Compact descriptions of those three plots are now included in Front C. Anscombe/Datasaurus examples, physical analogies, remain omitted. Gaussian IQR~1.349 sigma and an interpolation example are now included.
+55-69   | Estimator/estimate, pivot, SE, confidence, sample size, error bars | Yes, Front F; Back G | Computation and interpretation prioritized; normal pivot formula included in Front E; full derivation and repeated illustrations omitted.
+70-72   | Monte Carlo estimation           | Yes, Front F        | Engineering homework example and quarter-circle estimate of pi both included in Front F.
+74-108  | Hypotheses, preregistration, z, p, CI equivalence, errors/power | Yes, Back G/H | Repeated lecture examples condensed into homework examples; practical significance still requires contextual judgement.
+110-114 | t, chi-square construction, asymptotics and validity | Partial, Back I/K | chi-square relation and Gaussian independence noted; Slutsky-based large-sample explanation included in Back J; Slutsky proof and full construction detail condensed; the deck does not teach a t-density derivation or chi-square variance inference.
+115-119 | Welch, pooled, paired and CIs     | Yes, Back I/J       | One-sided critical rules in G; one-sided lower/upper confidence bounds are now included in Back J, with the corresponding critical-value convention.
+121-129 | Multiplicity and ANOVA           | Yes, Back G/K       | Global test and follow-up included; Tukey mentioned, no post-hoc calculations because supplied materials do not teach them.
+A26-29  | Transparency, responsibility, thorough personal review | On-sheet disclosure and separate statement | Concise AI-origin disclosure on back; additional explicit answer-origin requirement comes from user-supplied professor clarification.
+
+No substantive homework topic was dropped to make room for lecture supplements.
+Basic univariate formulas, notation, and procedures are not substitutes for
+practice. The sheet does not attempt unrelated binomial, Poisson, regression,
+proportion tests, nonparametric methods, or variance-CI procedures absent from
+the homework and substantive lecture procedures.
+
+Source corrections and qualifications
+
+1. H19, A1 Operation 2: P(|Z| >= z_(alpha/2)) = alpha/2 is incorrect. Each
+   tail has alpha/2, so both tails total alpha. Front E and Back G use the
+   corrected relationship; A3's ordinary critical values remain usable.
+2. S103 divides variances labeled as variances of SAMPLE MEANS by group n
+   again. Correctly Var(Xbar_1-Xbar_2)=Var(Xbar_1)+Var(Xbar_2)-2Cov(...),
+   or sigma_1^2/n_1+sigma_2^2/n_2 for independent groups with individual-level
+   population variances sigma_i^2. Back G follows H11's correct formula.
+3. H18 mixes rounded sums: 326.00+150.83+62.75 = 539.58, not 539.61.
+   Raw observations give SS_within=539.583333..., MS_within=44.965277...,
+   SS_between=913.75, F=10.1606178, p=0.00261915. Decision unchanged.
+4. S121 uses 1-(1-alpha)^36 for 36 pairwise comparisons. That exact formula
+   requires independent true-null tests; pairwise tests sharing groups are
+   dependent. The stated 0.842 is an independence illustration, not an exact
+   family error probability for that comparison design. The sheet states this.
+5. S122's statement that ANOVA is "unaffected" by sample size/group count is
+   too broad: the nominal global Type I level is controlled under assumptions;
+   df, critical values, power, precision and results depend on the design.
+6. S126 says MS_between > sigma^2 when means differ. The correct guaranteed
+   inequality concerns E[MS_between], not every realized sample MS_between.
+   Its nested weighted-mean summation should use distinct dummy indices.
+7. S41's F(m)=1/2 median characterization applies in the continuous case;
+   generally P(X<=m)>=1/2 and P(X>=m)>=1/2. Sample-median rules on the sheet
+   work without that restriction.
+8. S110 calls the estimate of SD unbiased; the n-1 correction makes the sample
+   VARIANCE unbiased. Its square root need not be unbiased. Front B clarifies.
+9. H10's normal approximation at n=17 is a supplied fact for that exercise,
+   not a universal CLT guarantee. General cautions appear in A and G.
+10. H12's figure caption repeats sigma_S for the New-group SD. The New-group
+    value is sigma_N=25 h. The sheet uses the correct group values.
+11. H7-8 phrases the Type II bearing outcome as accepting a batch. A test's
+    formal decision is failure to reject; acceptance of parts is a separate
+    engineering action and a failure to reject does not establish conformity.
+
+Verification and practical assumptions
+
+- The final source compiles locally using pdfLaTeX. The output has exactly two
+  612 x 792 pt (8.5 x 11 in) pages, portrait, three columns per side.
+- Text size is 8.3 pt with 9.35 pt leading and 0.25 in margins. Headings
+  and key labels use navy, teal, plum, and rust accents with pale tinted panels;
+  body text and equations remain black for grayscale readability. Both pages were
+  rendered and visually inspected. No overfull box warnings remain. This is
+  deliberately dense: make a physical test print to judge your own readability.
+- AI independently recalculated numerical examples: HW5 n=385/171; HW6
+  n=38416/time=92.1984 min; HW8 p=.03593; HW9 p=.02781; HW10 p=.02584;
+  HW11 beta=.13706/.33995; HW12 Welch p=.08975, pooled p=.13113;
+  HW13 p=.00036855; HW14 F=10.16062/p=.00261915. These are AI checks.
+- Normal table rounding and rounded criticals can change the last digits.
+  Keep unrounded arithmetic until the final answer; use table precision on exam.
+- t and F numerical p-values printed as benchmarks are not promises that an
+  exam table can return that many digits. Critical-value decisions and p bounds
+  remain valid manual outputs when table resolution is limited.
+- Missing: individual grading feedback, separate exam notice, exact exam t/F
+  tables, and any policy supplements beyond A and the supplied prompt. No
+  critical homework/lecture/AI slide document was missing or unreadable.
+- Printed computer-generated notes are NOT explicitly authorized by the supplied
+  materials. Confirm that format with the professor before taking this sheet.
+  This is a format uncertainty, not a claim that printed notes are prohibited.
+- Exact t/F table conventions and missing/noninteger-df rules are unknown.
+  Generic instructions are clearly conditional. Check headers and follow exam
+  instructions; do not assume the homework's software reference is an exam aid.
+- Exam details supplied by user: Thursday, Dec. 10, 2026, 8:00-9:15 AM,
+  GLE-1139. One physical page, both sides; scientific calculator and supplied
+  tables; no AI, computers, tablets, smartphones or computational software.
+  These arrangements have not been independently confirmed with the professor.
+- The separate diligence draft implements A27-29 and the user's additional
+  professor clarification. It cannot truthfully be finalized until the student
+  completes the personal-review placeholders.
+
+Recommended student review
+
+[ ] Start with unseen problems: identify target, units, known versus estimated
+    SD, independent versus paired groups, and one versus two tails before math.
+[ ] Rework HW3's unbiasedness proof without notes; explain why X_j and M_n
+    are NOT independent and why E[X_j M_n]=sigma^2/n+mu^2.
+[ ] Read normal tables in both directions; practice negative z, two tails,
+    intervals, and one-sided results in the direction opposite to H1.
+[ ] Rework HW5/6 with the scientific calculator; distinguish SD, SE, variance,
+    margin and full width; round planned sample counts upward and distinguish
+    total runs/time from additional runs/time.
+[ ] State hypotheses and contextual Type I/II errors for HW7-9; explain why
+    failing to reject does not prove equality, compliance or absence of effect.
+[ ] Rework HW10 and sketch its chart by hand: bars, correct SD whiskers,
+    comparison bracket, axes/units, zero baseline, n and test in caption.
+[ ] Practice HW11 by drawing nonrejection under the true alternative; hold
+    null cutoffs fixed while changing the standardizing mean to mu_a.
+[ ] Rework HW12 Welch and pooled SE/df; distinguish why each is permitted.
+    Practice a table-only Welch calculation using lower df and bounded p.
+[ ] Rework HW13 from paired differences, not two independent-group SDs.
+    Count pairs as n; interpret the sign in the chosen subtraction order.
+[ ] Rework HW14 from raw groups, including the weighted grand mean, SS,
+    MS, df and F order. Explain why ANOVA cannot identify the differing pairs.
+[ ] Practice graph interpretation beyond formulas: unstated whisker conventions,
+    skew/outliers, small samples, summary statistics hiding structure, and why
+    apparent separation/overlap is not a formal test.
+[ ] Review omitted lecture supplements if included in the announced scope,
+    particularly joint distributions, fuller process-moment theory, and the chi-square/t
+    construction. Full proof understanding and engineering interpretation will
+    require more practice than can fit on one physical sheet.
+[ ] Personally compare the final sheet against the supplied sources, examine the
+    listed corrections, repeat representative arithmetic/table lookups, check
+    usage rights and misleading statements, and record only actions you did.
+[ ] Complete the diligence statement's origin, review, verification, revision,
+    understanding and responsibility fields; do not sign untrue assurances.
+[ ] Confirm printed notes permission and exact exam tables. Make a grayscale
+    test print; confirm legibility and that all content clears printer margins.
+
+Printing and editing
+
+Print ONLY engr701_statistics_cheat_sheet_color.pdf OR engr701_statistics_cheat_sheet_grayscale.pdf for the allowed physical sheet:
+US Letter, portrait, actual size / 100%, one PDF page per side, duplex,
+flip on LONG EDGE. Do not use booklet or multiple-pages-per-side mode.
+The statement and this audit are separate preparation documents.
+If margins clip on your printer, use a printer with a <=0.25 in imageable margin
+or a very small fit adjustment after checking actual legibility.
+
+Edit engr701_statistics_cheat_sheet.tex; compile with pdfLaTeX. Overleaf: create
+a blank project, upload this standalone .tex, set it as Main document, choose
+pdfLaTeX, and Recompile. No bibliography, images, external files, or XeLaTeX
+setting is needed. Recheck page count after any edit. The source comments mark
+the six columns; keep each below the page height and shorten prose before
+reducing text size. Local build from the repository root:
+
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=output/pdf output/pdf/engr701_statistics_cheat_sheet.tex
+
+Updated editions: consistent mathematical symbol colors in the color PDF; all-black text and gray panels in grayscale. A concise AI-origin disclosure now appears on the back, middle column. The longer separate statement remains an optional detailed review record with unconfirmed student actions marked.
+
+Thinner-margin revision: geometry margins reduced from 0.35 to 0.25 inches, about 4.6% more usable area. Font size remains 8.3 pt. Added operator reminders (Front D), plot selection (Front C), a normal-table interval example (Front E), process moments (Back G), and one-sided confidence bounds (Back J). Both color and grayscale editions remain exactly two pages; all four pages were rendered and inspected.
+
+Disclosure wording updated on the student's confirmation: the sheet identifies AI-generated origin, states that the student reviewed the material for reference use, and commits to no AI use during the exam. This does not claim independent recalculation or unspecified revisions.
+
+Expanded slide coverage revision: added marginalization/independence (Front D), CLT for sums (Front D), Gaussian IQR relationship and a quantile example (Front C), normal pivot (Front E), Monte Carlo pi example (Front F), bivariate expectation (Back G), and Slutsky-based t asymptotics (Back J). Added calculator SS shortcuts and ANOVA expected-MS interpretation in Back K. Standard SS shortcuts are supplemental calculation aids. Tightened equation spacing; font size remains 8.3 pt, leading 9.35 pt, geometry margins 0.25 inches. Both editions verified at two pages and all four rendered pages inspected.
+
+Current slide-gap audit: slide_material_not_on_cheat_sheet.tex and its three-page PDF compare the current sheet against all statistics-slide topics and separately describe AI-Fluency material outside the statistics reference. The on-sheet disclosure now explicitly names Statistics slides (Oct. 15-29, 2026) and Statistics Homework--Solutions.

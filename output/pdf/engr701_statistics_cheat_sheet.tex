@@ -1,0 +1,333 @@
+% Standalone: compile with pdfLaTeX. Print Letter, actual size, duplex long edge.
+% Six explicitly placed columns keep procedures together; each side is one page.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,array,tabularx,xcolor,microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+% Edit these palette values to customize the color theme.
+\definecolor{navy}{HTML}{173E68}
+\definecolor{teal}{HTML}{08685D}
+\definecolor{plum}{HTML}{713B83}
+\definecolor{rust}{HTML}{9B4218}
+\definecolor{ritorange}{HTML}{D65A16}
+\definecolor{sampleblue}{HTML}{2153AC}
+\definecolor{observedgold}{HTML}{936000}
+\definecolor{riskred}{HTML}{A52535}
+\ifdefined\Monochrome
+  \colorlet{navy}{black}\colorlet{teal}{black}\colorlet{plum}{black}
+  \colorlet{rust}{black}\colorlet{ritorange}{black}\colorlet{sampleblue}{black}
+  \colorlet{observedgold}{black}\colorlet{riskred}{black}
+\fi
+\colorlet{sectionaccent}{navy}
+\newcommand{\head}[2][navy]{\par\vspace{3pt}\colorlet{sectionaccent}{#1}\noindent\colorbox{#1!15}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{#1}\bfseries #2}}\par\vspace{1pt}}
+\newcommand{\key}[1]{\textcolor{sectionaccent}{\textbf{#1}}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SE}{\mathrm{SE}}
+\newcommand{\E}{\mathbb E}
+\newsavebox{\columnbox}
+\newcommand{\colstart}{\begin{lrbox}{\columnbox}\begin{minipage}[t]{0.322\textwidth}\setlength{\abovedisplayskip}{1.5pt}\setlength{\belowdisplayskip}{1.5pt}\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}\setlength{\jot}{1pt}\vspace{0pt}}
+\newcommand{\colend}{\end{minipage}\end{lrbox}\typeout{COLUMN HEIGHT: \the\dimexpr\ht\columnbox+\dp\columnbox\relax}\usebox{\columnbox}}
+\newcommand{\banner}[1]{\noindent\textcolor{navy}{\textbf{ENGR-701 Statistics \enspace | \enspace #1}}\hfill\textcolor{rust}{\textbf{Dec. 10, 2026}}\par{\color{ritorange}\hrule}\vspace{3pt}}
+% Color key: population means teal; SD/variance purple; sample counts blue;
+% observed values gold; alpha/beta red. Equations use navy as their base ink.
+\everymath{\color{navy}}
+\everydisplay{\color{navy}}
+\begin{document}
+\fontsize{8.3}{9.35}\selectfont
+\setlength{\jot}{1pt}
+\banner{FRONT: choose, understand, estimate}
+\colstart
+\head[navy]{A. Start here: identify the problem}
+\key{1.} What is asked: describe data, estimate a parameter (CI), test a claim, or find power?
+\key{2.} Identify population, units, sample sizes, means, and whether SDs are \emph{known} or estimated.
+\key{3.} For tests, choose direction and ${\mathcolor{riskred}{\alpha}}$ from the question, before examining results.
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\key{Clue / given} & \key{Method / location}\\\hline
+1 mean; known SD & $z$ CI: F; $z$ test: G\\
+1 mean; sample SD & One-sample $t$: I\\
+2 groups; known SDs & Two-sample $z$: G\\
+2 groups; sample SDs & Welch $t$ default: I\\
+2 groups; equal variances justified & Pooled $t$: I\\
+Matched / same units & Paired $t$: I\\
+3+ groups; one factor & One-way ANOVA: K\\
+Precision / run count & Sample-size rule: F\\
+Errors / power & Errors and power: H\\
+Read / draw a plot & C; never test by overlap\\
+Processes / proofs & B, D
+\end{tabularx}
+\key{Check assumptions:} independent random observations; normal populations for exact small-sample mean methods, or a justified large-sample approximation. ${\mathcolor{sampleblue}{n}}\ge30$ is \emph{not} a guarantee; skewness and outliers matter. Pairing depends on design, not equal sample sizes.
+
+\head[navy]{B. Notation, means, spread [HW 1,3]}
+Population: ${\mathcolor{teal}{\mu}}=\E[X]$ mean; ${\mathcolor{plum}{\sigma}}_X^2$ variance; ${\mathcolor{plum}{\sigma}}_X$ SD. Sample: ${\mathcolor{sampleblue}{n}}$ observations ${\mathcolor{observedgold}{x}}_j$ ($j$ labels the observation); $M_{\mathcolor{sampleblue}{n}}$ random sample-mean estimator, $\bar {\mathcolor{observedgold}{x}}$ its observed value. ${\mathcolor{plum}{s}}=\hat{\mathcolor{plum}{\sigma}}$ sample SD; ${\mathcolor{plum}{s}}^2=\hat{\mathcolor{plum}{\sigma}}^2$ estimates variance. A hat means ``estimate''; a bar means ``average.''
+\[
+\bar {\mathcolor{observedgold}{x}}=\frac{\sum_{j=1}^{\mathcolor{sampleblue}{n}} {\mathcolor{observedgold}{x}}_j}{{\mathcolor{sampleblue}{n}}},\quad
+{\mathcolor{plum}{s}}^2=\frac{\sum_j({\mathcolor{observedgold}{x}}_j-\bar {\mathcolor{observedgold}{x}})^2}{{\mathcolor{sampleblue}{n}}-1}.
+\]
+\key{Calculator:} sum values; divide by ${\mathcolor{sampleblue}{n}}$; subtract mean from each value; square and sum; divide by ${\mathcolor{sampleblue}{n}}-1$; take square root. Shortcut:
+\[{\mathcolor{plum}{s}}^2=\frac{\sum_jx_j^2-(\sum_jx_j)^2/{\mathcolor{sampleblue}{n}}}{{\mathcolor{sampleblue}{n}}-1}.\]
+Retain digits (shortcut can lose accuracy for large, close values). Use calculator \emph{sample} SD, not population SD. SD has original units; variance has squared units.
+
+\key{Expectation / variance rules:} $a,b,c$ constants.
+\[
+\begin{aligned}
+\E[aX+bY+c]&=a\E[X]+b\E[Y]+c,\\
+\Var(X)&=\E[X^2]-\E[X]^2,\\
+\Cov(X,Y)&=\E[XY]-\E[X]\E[Y],\\
+\Var(aX+bY)&=a^2{\mathcolor{plum}{\sigma}}_X^2+b^2{\mathcolor{plum}{\sigma}}_Y^2\\[-2pt]
+ &\quad+2ab\Cov(X,Y).
+\end{aligned}
+\]
+Independence $\Rightarrow\Cov=0$; converse need not hold. \emph{Variances add} for independent differences.
+\head[teal]{D. Random processes [HW 2]}
+$X(\omega)$ assigns a number to each outcome; vector = finite indexed collection. \key{Course process convention:} $X(t,\omega)$ has infinite index set $I$ (discrete or continuous time). Fix $t$: random variable. Fix $\omega$: sample path (function of time). Fix both: number.
+
+\key{LLN vs. CLT:} weak LLN: $P(|M_{\mathcolor{sampleblue}{n}}-{\mathcolor{teal}{\mu}}|<\epsilon)\to1$ for every $\epsilon>0$; strong LLN: $P(\lim M_{\mathcolor{sampleblue}{n}}={\mathcolor{teal}{\mu}})=1$. CLT: $(M_{\mathcolor{sampleblue}{n}}-{\mathcolor{teal}{\mu}})/({\mathcolor{plum}{\sigma}}_X/\sqrt {\mathcolor{sampleblue}{n}})\Rightarrow {\mathcolor{sampleblue}{N}}(0,1)$. LLN gives closeness; CLT gives error shape.
+\key{Operators:} $\sum$ means add; $|u|$ absolute value; $\lfloor h\rfloor$ rounds down.
+
+\key{Joint / marginal:} $p_X({\mathcolor{observedgold}{x}})=\sum_y p_{X,Y}({\mathcolor{observedgold}{x}},y)$; independent variables satisfy $p_{X,Y}=p_Xp_Y$ (likewise densities).
+
+\key{CLT for sums:} $S_{\mathcolor{sampleblue}{n}}=\sum_jX_j$ has mean ${\mathcolor{sampleblue}{n}}{\mathcolor{teal}{\mu}}$, variance ${\mathcolor{sampleblue}{n}}{\mathcolor{plum}{\sigma}}_X^2$; $(S_{\mathcolor{sampleblue}{n}}-{\mathcolor{sampleblue}{n}}{\mathcolor{teal}{\mu}})/({\mathcolor{plum}{\sigma}}_X\sqrt {\mathcolor{sampleblue}{n}})\approx {\mathcolor{sampleblue}{N}}(0,1)$ for large ${\mathcolor{sampleblue}{n}}$ (i.i.d.; finite variance).
+
+\colend\hfill
+\colstart
+\head[navy]{B continued. Unbiasedness and correlation}
+For i.i.d. observations (independent, same distribution), finite mean and variance:
+\[\E[M_{\mathcolor{sampleblue}{n}}]={\mathcolor{teal}{\mu}},\quad\Var(M_{\mathcolor{sampleblue}{n}})={\mathcolor{plum}{\sigma}}_X^2/{\mathcolor{sampleblue}{n}}.\]
+\key{Unbiased} means estimator's expectation equals target, not that every estimate is correct.
+
+\key{HW 3 proof recipe (course expansion):}
+$\E[X_j^2]={\mathcolor{plum}{\sigma}}_X^2+{\mathcolor{teal}{\mu}}^2$;
+$\E[M_{\mathcolor{sampleblue}{n}}^2]={\mathcolor{plum}{\sigma}}_X^2/{\mathcolor{sampleblue}{n}}+{\mathcolor{teal}{\mu}}^2$.
+Independence gives $\E[X_jX_k]={\mathcolor{teal}{\mu}}^2$ for $j\ne k$, hence
+\[\E[X_jM_{\mathcolor{sampleblue}{n}}]={\mathcolor{plum}{\sigma}}_X^2/{\mathcolor{sampleblue}{n}}+{\mathcolor{teal}{\mu}}^2.\]
+Insert into $\E[(X_j-M_{\mathcolor{sampleblue}{n}})^2]$:
+\[\begin{aligned}
+&{\mathcolor{plum}{\sigma}}_X^2+{\mathcolor{teal}{\mu}}^2+({\mathcolor{plum}{\sigma}}_X^2/{\mathcolor{sampleblue}{n}}+{\mathcolor{teal}{\mu}}^2)\\
+&\quad-2({\mathcolor{plum}{\sigma}}_X^2/{\mathcolor{sampleblue}{n}}+{\mathcolor{teal}{\mu}}^2)={\mathcolor{plum}{\sigma}}_X^2(1-1/{\mathcolor{sampleblue}{n}}).
+\end{aligned}\]
+Sum ${\mathcolor{sampleblue}{n}}$ terms, divide by ${\mathcolor{sampleblue}{n}}-1$: $\E[\hat{\mathcolor{plum}{\sigma}}^2]={\mathcolor{plum}{\sigma}}_X^2$.
+Dividing by ${\mathcolor{sampleblue}{n}}$ instead is biased downward. Unbiased variance does \emph{not} imply unbiased SD.
+
+\[\rho_{X,Y}=\frac{\Cov(X,Y)}{{\mathcolor{plum}{\sigma}}_X{\mathcolor{plum}{\sigma}}_Y}\in[-1,1].\]
+Requires positive, finite SDs. $\rho=-1$: $Y=a+bX$ with $b<0$, with probability 1; $\rho=+1$: positive slope. $\rho=0$: no linear association; may still be dependent. Course ``correlation'' $\E[XY]$ differs from normalized coefficient $\rho$. Orthogonal: $\E[XY]=0$.
+
+\head[plum]{C. Read and make figures [HW 4,10]}
+\key{Median:} sort ${\mathcolor{observedgold}{x}}_{(1)}\le\cdots\le {\mathcolor{observedgold}{x}}_{({\mathcolor{sampleblue}{n}})}$; odd ${\mathcolor{sampleblue}{n}}$: position $({\mathcolor{sampleblue}{n}}+1)/2$; even: average positions ${\mathcolor{sampleblue}{n}}/2,{\mathcolor{sampleblue}{n}}/2+1$. Mode: most frequent value / density peak. Mean and SD are sensitive to outliers; median and IQR are more robust.
+
+\key{Quartiles:} $Q_1,Q_2,Q_3$ are 25th, 50th, 75th percentiles; $\mathrm{IQR}=Q_3-Q_1$ (middle 50\%). Course sample interpolation: for fraction $p$, compute $h=1+({\mathcolor{sampleblue}{n}}-1)p$, $k=\lfloor h\rfloor$, $f=h-k$;
+$q_p={\mathcolor{observedgold}{x}}_{(k)}+f[{\mathcolor{observedgold}{x}}_{(k+1)}-{\mathcolor{observedgold}{x}}_{(k)}]$; if $f=0$, use ${\mathcolor{observedgold}{x}}_{(k)}$.
+
+\key{Tukey box plot:} box $Q_1$ to $Q_3$, line median. Fences: $Q_1-1.5\mathrm{IQR}$, $Q_3+1.5\mathrm{IQR}$. Whiskers end at extreme \emph{observed points inside} fences, not at fences. Beyond: potential outliers, not automatic errors. Other plots use min--max or percentile whiskers: read caption!
+
+\key{HW 4:} $Q_1\approx5.5$k, $Q_3\approx18.5$k gives upper fence $38$k; $41$k is flagged by Tukey, even if a min--max whisker reaches it. Compare medians, IQRs, skew, dots, sample sizes. If nonnegative data have $Q_1=0$, roughly a quarter are zero (quantile convention matters). All dots zero: all shown runs failed; no zero dots: no shown failures. Do not extrapolate to all future runs.
+
+\key{Figure checklist:} axes = quantity + units; bars start at 0; state ${\mathcolor{sampleblue}{n}}$ per group and whisker definition; label comparison bracket with $p$ and name test in caption. SD = individual spread; SE = mean uncertainty; CI = parameter uncertainty. Overlap of SD bars or boxes cannot settle significance. A visible gap may reflect a true effect plus noise, or noise alone. Use test / CI for difference.
+\key{Plot choice:} histogram: shape/bins; scatter: relationship; empirical CDF: cumulative fraction/quantiles; box: group comparison.
+
+\key{Gaussian spread:} $\mathrm{IQR}\approx1.349{\mathcolor{plum}{\sigma}}_X$; useful only for roughly Gaussian data, not arbitrary distributions.
+
+\key{Quantile example:} HW13 sorted differences $.9,.9,1.3,1.5,1.7,1.8$: $Q_1$ uses $h=2.25$, so $.9+.25(1.3-.9)=1.00$.
+
+\head[teal]{J. t-table p-value bounds (see back J)}
+\key{Bound p:} at same df, if $t_{.05}<|t|<t_{.025}$, upper-tail area is $.025$--$.05$; two-tail $p$ is $.05$--$.10$. Report bounds, not invented exact digits. For signed one-tail $p$, use symmetry and correct direction. HW 12 df 21 gives $.05<p<.10$ two-tail.
+
+\colend\hfill
+\colstart
+\head[teal]{D continued. Probability foundations}
+$(\Omega,\mathcal F,P)$: outcomes, allowable events (sets of outcomes), probabilities. $\omega$ = one outcome; $A^c$ = not $A$; $\cap$ = and, $\cup$ = or; $\mid$ = given. $0\le P(A)\le1$, $P(\Omega)=1$.
+\[
+\begin{aligned}
+P(A^c)&=1-P(A),\\
+P(A\cup B)&=P(A)+P(B)-P(A\cap B),\\
+P(A\mid B)&=P(A\cap B)/P(B),\ P(B)>0.
+\end{aligned}
+\]
+Independent events: $P(A\cap B)=P(A)P(B)$; disjoint events have empty intersection (usually \emph{not} independent). For a partition $B_i$, $P(A)=\sum_iP(A\cap B_i)$. Mutual independence requires product rule for every subcollection.
+
+\head[teal]{E. Normal probabilities and tables}
+CDF $F_X({\mathcolor{observedgold}{x}})=P(X\le {\mathcolor{observedgold}{x}})$; continuous density is \emph{not} point probability: $P(X={\mathcolor{observedgold}{x}})=0$.
+$P(a<X\le b)=F_X(b)-F_X(a)$.
+For $X\sim {\mathcolor{sampleblue}{N}}({\mathcolor{teal}{\mu}},{\mathcolor{plum}{\sigma}}_X^2)$, standardize \emph{one value} by $z=({\mathcolor{observedgold}{x}}-{\mathcolor{teal}{\mu}})/{\mathcolor{plum}{\sigma}}_X$. For a \emph{mean}, denominator is ${\mathcolor{plum}{\sigma}}_X/\sqrt {\mathcolor{sampleblue}{n}}$.
+
+\key{HW A2 is left-cumulative:} $\Phi(z)=P(Z\le z)$ for $Z\sim {\mathcolor{sampleblue}{N}}(0,1)$. Row = units + tenths; column = hundredths. E.g. $1.75\to$ row $1.7$, col $.05$: $\Phi=0.9599$.
+\[
+\begin{aligned}
+\Phi(-z)&=1-\Phi(z),\\
+P(Z>z)&=1-\Phi(z),\\
+P(a<Z<b)&=\Phi(b)-\Phi(a),\\
+P(|Z|\ge c)&=2[1-\Phi(c)]\quad(c\ge0).
+\end{aligned}
+\]
+\key{Reverse lookup:} upper-tail critical $z_q$ means $P(Z>z_q)=q$; seek $1-q$ inside A2. HW A3: use column $z_{\mathcolor{riskred}{\alpha}}$ for one tail, $z_{{\mathcolor{riskred}{\alpha}}/2}$ for two tails / CI. At 95\% row these are 1.645 vs. 1.960.
+Other conventions: read heading / shading. A left CDF increases from $.5$ at 0; upper-tail area decreases from $.5$; area $0$ to $z$ starts at 0 (add $.5$ for positive $z$).
+
+\key{Table example:} $P(-1.75<Z<1.75)=.9599-.0401=.9198$; subtract left areas.
+
+\key{Pivot:} $Z=(\hat\Theta-{\mathcolor{teal}{\theta}})/{\mathcolor{plum}{\SE}}\sim {\mathcolor{sampleblue}{N}}(0,1)$; its known distribution lets us invert probability bounds into a CI.
+
+\head[rust]{F. Confidence, precision, Monte Carlo [5,6]}
+Target ${\mathcolor{teal}{\theta}}$ fixed; estimator $\hat\Theta$ random; observed estimate $\hat{\mathcolor{teal}{\theta}}$ a number. SE = SD of estimator. Normal mean: exact for Gaussian data, approximate by CLT for large i.i.d. samples with finite variance.
+\[{\mathcolor{plum}{\SE}}={\mathcolor{plum}{\sigma}}_X/\sqrt {\mathcolor{sampleblue}{n}},\quad E=z_{{\mathcolor{riskred}{\alpha}}/2}{\mathcolor{plum}{\SE}},
+\quad\mathrm{CI}=\bar {\mathcolor{observedgold}{x}}\pm E.\]
+Critical values: 90\% $\to1.645$; 95\% $\to1.960$; 99\% $\to2.576$.
+\key{Steps:} choose level $1-{\mathcolor{riskred}{\alpha}}$; compute SE, critical, margin $E$, endpoints, units. Width $2E$. More confidence widens CI. ``95\% confident'' = method captures fixed parameter in 95\% of repeated samples; not 95\% of data, nor posterior probability of fixed ${\mathcolor{teal}{\mu}}$.
+\[{\mathcolor{sampleblue}{n}}=\left\lceil(z_{{\mathcolor{riskred}{\alpha}}/2}{\mathcolor{plum}{\sigma}}_X/E)^2\right\rceil.\]
+Ceiling $\lceil\ \rceil$ rounds \emph{up}. Half $E$ needs $4{\mathcolor{sampleblue}{n}}$.
+\key{HW 5:} $\bar {\mathcolor{observedgold}{x}}=352$, ${\mathcolor{plum}{\sigma}}_X=15$, ${\mathcolor{sampleblue}{n}}=36$: SE $2.5$; 95\% CI $[347.10,356.90]$ MPa. $E\le1.5$ needs $385$; with ${\mathcolor{plum}{\sigma}}_X=10$, $171$.
+
+\key{Monte Carlo:} $Y_i=g(\mathbf X^{(i)})$ i.i.d.; target ${\mathcolor{teal}{\theta}}=\E[g(\mathbf X)]$, estimate $M_{\mathcolor{sampleblue}{n}}=\sum_iY_i/{\mathcolor{sampleblue}{n}}$. Linearity $\Rightarrow$ unbiased; LLN $\Rightarrow$ consistent; CLT $\Rightarrow$ approximate normal CI. Use output SD ${\mathcolor{plum}{s}}_g$ for ${\mathcolor{plum}{\sigma}}_X$ above (pilot planning is approximate). HW 6: $12.40\pm1.96(5/\sqrt{2500})=[12.204,12.596]$ mm. For $E=.05$, ${\mathcolor{sampleblue}{n}}=38416$ total; time $6(38416/2500)=92.20$ min (extra time subtract initial 6 min).
+\key{Slide Monte Carlo example:} independent $U_1,U_2$ uniform on $[0,1]$; count $m$ points with $U_1^2+U_2^2\le1$ among ${\mathcolor{sampleblue}{n}}$ runs. Set $\hat p=m/{\mathcolor{sampleblue}{n}}$, $\hat\pi=4\hat p$, ${\mathcolor{plum}{\SE}}\approx4\sqrt{\hat p(1-\hat p)/{\mathcolor{sampleblue}{n}}}$. With $780/1000$: $\hat\pi=3.120$, SE $.0524$, 95\% CI $[3.017,3.223]$. This is simulation uncertainty, not physical measurement error.
+
+\colend
+\newpage
+\banner{BACK: test, compare, calculate power}
+\colstart
+\head[navy]{G. Hypothesis test recipe [HW 7--10]}
+\key{1.} Define ${\mathcolor{teal}{\theta}}$ with population and units. State $H_0$ default and $H_1$ question; choose ${\mathcolor{riskred}{\alpha}}$.
+\key{2.} Select method (A) and verify assumptions.
+\key{3.} Compute estimate, SE, statistic, df if needed.
+\key{4.} Get critical value or $p$ from proper table/tail.
+\key{5.} Reject if $p\le{\mathcolor{riskred}{\alpha}}$ (or statistic in rejection region); otherwise \emph{fail to reject}.
+\key{6.} State sufficient / insufficient evidence for $H_1$ in context, at chosen level. Failure to reject does not prove equality or safety.
+
+For one mean with known ${\mathcolor{plum}{\sigma}}_X$:
+\[z_{\rm obs}=\frac{\bar {\mathcolor{observedgold}{x}}-{\mathcolor{teal}{\mu}}_0}{{\mathcolor{plum}{\sigma}}_X/\sqrt {\mathcolor{sampleblue}{n}}}.\]
+${\mathcolor{teal}{\mu}}_0$ = claimed / null-boundary mean. Use Gaussian or justified normal approximation. Table below uses $u=z_{\rm obs}$ and $C(u)=\Phi(u)$; for $t$ replace with $u=t_{\rm obs}$ and $C(u)=P(T_{\mathcolor{sampleblue}{\phi}}\le u)$.
+
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\key{Question} & \key{Hypotheses; p-value; reject region}\\\hline
+Lower / less & $H_0:{\mathcolor{teal}{\theta}}\ge{\mathcolor{teal}{\theta}}_0$, $H_1:{\mathcolor{teal}{\theta}}<{\mathcolor{teal}{\theta}}_0$; $p=C(u)$; $u\le-c_{\mathcolor{riskred}{\alpha}}$\\
+Upper / more & $H_0:{\mathcolor{teal}{\theta}}\le{\mathcolor{teal}{\theta}}_0$, $H_1:{\mathcolor{teal}{\theta}}>{\mathcolor{teal}{\theta}}_0$; $p=1-C(u)$; $u\ge c_{\mathcolor{riskred}{\alpha}}$\\
+Different & $H_0:{\mathcolor{teal}{\theta}}={\mathcolor{teal}{\theta}}_0$, $H_1:{\mathcolor{teal}{\theta}}\ne{\mathcolor{teal}{\theta}}_0$; $p=2[1-C(|u|)]$; $|u|\ge c_{{\mathcolor{riskred}{\alpha}}/2}$
+\end{tabularx}
+$c_q$ is positive upper-tail $z_q$ or $t_{q,{\mathcolor{sampleblue}{\phi}}}$. Choose direction before data; use \emph{signed} $u$ for one-tail $p$. Wrong-direction result has large $p$; do not automatically halve a two-tail $p$.
+
+\key{HW 8:} lower test ${\mathcolor{teal}{\mu}}_0=800$, $\bar {\mathcolor{observedgold}{x}}=782$, ${\mathcolor{plum}{\sigma}}_X=60$, ${\mathcolor{sampleblue}{n}}=36$: SE $10$, $z=-1.80$, $p=.0359$. At $.01$, cutoff $-2.326$: fail to reject. At $.05$, cutoff $-1.645$: reject.
+\key{HW 9:} $\bar {\mathcolor{observedgold}{x}}=101.1$, ${\mathcolor{teal}{\mu}}_0=100$, ${\mathcolor{plum}{\sigma}}_X=4$, ${\mathcolor{sampleblue}{n}}=64$: SE $.5$, $z=2.20$; $p=2(1-.9861)=.0278$; reject at $.05$. Meaning: under $H_0$, about 2.8\% chance of a sample mean at least $1.1$ L/min from 100, either direction. $p$ is \emph{not} probability $H_0$ is true or probability this decision is wrong.
+
+\key{Two independent means, known SDs:}
+Define $\Delta={\mathcolor{teal}{\mu}}_1-{\mathcolor{teal}{\mu}}_2$, estimate ${\mathcolor{observedgold}{d}}=\bar {\mathcolor{observedgold}{x}}_1-\bar {\mathcolor{observedgold}{x}}_2$, null value $\Delta_0$ (usually 0).
+\[
+{\mathcolor{plum}{\SE}}_D=\sqrt{{\mathcolor{plum}{\sigma}}_1^2/{\mathcolor{sampleblue}{n}}_1+{\mathcolor{plum}{\sigma}}_2^2/{\mathcolor{sampleblue}{n}}_2},\quad
+z=\frac{{\mathcolor{observedgold}{d}}-\Delta_0}{{\mathcolor{plum}{\SE}}_D}.
+\]
+CI for $\Delta$: ${\mathcolor{observedgold}{d}}\pm z_{{\mathcolor{riskred}{\alpha}}/2}{\mathcolor{plum}{\SE}}_D$. Independent sample means must be normal / approximately normal. Under $H_0$, random difference has mean $\Delta_0$, variance ${\mathcolor{plum}{\SE}}_D^2$; subtract means but \emph{add variances} (B).
+\key{HW 10 (New minus Standard):} $18/\sqrt{25^2/17+22^2/17}=2.229$; SE $8.077$ h; two-tail $p\approx.0258$ by $z=2.23$ table; reject at $.05$. Figure bracket $p=.03$; SD whiskers $138\pm25$, $120\pm22$ h overlap, yet test rejects. Caption: ${\mathcolor{sampleblue}{n}}=17$ each, mean $\pm$ known SD, two-sample two-sided $z$ test.
+
+\key{CI check:} for the \emph{matching two-sided} level-${\mathcolor{riskred}{\alpha}}$ test, null value outside $(1-{\mathcolor{riskred}{\alpha}})$ CI $\Rightarrow$ reject. Difference CI containing 0 $\Rightarrow$ fail to reject. Do not use two separate mean CIs as a difference test. Exact boundary conventions aside, all three methods agree.
+\key{Multiple tests:} $k(k-1)/2$ pairs inflate false-alarm risk; $1-(1-{\mathcolor{riskred}{\alpha}})^m$ for $m$ \emph{independent} true-null tests only. Shared-group pairwise tests are dependent; this is not an exact family error calculation for them.
+\key{Probability / expectation (lecture):} discrete pmf $p_X({\mathcolor{observedgold}{x}})=P(X={\mathcolor{observedgold}{x}})$ sums to 1; density $f_X({\mathcolor{observedgold}{x}})$ integrates to 1. Compute $\E[g(X)]=\sum_{\mathcolor{observedgold}{x}} g({\mathcolor{observedgold}{x}})p_X({\mathcolor{observedgold}{x}})$ (discrete) or $\int g({\mathcolor{observedgold}{x}})f_X({\mathcolor{observedgold}{x}})\,dx$ (continuous). Take $g({\mathcolor{observedgold}{x}})={\mathcolor{observedgold}{x}}$ for mean, ${\mathcolor{observedgold}{x}}^2$ for second moment.
+\key{Process moments (lecture):} $R_X(t,{\mathcolor{plum}{s}})=\E[X(t)X({\mathcolor{plum}{s}})]$; $K_X(t,{\mathcolor{plum}{s}})=R_X(t,{\mathcolor{plum}{s}})-\E[X(t)]\E[X({\mathcolor{plum}{s}})]$; $\Var(X(t))=K_X(t,t)$. These measure dependence across times.
+
+\key{Joint expectation:} $\E[g(X,Y)]=\sum_{\mathcolor{observedgold}{x}}\sum_y g({\mathcolor{observedgold}{x}},y)p_{X,Y}({\mathcolor{observedgold}{x}},y)$; continuous case: $\iint g({\mathcolor{observedgold}{x}},y)f_{X,Y}({\mathcolor{observedgold}{x}},y)\,dx\,dy$. Use $g=xy$ for $\E[XY]$.
+
+\colend\hfill
+\colstart
+\head[rust]{H. Errors and power [HW 7,11]}
+Type I: reject a true $H_0$ (false alarm). Type II: fail to reject a false $H_0$ (miss). ${\mathcolor{riskred}{\alpha}}$ controls Type I; for a one-sided composite null, it is the maximum rate, attained at boundary. ${\mathcolor{riskred}{\beta}}$ depends on a \emph{specified true alternative} ${\mathcolor{teal}{\mu}}_a$, ${\mathcolor{sampleblue}{n}},{\mathcolor{plum}{\sigma}}_X,{\mathcolor{riskred}{\alpha}}$. Power $=1-{\mathcolor{riskred}{\beta}}$.
+
+\key{Context:} contaminant $H_1:{\mathcolor{teal}{\mu}}>10$: Type I = act on compliant water; Type II = overlook excess. Diameter $H_1:{\mathcolor{teal}{\mu}}\ne25$: Type I = reject correct-mean batch; Type II = miss mean mismatch.
+
+\key{Calculate power without software:}
+1. Find rejection cutoff(s) using \emph{null} ${\mathcolor{teal}{\mu}}_0$.
+2. Keep cutoff(s) fixed; use \emph{true} ${\mathcolor{teal}{\mu}}_a$ to standardize. 3. Find probability of \emph{nonrejection} using E; this is ${\mathcolor{riskred}{\beta}}$.
+Let $v={\mathcolor{plum}{\sigma}}_X/\sqrt {\mathcolor{sampleblue}{n}}$; $\Phi$ is left-normal CDF.
+\[
+\begin{array}{ll}
+H_1:{\mathcolor{teal}{\mu}}>{\mathcolor{teal}{\mu}}_0:&c={\mathcolor{teal}{\mu}}_0+z_{\mathcolor{riskred}{\alpha}} v,\\
+&{\mathcolor{riskred}{\beta}}=\Phi((c-{\mathcolor{teal}{\mu}}_a)/v);\\
+H_1:{\mathcolor{teal}{\mu}}<{\mathcolor{teal}{\mu}}_0:&c={\mathcolor{teal}{\mu}}_0-z_{\mathcolor{riskred}{\alpha}} v,\\
+&{\mathcolor{riskred}{\beta}}=1-\Phi((c-{\mathcolor{teal}{\mu}}_a)/v);\\
+H_1:{\mathcolor{teal}{\mu}}\ne{\mathcolor{teal}{\mu}}_0:&L={\mathcolor{teal}{\mu}}_0-z_{{\mathcolor{riskred}{\alpha}}/2}v,\\
+&U={\mathcolor{teal}{\mu}}_0+z_{{\mathcolor{riskred}{\alpha}}/2}v,\\
+&{\mathcolor{riskred}{\beta}}=\Phi((U-{\mathcolor{teal}{\mu}}_a)/v)\\[-2pt]
+&\phantom{{\mathcolor{riskred}{\beta}}={}}-\Phi((L-{\mathcolor{teal}{\mu}}_a)/v).
+\end{array}
+\]
+\key{HW 11:} ${\mathcolor{teal}{\mu}}_0=78$, ${\mathcolor{plum}{\sigma}}_X=4$, ${\mathcolor{sampleblue}{n}}=30$, upper test; $v=.7303$. At ${\mathcolor{riskred}{\alpha}}=.05$, $c=79.201$; reject $\bar {\mathcolor{observedgold}{x}}>c$. At ${\mathcolor{teal}{\mu}}_a=80$, ${\mathcolor{riskred}{\beta}}=\Phi(-1.094)\approx.137$; power $.863$. At ${\mathcolor{riskred}{\alpha}}=.01$, $c=79.699$, ${\mathcolor{riskred}{\beta}}\approx.340$, power $.660$. Retain unrounded cutoff through computation.
+Smaller ${\mathcolor{riskred}{\alpha}}$ with fixed ${\mathcolor{sampleblue}{n}}$: fewer false alarms, more misses. Larger ${\mathcolor{sampleblue}{n}}$ / smaller SD / larger true effect: more power (same ${\mathcolor{riskred}{\alpha}}$). ${\mathcolor{riskred}{\beta}}\ne1-{\mathcolor{riskred}{\alpha}}$.
+
+\head[plum]{I. Unknown SD: t methods [HW 12,13]}
+$t$ is symmetric with heavier tails than $z$; more df (${\mathcolor{sampleblue}{\phi}}$, degrees of freedom) approaches $z$. Use sample SD ${\mathcolor{plum}{s}}=\hat{\mathcolor{plum}{\sigma}}$.
+\key{Recipe:} compute SE, $t=(\text{estimate}-\text{null})/{\mathcolor{plum}{\SE}}$, df; use G/J. CI = estimate $\pm t_{{\mathcolor{riskred}{\alpha}}/2,{\mathcolor{sampleblue}{\phi}}}{\mathcolor{plum}{\SE}}$.
+
+\key{One mean:} estimate $\bar {\mathcolor{observedgold}{x}}$, null ${\mathcolor{teal}{\mu}}_0$;
+${\mathcolor{plum}{\SE}}={\mathcolor{plum}{s}}/\sqrt {\mathcolor{sampleblue}{n}}$, ${\mathcolor{sampleblue}{\phi}}={\mathcolor{sampleblue}{n}}-1$. Exact $t$ under independent Gaussian data; large-sample approximation otherwise.
+
+\key{Welch: independent groups, default.}
+Estimate ${\mathcolor{observedgold}{d}}=\bar {\mathcolor{observedgold}{x}}_1-\bar {\mathcolor{observedgold}{x}}_2$, null $\Delta_0$.
+\[
+\begin{gathered}
+a={\mathcolor{plum}{s}}_1^2/{\mathcolor{sampleblue}{n}}_1,\quad b={\mathcolor{plum}{s}}_2^2/{\mathcolor{sampleblue}{n}}_2,\quad{\mathcolor{plum}{\SE}}=\sqrt{a+b},\\
+t_W=({\mathcolor{observedgold}{d}}-\Delta_0)/{\mathcolor{plum}{\SE}},\\
+{\mathcolor{sampleblue}{\phi}}=\frac{(a+b)^2}{a^2/({\mathcolor{sampleblue}{n}}_1-1)+b^2/({\mathcolor{sampleblue}{n}}_2-1)}.
+\end{gathered}
+\]
+Unequal variances allowed; Welch df approximate, even with Gaussian groups. Small groups need roughly normal data without severe outliers.
+\key{HW 12:} $a=3.721$, $b=10.086$, ${\mathcolor{observedgold}{d}}=6.6$, SE $3.716$, $t=1.776$, ${\mathcolor{sampleblue}{\phi}}=21.65$. Table df 21: $t_{.025}=2.080$; CI $\approx[-1.13,14.33]$ MPa; fail to reject. Exact-df benchmark $p\approx.090$, CI $[-1.11,14.31]$.
+\head[teal]{J. t tables: read headings first}
+\key{t:} row = df. One-tail columns: use ${\mathcolor{riskred}{\alpha}}/2$ for two-tail tests / CIs, ${\mathcolor{riskred}{\alpha}}$ for one-tail tests. Two-tail columns: use ${\mathcolor{riskred}{\alpha}}$ for two-tail, $2{\mathcolor{riskred}{\alpha}}$ for one-tail. Lower cutoff = negative upper cutoff. CDF columns: seek $1-q$ for upper-tail area $q$. Welch: round df down to next listed row for conservative criticals (21.65 $\to$ 21).
+
+\key{One-sided CI:} lower bound $L=\text{estimate}-c_{\mathcolor{riskred}{\alpha}}{\mathcolor{plum}{\SE}}$ gives $[L,\infty)$; upper bound $U=\text{estimate}+c_{\mathcolor{riskred}{\alpha}}{\mathcolor{plum}{\SE}}$ gives $(-\infty,U]$. Use $c_{\mathcolor{riskred}{\alpha}}=z_{\mathcolor{riskred}{\alpha}}$ or $t_{{\mathcolor{riskred}{\alpha}},{\mathcolor{sampleblue}{\phi}}}$ for level $1-{\mathcolor{riskred}{\alpha}}$.
+
+\key{Large-sample t (slides):} CLT makes the standardized mean approximately normal; ${\mathcolor{plum}{s}}\to{\mathcolor{plum}{\sigma}}_X$ by consistency. Slutsky: replacing ${\mathcolor{plum}{\sigma}}_X$ by ${\mathcolor{plum}{s}}$ preserves that limiting normal distribution.
+
+\par\key{AI disclosure:} Codex (GPT-6) generated this reference from ENGR-701 Statistics slides (Oct. 15--29, 2026) and Statistics Homework--Solutions. I reviewed the material for reference use. No AI will be used during the exam.
+\colend\hfill
+\colstart
+\head[plum]{I continued. Pooled and paired t}
+\key{Pooled:} independent normal groups with \emph{equal population variances} justified. Do not infer equality just from similar sample SDs.
+\[
+\begin{gathered}
+{\mathcolor{plum}{s}}_p^2=\frac{({\mathcolor{sampleblue}{n}}_1-1){\mathcolor{plum}{s}}_1^2+({\mathcolor{sampleblue}{n}}_2-1){\mathcolor{plum}{s}}_2^2}{{\mathcolor{sampleblue}{n}}_1+{\mathcolor{sampleblue}{n}}_2-2},\\
+{\mathcolor{plum}{\SE}}={\mathcolor{plum}{s}}_p\sqrt{1/{\mathcolor{sampleblue}{n}}_1+1/{\mathcolor{sampleblue}{n}}_2},\quad{\mathcolor{sampleblue}{\phi}}={\mathcolor{sampleblue}{n}}_1+{\mathcolor{sampleblue}{n}}_2-2,\\
+t_p=(\bar {\mathcolor{observedgold}{x}}_1-\bar {\mathcolor{observedgold}{x}}_2-\Delta_0)/{\mathcolor{plum}{\SE}}.
+\end{gathered}
+\]
+HW 12: ${\mathcolor{plum}{s}}_p^2=106.65$, SE $4.216$, $t=1.565$, df 23, critical $2.069$, $p\approx.131$: fail to reject. Sample variance ratio $(12.3/6.1)^2\approx4.1$ questions pooling; prefer Welch.
+
+\key{Paired:} same units / natural matches; define consistent ${\mathcolor{observedgold}{d}}_i={\mathcolor{observedgold}{x}}_i-y_i$. Analyze \emph{differences}, not two independent groups:
+\[
+\bar {\mathcolor{observedgold}{d}}=\frac{\sum {\mathcolor{observedgold}{d}}_i}{{\mathcolor{sampleblue}{n}}},\ {\mathcolor{plum}{s}}_D^2=\frac{\sum({\mathcolor{observedgold}{d}}_i-\bar {\mathcolor{observedgold}{d}})^2}{{\mathcolor{sampleblue}{n}}-1},\quad
+t=\frac{\bar {\mathcolor{observedgold}{d}}-{\mathcolor{teal}{\mu}}_{D0}}{{\mathcolor{plum}{s}}_D/\sqrt {\mathcolor{sampleblue}{n}}}.
+\]
+${\mathcolor{sampleblue}{n}}$ = number of pairs, df ${\mathcolor{sampleblue}{n}}-1$; CI $\bar {\mathcolor{observedgold}{d}}\pm t_{{\mathcolor{riskred}{\alpha}}/2,{\mathcolor{sampleblue}{n}}-1}{\mathcolor{plum}{s}}_D/\sqrt {\mathcolor{sampleblue}{n}}$. Pairs independent; for small ${\mathcolor{sampleblue}{n}}$, \emph{differences} approximately normal. HW 13 (A minus B): ${\mathcolor{observedgold}{d}}_i=1.5,1.3,.9,1.7,.9,1.8$; $\bar {\mathcolor{observedgold}{d}}=1.35$, ${\mathcolor{plum}{s}}_D^2=.151$, SE $.1586$, $t=8.51$, df 5; cutoff $2.571$. CI $[.94,1.76]$ ${\mathcolor{teal}{\mu}}$m; reject; A corrodes more. Benchmark $p\approx.00037$.
+
+\head[rust]{K. One-way ANOVA [HW 14]}
+Compare $k\ge3$ group means for one factor.
+$H_0:{\mathcolor{teal}{\mu}}_1=\cdots={\mathcolor{teal}{\mu}}_k$;
+$H_1$: at least one differs (not all differ).
+Model $Y_{ij}={\mathcolor{teal}{\mu}}_i+\varepsilon_{ij}$: $i$ group, $j$ observation; errors independent ${\mathcolor{sampleblue}{N}}(0,{\mathcolor{plum}{\sigma}}^2)$, common variance. ${\mathcolor{sampleblue}{N}}=\sum_i {\mathcolor{sampleblue}{n}}_i$ total, $\bar Y_i$ group mean, $\bar Y=\sum_i {\mathcolor{sampleblue}{n}}_i\bar Y_i/{\mathcolor{sampleblue}{N}}$ \emph{weighted} grand mean.
+\[
+\begin{aligned}
+SS_W&=\sum_i\sum_j(Y_{ij}-\bar Y_i)^2\\[-2pt]
+&=\sum_i({\mathcolor{sampleblue}{n}}_i-1){\mathcolor{plum}{s}}_i^2,\quad MS_W=\frac{SS_W}{{\mathcolor{sampleblue}{N}}-k},\\
+SS_B&=\sum_i {\mathcolor{sampleblue}{n}}_i(\bar Y_i-\bar Y)^2,\quad MS_B=\frac{SS_B}{k-1},\\
+F_{\rm obs}&=MS_B/MS_W\sim F_{k-1,{\mathcolor{sampleblue}{N}}-k}\ (H_0).
+\end{aligned}
+\]
+\key{Steps:} 1. List each ${\mathcolor{sampleblue}{n}}_i$, mean, variance.
+2. Compute grand mean. 3. Compute both SS, divide by respective df for MS. 4. Divide \emph{between by within}. 5. Upper-tail table: $\mathrm{df}_1=k-1$ numerator (usually columns), $\mathrm{df}_2={\mathcolor{sampleblue}{N}}-k$ denominator (usually rows); choose ${\mathcolor{riskred}{\alpha}}$ panel. Verify labels. Reject if $F\ge F_{\mathcolor{riskred}{\alpha}}(\mathrm{df}_1,\mathrm{df}_2)$; $p=P(F\ge F_{\rm obs})$. If table gives CDF, use $1-\mathrm{CDF}$; never double ANOVA $p$. F is nonnegative, not symmetric; do not swap df. Bound $p$ between listed tail levels; if outside, give inequality. Missing df: follow supplied instructions, do not invent entries.
+
+\key{HW 14:} $k=3,{\mathcolor{sampleblue}{N}}=15$; means $241,255.833,238.75$; grand $246.333$. $SS_W=539.583$, $SS_B=913.750$; $MS_W=44.965$, $MS_B=456.875$; $F=10.161$, df $(2,12)$; critical $3.885$ at $.05$: reject. Benchmark $p=.0026$; tables may only show $p<.01$. At least one mean differs; Tukey post-hoc comparisons needed to identify which. $MS_W$ is df-weighted variance average. Check: $SS_{\rm total}=SS_B+SS_W$, df ${\mathcolor{sampleblue}{N}}-1=(k-1)+({\mathcolor{sampleblue}{N}}-k)$.
+
+\key{Lecture:} for Gaussian samples, $({\mathcolor{sampleblue}{n}}-1){\mathcolor{plum}{s}}^2/{\mathcolor{plum}{\sigma}}_X^2\sim\chi^2_{{\mathcolor{sampleblue}{n}}-1}$ (sum of squared independent standard normals); $M_{\mathcolor{sampleblue}{n}}$ and ${\mathcolor{plum}{s}}^2$ independent. This explains $t$, not an extra homework test.
+\key{ANOVA intuition:} under $H_0$, both mean squares estimate ${\mathcolor{plum}{\sigma}}^2$. Unequal true means raise $\E[MS_B]$; an individual realized $MS_B$ can still be small.
+
+\key{Calculator shortcuts (standard):} let $T_i=\sum_jY_{ij}$ and $T=\sum_iT_i$. Then $SS_W=\sum_{i,j}Y_{ij}^2-\sum_i T_i^2/{\mathcolor{sampleblue}{n}}_i$; $SS_B=\sum_i T_i^2/{\mathcolor{sampleblue}{n}}_i-T^2/{\mathcolor{sampleblue}{N}}$. Keep full precision; subtraction can amplify rounding errors.
+
+\colend
+\end{document}
+
+
+
+

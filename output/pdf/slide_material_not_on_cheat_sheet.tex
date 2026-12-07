@@ -1,0 +1,218 @@
+% Standalone companion audit. Compile with pdfLaTeX.
+% This is separate from the two-page physical exam reference.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,enumitem,tabularx,array,xcolor,url,microtype}
+\definecolor{navy}{HTML}{173E68}
+\definecolor{teal}{HTML}{08685D}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=*,itemsep=6pt,parsep=0pt,topsep=4pt}
+\newcommand{\topic}[2]{\textbf{#1}\quad\textcolor{teal}{\textbf{Slides #2.}}}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\bfseries\color{navy}#1}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+{\LARGE\bfseries\color{navy} Slide material not on the cheat sheet}\par
+ENGR-701\hfill Coverage check: December 3, 2026
+
+\textbf{What this list means.} Compared against the current color and grayscale
+two-page reference. ``Missing'' means the specific definition, formula, or detail
+is absent; ``condensed'' means the main topic is present but the listed detail is
+not. An omitted illustration is not an omitted statistical method. This is a
+separate study document, not part of the permitted physical sheet. It does not
+predict what will be on the exam.
+
+\textbf{Source material.} The mathematics and problem-solving reference is based on
+\textit{Statistics} (Oct. 15--29, 2026),
+\path{20261015_to_20261029_Statistics-1.pdf} (129 PDF pages), and
+\textit{Statistics Homework---Solutions},
+\path{Solutions_Statistics_Homework.pdf} (23 PDF pages).
+The disclosure also draws on \textit{AI Fluency} (Sept. 8 and 10, 2026),
+\path{2026_09_08_2026_09_10_AI_Fluency.pdf} (30 PDF pages), and the
+professor's clarification supplied in the request. Slide numbers below refer to
+the \textit{Statistics} deck and equal its PDF page numbers, except where marked AI.
+
+\heading{1. Specific concepts and formulas missing from the sheet}
+\begin{enumerate}
+\item \topic{Formal sample/event-space structure}{5--6}
+Examples of finite, countably infinite, continuous, and product sample spaces;
+the power set; and the formal sigma-field requirements (closure under complements
+and countable unions). Front D identifies $(\Omega,\mathcal F,P)$ but does not
+define these structures fully.
+
+\item \topic{Countable additivity and the empty event}{7--8}
+The general rule for disjoint events,
+$P(\bigcup_i A_i)=\sum_iP(A_i)$, including countably infinite collections, and
+$P(\varnothing)=0$ are not stated explicitly. A partition's nonempty,
+nonoverlapping, exhaustive properties are also not explained. Front D retains
+the two-event union rule and the partition probability formula.
+
+\item \topic{Constructing event probabilities from mass or density}{9--10,13}
+The sheet defines pmf/pdf normalization and expectation, but omits the general
+event formulas $P(X\in A)=\sum_{x\in A}p_X(x)$ and
+$P(X\in B)=\int_B f_X(x)\,dx$, and the explicit requirement that mass/density
+functions be nonnegative. Front E does cover CDF interval differences.
+
+\item \topic{Measurability and induced distributions}{11--12,14}
+Missing: the preimage $X^{-1}(B)=\{\omega:X(\omega)\in B\}$, the requirement
+that it be an event, and the induced distribution $P_X(B)=P(X^{-1}(B))$.
+The analogous vector mapping into $\mathbb R^k$ is abbreviated to a finite
+collection of random variables in Front D.
+
+\item \topic{General vector distributions and joint CDF}{15--16}
+Missing: event probabilities over regions in $k$ dimensions, the explicit
+joint CDF $F_{\mathbf X}(\mathbf a)=P(X_i\le a_i\text{ for all }i)$, and the
+general product-event definition of independence for random vectors.
+Front D already includes a two-variable marginal pmf and factorization;
+Back G includes a two-variable expectation sum/integral.
+
+\item \topic{A stronger independence characterization}{24}
+The sheet says uncorrelated does not imply independent, but omits the
+characterization $\E[g(X)h(Y)]=\E[g(X)]\E[h(Y)]$ for all suitable functions
+(bounded measurable functions suffice). One choice violating the equality
+establishes dependence. This is stronger than checking only $\Cov(X,Y)=0$.
+
+\item \topic{General population quantile and median definitions}{41,50}
+Sample median and sample quantile interpolation are covered, but
+$q_p=\inf\{x:F_X(x)\ge p\}$ is absent. The general median conditions are
+$P(X\le m)\ge1/2$ and $P(X\ge m)\ge1/2$; the slide's $F_X(m)=1/2$ statement
+needs the continuous-distribution qualification. Modes can be nonunique;
+the term \emph{bimodal} is also absent.
+\end{enumerate}
+
+\newpage
+\heading{2. Covered topics with missing detail or derivation}
+\begin{enumerate}[resume]
+\item \topic{Conditional probability under independence}{17--18}
+Front D gives both conditional probability and independence formulas, but does
+not explicitly derive $P(A\mid B)=P(A)$ when $P(B)>0$: knowing $B$ then gives
+no information about $A$.
+
+\item \topic{Multiple-variable expectation and moment terminology}{21--22,26}
+Back G has the bivariate expectation rule, but not the fully indexed
+$k$-variable form or the slide's discussion of averaging over only some random
+inputs. The terms \emph{ensemble average}, \emph{first raw moment}, and
+\emph{second central moment} are omitted. Front B has the actual mean/variance
+identities. Partial averaging must distinguish conditional averaging from
+averaging against a marginal distribution; these coincide under suitable
+independence conditions.
+
+\item \topic{Centered covariance definition}{25}
+Front B uses $\Cov(X,Y)=\E[XY]-\E[X]\E[Y]$, but does not also print
+$\E[(X-\E[X])(Y-\E[Y])]$. It is the same quantity: joint variation after
+subtracting each mean. Back G already includes process autocorrelation,
+autocovariance, and time-specific variance, so those are \emph{not} missing.
+
+\item \topic{Mean and variance derivations}{34--35,40}
+The sample-mean and sample-variance results are present, including the homework's
+variance-unbiasedness proof. The full line-by-line expectation proof for
+$\E[M_n]=\mu$, the variance-of-the-mean derivation, and the explicit biased
+estimator result $\E[\frac1n\sum_j(X_j-M_n)^2]=\frac{n-1}{n}\sigma_X^2$
+are not printed in full.
+
+\item \topic{Good-figure details}{48--53}
+Front C covers plot choice, units, zero baselines for bars, sample sizes,
+whisker definitions, and the danger of relying on overlap. Missing explicit
+instructions: show raw observations where possible, keep scales consistent
+across compared panels, avoid 3D decoration, and use redundant visual cues
+rather than color alone. The examples of 10--90, 5--95, and 1--99 percentile
+whiskers are summarized simply as ``percentile whiskers.''
+
+\item \topic{Confidence-interval construction}{55--64}
+Front E/F has the normal pivot, CI formula, and repeated-sampling interpretation.
+Missing: $P(L\le\theta\le U)=1-\alpha$ written with random endpoints and the
+full inequality reversal from
+$-c\le(\hat\Theta-\theta)/\mathrm{SE}\le c$ to
+$\hat\Theta-c\mathrm{SE}\le\theta\le\hat\Theta+c\mathrm{SE}$.
+The defining property that a pivot's distribution is free of unknown parameters
+is not stated explicitly. ``The observed mean is always the center of its own
+CI, so that fact proves nothing about $\mu$'' is also absent.
+
+\item \topic{Hypothesis design and evidence strength}{78,95,100,108}
+Back G/H covers advance selection of hypotheses, sidedness, $\alpha$, decisions,
+and both error types. Missing explicit emphasis: use theory to motivate the
+hypothesis, decide what effect would matter in practice, and note that two
+significant $p$-values can convey very different evidence. The full
+truth-by-decision table, including correct-nonrejection probability $1-\alpha$
+at the null boundary, is not reproduced.
+
+\item \topic{Why the exact t distribution arises}{111--114}
+Back I/K includes the sample-variance chi-square relation, Gaussian
+mean/variance independence, df, and t-test assumptions; Back J includes the
+large-sample Slutsky explanation. Missing: the explicit construction
+$T=Z/\sqrt{W/\phi}$ with \emph{independent} $Z\sim N(0,1)$,
+$W\sim\chi^2_\phi$, and the factored form
+$T=Z_n(\sigma_X/s)$. The slide's warning that one-sided tests and smaller
+$\alpha$ can require larger samples is condensed to general cautions.
+
+\item \topic{ANOVA interpretation and df explanations}{123--126}
+Back K gives the model, all SS/MS/df formulas, and their meaning. Missing:
+the factor/response terminology, the detailed constraints explaining each df,
+and the explicit noncentral contribution
+$\E[MS_B]=\sigma^2+\sum_i n_i(\mu_i-\mu_w)^2/(k-1)$,
+where $\mu_w=\sum_i n_i\mu_i/N$. The sheet retains the key distinction:
+unequal means raise the \emph{expected} between-group mean square.
+\end{enumerate}
+
+\newpage
+\heading{3. Omitted lecture examples, figures, and background}
+These illustrate topics that are mostly already represented by homework
+examples. Their absence does not create additional missing calculation methods.
+
+\begingroup\small\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}p{0.72in} >{\raggedright\arraybackslash}X@{}}
+\textbf{Slides} & \textbf{Illustration or detail not reproduced}\\\hline
+5,30--32 & Sample-space and stochastic-phenomenon examples, population/sample pictures, and the longer motivation for statistical inference.\\
+36 & Taylor-series approximation to $e^x$ as an analogy for convergence. The LLNs and both forms of the CLT are already on the sheet.\\
+42--43 & Tensile-strength setup and the numerical outlier example (a changed measurement moves mean/SD more than median). Front C retains the robustness lesson.\\
+45 & Center-of-mass and moment-of-inertia analogies for mean and variance.\\
+46--47,53 & Anscombe's Quartet, Datasaurus, and the cited scientific-figure examples. The underlying warning about summaries hiding structure is retained.\\
+49--52 & The actual four-view data graphic and annotated box plots; Front C gives the meanings and procedures in text.\\
+64--69 & The 50-interval coverage figure; lecture-specific tensile-strength CI calculations, confidence-level comparison figures, and SD/SE/CI illustrations. Homework-style replacements are present.\\
+75,79,89--92,96,98--101 & The complete lecture tensile-strength z-test/CI example and its one- versus two-tail comparison. Back G gives analogous homework calculations and the CI/test connection.\\
+86--87,94 & Shaded tail/rejection-region diagrams. Their numerical rules are present, but no curve sketches are printed.\\
+102--105 & The control/drug cell-migration bar chart, its specific values, and $p=.02$ interpretation. Homework 10 supplies the corresponding two-group procedure.\\
+112--114 & The multi-df t critical-value comparison table, t/normal curves, and exponential-data convergence plot. Table conventions and validity cautions remain.\\
+116,118 & The weight-loss/algorithm-pairing examples and the eight-component before/after dataset. Homework 13 supplies a complete paired numerical example.\\
+121--122 & The numerical nine-group/36-comparison illustration and Type I error figure. The general pair-count and independent-test family-error formulas are retained with their assumptions.\\
+128--129 & The three-supplier raw dataset, deviation tables, figure, and lecture-specific ANOVA arithmetic. Homework 14 supplies the complete test procedure and numerical summary.\\
+\end{tabularx}
+\endgroup
+
+\heading{4. AI Fluency slides: outside the statistics reference}
+The short disclosure names the AI, source materials, student review, and exam
+boundary. The separate detailed statement covers further review/responsibility
+fields. The reference does not attempt to teach the following AI-slide topics:
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item \textbf{AI 2--5,7:} CAIT/co-intelligence, co-creation, example applications,
+and the AI-fluency framework's origins and goals.
+\item \textbf{AI 8--16:} automation, augmentation, agency, and delegation/task
+division, including tool capabilities and the delegation discussion.
+\item \textbf{AI 17--21:} product/process/performance descriptions, foundational
+prompting techniques, iteration, variations, formats, and feedback requests.
+\item \textbf{AI 22--25:} discernment, evaluating AI output/behavior, dependence
+and learning risks, error patterns, and corrective feedback.
+\item \textbf{AI 26--30:} the full diligence framework, sensitive-data example,
+disclosure audience and detail decisions, accuracy, bias, rights and risk checks, statement
+template, and four-competency summary. These are abbreviated or handled in the
+separate diligence statement, rather than statistics formulas.
+\end{itemize}
+
+\textbf{Scope limits.} Section/title pages and source credits are not exam
+topics. Tukey post-hoc testing is named in the slides and sheet; the supplied
+slides do not teach its calculation, so no invented procedure is listed as an
+omission. Likewise, a full t-density derivation, chi-square variance intervals,
+and nonparametric test procedures are not taught in this deck. This audit lists
+what the sources contain, not every topic in statistics. No main homework
+problem type was found missing from the sheet.
+
+\textbf{AI disclosure for this audit.} Codex (GPT-6) generated this comparison
+from the supplied slide decks and the current cheat-sheet source. The student's
+reported review of the reference does not imply review of this newly generated
+audit. Corrected qualifications are used where the source wording is too broad;
+the original slide deck remains the source for course coverage.
+\end{document}
+

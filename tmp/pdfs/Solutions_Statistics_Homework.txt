@@ -1,0 +1,1684 @@
+=== PDF PAGE 1 ===
+ 
+ 
+ENGR-701 Interdisciplinary Research Methods 
+Statistics Homework - Solutions 
+ 
+ 
+ 
+Note:  
+See that at the end of this assignment there is an appendix with information that is useful to solve 
+the exercises. 
+ 
+ 
+1) (5 points) Suppose the correlation coefficient of 𝑋𝑋 and 𝑌𝑌 is 𝜌𝜌𝑋𝑋,𝑌𝑌= −1. What does this tell you 
+about the relation between 𝑋𝑋 and 𝑌𝑌? Answer in one sentence. 
+ 
+Solution: 
+𝑌𝑌 is an exact linear function of 𝑋𝑋 with a negative slope, 𝑌𝑌 = 𝑎𝑎 + 𝑏𝑏𝑏𝑏 with 𝑏𝑏 < 0. 
+ 
+2) (5 points) Let {𝑋𝑋(𝑡𝑡, 𝜔𝜔): 𝑡𝑡 ∈ 𝐼𝐼, 𝜔𝜔 ∈ 𝛺𝛺} be a random process defined on a probability space 
+(Ω, 𝑭𝑭, 𝑃𝑃). 
+a) If you fix 𝑡𝑡 = 𝑡𝑡₀ and let 𝜔𝜔 vary, what object do you obtain: a random variable, a function 
+of time, or a single number? 
+b) If you fix 𝜔𝜔 = 𝜔𝜔₀ and let 𝑡𝑡 vary, which of the three objects do you obtain? 
+c) If you fix both 𝑡𝑡 = 𝑡𝑡₀ and 𝜔𝜔 = 𝜔𝜔₀, which of the three objects do you obtain? 
+d) A random vector 𝑿𝑿= [𝑋𝑋₀, 𝑋𝑋₁, … , 𝑋𝑋𝑘𝑘−1] can also be written as an indexed family {𝑋𝑋_𝑖𝑖∶
+ 𝑖𝑖 ∈ 𝐼𝐼}. What is the only difference between a random vector and a random process, 
+in terms of the index set 𝐼𝐼? 
+ 
+Solution: 
+(a) 
+A random variable (with distribution 𝑃𝑃𝑋𝑋(𝑡𝑡0)(𝐵𝐵) = 𝑃𝑃[{𝜔𝜔∶ 𝑋𝑋(𝑡𝑡0, 𝜔𝜔) ∈ 𝐵𝐵}]). 
+(b) 
+A function of time (a sample path / one realization of the process; continuous or 
+discrete depending on the index set). 
+(c) 
+A single number (one sample of the function of time). 
+(d) 
+For a random vector the index set is finite, 𝐼𝐼 = {0, 1, … , 𝑘𝑘 − 1}; for a random process it 
+is infinite (e.g., ℤ₊ or [0, ∞)). 
+ 
+ 
+3) (10 points) Show that the sample variance defined as  
+ 
+𝜎𝜎ො2 =
+1
+𝑛𝑛−1 ෍(𝑋𝑋𝑗𝑗−𝑀𝑀𝑛𝑛)2
+𝑛𝑛
+𝑗𝑗=1
+ 
+ 
+is an unbiased estimator of the variance of the population 𝜎𝜎𝑋𝑋
+2. Recall that the random variables 
+𝑋𝑋𝑗𝑗 are independent, that their mean is 𝐸𝐸ൣ𝑋𝑋𝑗𝑗൧= 𝜇𝜇, and that the sample mean 𝑀𝑀𝑛𝑛 is an unbiased 
+estimator of the population mean 𝜇𝜇. 
+
+=== PDF PAGE 2 ===
+ 
+Solution: 
+ 
+𝐸𝐸[𝜎𝜎ො2] = 𝐸𝐸቎
+1
+𝑛𝑛−1 ෍(𝑋𝑋𝑗𝑗−𝑀𝑀𝑛𝑛)2
+𝑛𝑛
+𝑗𝑗=1
+቏ 
+𝐸𝐸[𝜎𝜎ො2] =
+1
+𝑛𝑛−1 ෍𝐸𝐸[(𝑋𝑋𝑗𝑗−𝑀𝑀𝑛𝑛)2]
+𝑛𝑛
+𝑗𝑗=1
+ 
+𝐸𝐸[𝜎𝜎ො2] =
+1
+𝑛𝑛−1 ෍𝐸𝐸[𝑋𝑋𝑗𝑗
+2 + 𝑀𝑀𝑛𝑛2 −2𝑋𝑋𝑗𝑗𝑀𝑀𝑛𝑛]
+𝑛𝑛
+𝑗𝑗=1
+ 
+𝐸𝐸[𝜎𝜎ො2] =
+1
+𝑛𝑛−1 ෍𝐸𝐸[𝑋𝑋𝑗𝑗
+2] + 𝐸𝐸[𝑀𝑀𝑛𝑛2] −2𝐸𝐸[𝑋𝑋𝑗𝑗𝑀𝑀𝑛𝑛]
+𝑛𝑛
+𝑗𝑗=1
+ 
+1
+𝑛𝑛−1 ෍𝐸𝐸[𝑋𝑋𝑗𝑗
+2]
+𝑛𝑛
+𝑗𝑗=1
+=
+1
+𝑛𝑛−1 ෍(𝜎𝜎𝑋𝑋
+2 + 𝜇𝜇2)
+𝑛𝑛
+𝑗𝑗=1
+= 𝑛𝑛(𝜎𝜎𝑋𝑋
+2 + 𝜇𝜇2)
+𝑛𝑛−1
+ 
+1
+𝑛𝑛−1 ෍𝐸𝐸[𝑀𝑀𝑛𝑛2]
+𝑛𝑛
+𝑗𝑗=1
+=
+1
+𝑛𝑛−1 ෍(𝜎𝜎𝑀𝑀𝑛𝑛
+2 + 𝐸𝐸[𝑀𝑀𝑛𝑛]2)
+𝑛𝑛
+𝑗𝑗=1
+=
+𝑛𝑛(𝜎𝜎𝑀𝑀𝑛𝑛
+2 + 𝜇𝜇2)
+𝑛𝑛−1
+= 𝑛𝑛(𝜎𝜎𝑋𝑋
+2/𝑛𝑛+ 𝜇𝜇2)
+𝑛𝑛−1
+ 
+𝐸𝐸ൣ𝑋𝑋𝑗𝑗𝑀𝑀𝑛𝑛൧=
+𝐸𝐸ൣ𝑋𝑋𝑗𝑗
+2൧
+𝑛𝑛
++ 1
+𝑛𝑛
+෍
+𝐸𝐸[𝑋𝑋𝑗𝑗𝑋𝑋𝑘𝑘]
+𝑛𝑛
+𝑘𝑘=1;𝑘𝑘≠𝑗𝑗
+=
+𝐸𝐸ൣ𝑋𝑋𝑗𝑗
+2൧
+𝑛𝑛
++ 𝑛𝑛−1
+𝑛𝑛
+𝐸𝐸ൣ𝑋𝑋𝑗𝑗𝑋𝑋𝑘𝑘൧= 𝜎𝜎𝑋𝑋
+2 + 𝜇𝜇2
+𝑛𝑛
++ 𝑛𝑛−1
+𝑛𝑛
+𝜇𝜇2 
+                     −
+2
+𝑛𝑛−1 ෍𝐸𝐸ൣ𝑋𝑋𝑗𝑗𝑀𝑀𝑛𝑛൧
+𝑛𝑛
+𝑗𝑗=1
+= −
+2
+𝑛𝑛−1 ෍ቆ𝜎𝜎𝑋𝑋
+2 + 𝜇𝜇2
+𝑛𝑛
++ 𝑛𝑛−1
+𝑛𝑛
+𝜇𝜇2ቇ
+𝑛𝑛
+𝑗𝑗=1
+= −2(𝜎𝜎𝑋𝑋
+2 + 𝜇𝜇2)
+𝑛𝑛−1
+−2𝜇𝜇2 
+𝐸𝐸[𝜎𝜎ො2] = 𝑛𝑛(𝜎𝜎𝑋𝑋
+2 + 𝜇𝜇2)
+𝑛𝑛−1
++ 𝑛𝑛(𝜎𝜎𝑋𝑋
+2/𝑛𝑛+ 𝜇𝜇2)
+𝑛𝑛−1
+−2(𝜎𝜎𝑋𝑋
+2 + 𝜇𝜇2)
+𝑛𝑛−1
+−2𝜇𝜇2 
+𝐸𝐸[𝜎𝜎ො2] = 𝑛𝑛(𝜎𝜎𝑋𝑋
+2 + 𝜇𝜇2) + 𝑛𝑛(𝜎𝜎𝑋𝑋
+2/𝑛𝑛+ 𝜇𝜇2) −2(𝜎𝜎𝑋𝑋
+2 + 𝜇𝜇2) −2𝜇𝜇2(𝑛𝑛−1)
+𝑛𝑛−1
+ 
+𝐸𝐸[𝜎𝜎ො2] = 𝜎𝜎𝑋𝑋
+2(𝑛𝑛+ 1 −2) + 𝜇𝜇2(𝑛𝑛+ 𝑛𝑛−2 −2𝑛𝑛+ 2)
+𝑛𝑛−1
+ 
+𝐸𝐸[𝜎𝜎ො2] = 𝜎𝜎𝑋𝑋
+2(𝑛𝑛−1)
+𝑛𝑛−1
+= 𝜎𝜎𝑋𝑋
+2 
+
+=== PDF PAGE 3 ===
+4) (5 points) The two figures below are taken, unchanged, from a blog post authored by Anthropic 
+Frontier Red Team discussing self-replicating AI models (Zhou & Freeman, Anthropic Frontier 
+Red Team, “AI models may be capable of self-replicating without access to a datacenter”, 
+https://www.anthropic.com/research/self-replicating-ai, Oct. 12, 2026). You do not need to 
+read the article: your task is to do what a careful reader does with a plot reported by others, 
+namely to read it, interpret it, question it, and decide which conclusions it supports and which 
+it does not. No computation is required; read values off the plots. For your reference, in the 
+shown box plots the dots are individual runs/chains and the box and whiskers are as defined 
+in the lectures, unless stated otherwise. 
+ 
+ 
+(a) Using your readings of Q₁ and Q₃ for Gemma, decide whether Tukey’s rule (slide 52) 
+would flag its highest dot as an outlier. What does the figure therefore suggest about 
+the whisker convention used (what does it seem that the whiskers are showing?), and 
+why does it matter to a reader that the convention is not stated?  
+(b) For each pair, say “settled” or “not settled” regarding whether there is any difference 
+by the figure alone: (i) Gemma4-26B-A4B vs. Qwen3.5-9B; (ii) Qwen3-Coder-30B-A3B 
+vs. Qwen3.5-9B. In your answer, first say “settled” or “not settled” and then add one or 
+two sentences of justification. 
+ 
+
+=== PDF PAGE 4 ===
+ 
+ 
+(c)  Which model appears to have failed in every run, which in none, and what does Q₁ = 
+0 tell you about Qwen3.5-9B?  
+(d) In one sentence, give one conclusion that Figure 4 supports about GLM-5.2 versus the 
+other models. 
+ 
+Solution 
+ 
+(a) Gemma: Q₁ ≈ 5.5k, Q₃ ≈ 18.5k, IQR ≈ 13k; upper fence = Q₃ + 1.5·IQR ≈ 38k. The highest 
+dot (≈ 41k) lies above it, so Tukey’s rule would flag it as a potential outlier and the whisker 
+would stop near 27k. In the figure the whisker reaches 41k, so the box plots appear to use 
+minimum–maximum whiskers (this also appears to be confirmed by the dots location and 
+whiskers limits for all models). This matters because readers are left to speculate and no 
+confirmation on the convention used for the whiskers. 
+(b) (i) Not settled (no evidence of a difference): the boxes are almost identical (medians ≈ 12k 
+and ≈ 11k) and heavily overlapping relative to the chain-to-chain spread. (ii) Not settled, 
+but suggestive: the Qwen3-Coder median (≈ 20k) is above the Qwen3.5-9B Q₃ (≈ 17.5k), 
+yet the boxes overlap and the spread is large; a hypothesis test (or a CI for the difference) 
+is needed. 
+(c) Llama3.1-8B (box collapsed at 0, all dots at 0) failed in every run; any of GLM-5.2, 
+Gemma4-26B-A4B, and Qwen3-Coder-Next qualify as models with no failed runs. For 
+Qwen3.5-9B, Q₁ = 0 means that at least about a quarter of the runs failed.  
+(d) GLM-5.2 ran successfully in every run shown and its speed (median ≈ 1,200 tok/s) is far 
+above that of every other model, with no overlap between its box and the others. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+=== PDF PAGE 5 ===
+5) (10 points) A mill produces steel rods with a stable process whose standard deviation is 
+known: 𝜎𝜎𝑋𝑋= 15 MPa. An engineer measures the yield strength of 𝑛𝑛= 36 randomly selected 
+rods and obtains 𝑥𝑥̅ = 352 MPa. Assume independent observations and that 𝑀𝑀𝑛𝑛 is Gaussian.  
+(a) 
+Identify 𝜃𝜃, the estimator Θ෡, and the standard error SE; compute SE. 
+(b) 
+Compute the 95 % confidence interval for the mean yield strength. State the margin 
+of error 𝐸𝐸. 
+(c) 
+Compute the 90 % and 99 % intervals as well. How and why do they differ from the 
+95 % interval? 
+(d) 
+Write the statement the engineer would report for the 95 % interval, including the 
+meaning of “95 % confident”. 
+(e) 
+How many rods are needed so that the 95 % margin of error is at most 𝐸𝐸 = 1.5 
+MPa? 
+(f) 
+The lab improves its measurement process and the standard deviation drops to 
+𝜎𝜎 = 10 MPa. How many rods are needed now, for the same 𝐸𝐸 and confidence? 
+ 
+Solution 
+(a)  
+θ = μ (mean yield strength of the rods);  
+Θ෡= 𝑀𝑀𝑛𝑛 (sample mean),  
+𝑆𝑆𝑆𝑆 = 𝜎𝜎𝑋𝑋/√𝑛𝑛= 15/√36 = 15/6 = 𝟐𝟐. 𝟓𝟓 MPa. 
+ 
+(b) and (c) 
+1 −𝛼𝛼= 0.95  𝛼𝛼= 0.05  𝑧𝑧0.025 = 1.96 (from the table “Critical values for a Standard Gaussian 
+distribution (~𝑁𝑁(0,1) )” in the appendix).  
+𝐸𝐸= 1.96 × 2.5 = 𝟒𝟒. 𝟗𝟗𝟗𝟗 MPa.  
+𝐶𝐶𝐶𝐶 = 352 ± 4.90 = (𝟑𝟑𝟑𝟑𝟑𝟑. 𝟏𝟏𝟏𝟏, 𝟑𝟑𝟑𝟑𝟑𝟑. 𝟗𝟗𝟗𝟗) MPa. 
+ 
+With similar calculations and also using the table “Critical values for a Standard Gaussian 
+distribution (~𝑁𝑁(0,1) )” in the appendix: 
+ 
+Confidence level 
+𝜶𝜶 
+𝒛𝒛𝜶𝜶/𝟐𝟐 
+𝑬𝑬= 𝒛𝒛𝜶𝜶/𝟐𝟐× 𝑺𝑺𝑺𝑺 
+Interval (MPa) 
+90 % 
+0.10 
+1.645 
+𝐸𝐸= 1.645 × 2.5 = 4.11  
+(347.89, 356.11) 
+95 % 
+0.05 
+1.960 
+𝐸𝐸= 1.96 × 2.5 = 4.90  
+(347.10, 356.90) 
+99 % 
+0.01 
+2.576 
+𝐸𝐸= 2.576 × 2.5 = 6.44  
+(345.56, 358.44) 
+ 
+The higher the confidence level, the larger the critical value 𝑧𝑧𝛼𝛼/2 and the wider the interval: to be 
+more sure of capturing 𝜇𝜇 with the same data, we must accept a less precise statement (confidence 
+vs. precision trade-off). 
+ 
+(d)  
+“The mean yield strength of the rods is estimated to be 352 MPa, with a 95 % margin of error of 
+±4.90 MPa: I am 95 % confident that 𝜇𝜇 lies between 347.10 and 356.90 MPa.” “95 % confident” 
+
+=== PDF PAGE 6 ===
+means that the engineer used a method that captures 𝜇𝜇 in 95 % of repeated applications 
+(samples); the engineer acts as if 𝜇𝜇 is in this interval, knowing such statements are wrong 5 % of 
+the time. It is not a probability statement about 𝜇𝜇 for this computed interval. 
+ 
+(e) 
+Solving the formula of 𝐸𝐸 for 𝑛𝑛 results in the rule 𝑛𝑛≥(𝑧𝑧𝛼𝛼/2 × 𝜎𝜎𝑋𝑋/𝐸𝐸)², always rounded up. 
+𝑛𝑛 ≥ (1.96 × 15/1.5)² = 19.6² = 384.16  𝒏𝒏 = 𝟑𝟑𝟑𝟑𝟑𝟑 (double-check: the achieved margin is 
+1.96 · 15/√385 = 1.498 MPa). 
+ 
+(f) 
+𝑛𝑛 ≥ (1.96 × 10/1.5)² = 13.07² = 170.7  𝒏𝒏 = 𝟏𝟏𝟏𝟏𝟏𝟏. Reducing 𝜎𝜎 is as effective as increasing 
+𝑛𝑛. 
+ 
+6) (5 points) A finite-element computer model based on the Monte Carlo method calculates the 
+maximum tip deflection 𝑌𝑌 = 𝐸𝐸[𝑔𝑔(𝑋𝑋)] = 𝜃𝜃 (in mm) of a cantilever beam from a random input 
+vector 𝑿𝑿 (load, elastic modulus, geometry). The model is run 𝑛𝑛 = 2500 times with 
+independent random inputs. The outputs have sample mean 𝑀𝑀𝑛𝑛= 12.40 mm and sample 
+standard deviation 𝜎𝜎ො𝑔𝑔= 5.00 mm. 
+(a) 
+Which results from the lectures guarantee that 𝑀𝑀𝑛𝑛 is an unbiased estimator of 𝜃𝜃 =
+ 𝐸𝐸[𝑔𝑔(𝑋𝑋)]? Which result justifies a normal-based confidence interval? 
+(b) 
+Compute the standard error of 𝑀𝑀𝑛𝑛 and a 95 % confidence interval for 𝜃𝜃. 
+(c) 
+Using 𝜎𝜎ො𝑔𝑔 as a pilot estimate, how many runs are needed so that the margin of error 
+of the 95 % interval is 𝐸𝐸 = 0.05 mm? 
+(d) 
+If 2500 runs take 6 minutes, how long will the simulation in (c) take?   
+ 
+ 
+Solution: 
+ 
+(a) 
+ 
+Unbiased: the runs are i.i.d., and because of the linearity of the expectation operation 
+we 
+can 
+write 
+𝐸𝐸[𝑀𝑀𝑛𝑛] = 𝐸𝐸ൣ(1/𝑛𝑛) ∑𝑔𝑔(𝑋𝑋(𝑖𝑖)
+𝑖𝑖
+)൧= (1/𝑛𝑛) ∑𝐸𝐸[𝑔𝑔൫𝑋𝑋(𝑖𝑖)൯]
+𝑖𝑖
+= ቀ𝑛𝑛
+𝐸𝐸[𝑔𝑔(𝑋𝑋)]
+𝑛𝑛
+ቁ=
+𝐸𝐸[𝑔𝑔(𝑋𝑋)] = 𝜃𝜃. 
+Normal-based CI: the Central Limit Theorem (𝑀𝑀𝑛𝑛 is approximately 𝑁𝑁(𝜃𝜃, 𝜎𝜎𝑔𝑔²/𝑛𝑛) for large 
+𝑛𝑛). 
+(b) 
+ 
+𝑆𝑆𝑆𝑆 = 𝜎𝜎ො𝑔𝑔/√𝑛𝑛= 5.00/√2500 = 5.00/50 = 0.100 mm 
+1 −𝛼𝛼= 0.95  𝛼𝛼= 0.05  𝑧𝑧0.025 = 1.96 (from the table “Critical values for a Standard 
+Gaussian distribution (~𝑁𝑁(0,1) )” in the appendix).  
+𝐸𝐸= 1.96 × 0.100 = 𝟎𝟎. 𝟏𝟏𝟏𝟏𝟏𝟏 mm.  
+𝐶𝐶𝐶𝐶 = 12.40 ± 0.196 mm  
+95 % CI: (12.204, 12.596) mm 
+ 
+
+=== PDF PAGE 7 ===
+(c) 
+ 
+ 
+Solving the formula of 𝐸𝐸 for 𝑛𝑛 results in the rule 𝑛𝑛≥(𝑧𝑧𝛼𝛼/2 × 𝜎𝜎ො𝑔𝑔/𝐸𝐸)², always rounded up. 
+𝑛𝑛 ≥ (1.96 × 5/0.05)² = 196² = 38416 runs 
+(d) 
+ 
+The run count grows by 38,416/2,500 = 15.37, so the time is about 15.37 × 6 𝑚𝑚𝑚𝑚𝑚𝑚 ≈
+ 𝟗𝟗𝟗𝟗 minutes.  
+ 
+7) (5 points) For each scenario below: (i) define the population parameter of interest; (ii) state 𝐻𝐻₀ 
+and 𝐻𝐻₁ using correct notation; (iii) state whether the appropriate test is one-sided or two-sided, 
+and justify your choice based on the decision at stake; and (iv) briefly describe, in the context 
+of the scenario, what a Type I error and a Type II error would mean in practice. 
+ 
+(a) A water-treatment engineer must confirm that the mean concentration of a regulated 
+contaminant in a treated water supply does not exceed the safety limit of 10 ppb. 
+Regulatory action (and additional treatment) is required only if the mean concentration is 
+found to be above 10 ppb. 
+(b) A quality engineer at a bearing manufacturer wants to confirm that a new supplier's ball 
+bearings have a mean diameter equal to the specified 25.00 mm. Both undersized and 
+oversized bearings cause problems during assembly. 
+ 
+ 
+Solution 
+(a) Water-treatment example 
+▪ Parameter: 𝜇𝜇 = true mean contaminant concentration (ppb) in the treated water supply. 
+▪ 𝐻𝐻₀: 𝜇𝜇 ≤ 10   vs.   𝐻𝐻₁: 𝜇𝜇 > 10   (one-sided, upper-tailed test) 
+▪ Justification: only a deviation in one direction, when the mean concentration exceeds 10 
+ppb, triggers an action (regulatory intervention). 
+▪ Type I error: concluding 𝜇𝜇> 10 (triggering costly additional treatment / regulatory action) 
+when the true mean concentration is actually within the safety limit, which would be an 
+unnecessary cost and intervention. 
+▪ Type II error: failing to detect that 𝜇𝜇> 10 when the contaminant truly does exceed the limit 
+making it a public-safety failure. In this scenario, the consequences of a Type II error are 
+more severe than a Type I error, which is a relevant consideration when choosing 𝛼𝛼. 
+(b) Bearing-diameter example 
+▪ Parameter: 𝜇𝜇 = true mean bearing diameter (mm) produced by the new supplier. 
+▪ 𝐻𝐻0: 𝜇𝜇= 25.00   vs.   𝐻𝐻₁: 𝜇𝜇 ≠ 25.00   (two-sided test) 
+▪ Justification: deviation in either direction causes an assembly problem, so both directions 
+matter equally and the rejection region must be split between both tails. 
+▪ Type I error: rejecting a supplier batch that actually meets the 25.00 mm specification is an 
+unnecessary rejection of good parts, a wasted cost. 
+
+=== PDF PAGE 8 ===
+▪ Type II error: accepting a batch whose true mean diameter differs from 25.00 mm means 
+that defective bearings are passing inspection and causing downstream assembly/fit 
+problems. 
+ 
+8) (5 points) A battery manufacturer claims that its battery packs last a mean of 𝜇𝜇₀ = 800 charge 
+cycles. From long-term testing data, the population standard deviation of cycle life is known 
+to be 𝜎𝜎𝑋𝑋 = 60 cycles. A buyer's engineer tests 𝑛𝑛= 36 randomly selected packs and finds a 
+sample mean cycle life of 𝑥𝑥̅ = 782 cycles. The buyer is concerned only about packs that last 
+fewer cycles than claimed, and wants to know whether the data show that the true mean cycle 
+life is below 800. The engineer decided on a significance level of 𝛼𝛼 = 0.01 before collecting 
+the data. 
+(a) Define the population parameter and state 𝐻𝐻₀ and 𝐻𝐻₁. Indicate whether this should be a 
+one-sided test or a two-sided test and justify your answer.  
+(b) Using the reference table “Critical values for a Standard Gaussian distribution (~𝑁𝑁(0,1) )”, 
+find the critical value for this test and state the rejection region for 𝑧𝑧. 
+(c) Compute the test statistic 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜. 
+(d) State the decision and the conclusion in the context of the problem. 
+(e) Repeat the decision using 𝛼𝛼 = 0.05 instead. Comment on what the comparison shows 
+about the role of 𝛼𝛼. 
+ 
+Solution 
+(a)  
+Let 𝜇𝜇= true mean cycle life of the battery packs. 
+𝐻𝐻₀: 𝜇𝜇≥800 (default, nothing going on here)  vs.  𝐻𝐻₁: 𝜇𝜇< 800  (true mean less than claimed) 
+The choice is for a one-sided test because the buyer only cares about packs that last fewer 
+cycles than claimed; packs that last longer than claimed are of no concern. This choice follows 
+from the buyer's question and was fixed before the data were collected. 
+ 
+(b)  
+For 𝛼𝛼 = 0.01, the row 1 − 𝛼𝛼 = 0.99 of the table gives 𝑧𝑧𝛼𝛼= 𝑧𝑧0.01 = 2.326. Because the test 
+is lower-tailed, the critical value is 𝑧𝑧𝛼𝛼= −2.326, and the entire rejection region (area 0.01) lies 
+in the lower tail: 
+reject 𝐻𝐻₀ if 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 ≤ −2.326 
+ 
+(c) 
+𝑆𝑆𝑆𝑆 = 𝜎𝜎𝑋𝑋/√𝑛𝑛 = 60/√36 = 60/6 = 10 cycles 
+𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 = (𝑥𝑥𝑥 − 𝜇𝜇₀)/𝑆𝑆𝑆𝑆 = (782 − 800)/10 = −18/10 = −1.80  
+ 
+(d)  
+Since 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 = −1.80 > −2.326, it does not fall in the rejection region.  
+⇒ Decision: fail to reject 𝑯𝑯₀. 
+At the 1% significance level, the sample does not provide sufficient evidence that the true 
+mean cycle life is below the claimed 800 cycles. This does not prove that the claim is true; it 
+means this sample was not extreme enough, at 𝛼𝛼 = 0.01, to rule it out. 
+ 
+(e)  
+In the table, the row 1 − 𝛼𝛼 = 0.95 leads to 𝑧𝑧𝛼𝛼 = −1.645 and we reject 𝐻𝐻₀ if 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 ≤ −1.645. 
+Now 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 = −1.80 < −1.645, so we reject 𝑯𝑯₀. 
+
+=== PDF PAGE 9 ===
+The same sample leads to opposite decisions at 𝛼𝛼 = 0.05 and 𝛼𝛼 = 0.01. A smaller 𝛼𝛼 makes 
+the rejection region smaller and pushes the critical value farther out, so stronger evidence is 
+required to reject: fewer false alarms (Type I errors), but more missed detections (Type II 
+errors). This is why 𝛼𝛼 must be chosen, based on the cost of each kind of error, before looking 
+at the data, and not picked afterward to reach a preferred conclusion. 
+ 
+9) (5 points) A gas-flow sensor is specified to read a mean of 𝜇𝜇₀ = 100 L/min when it is calibrated 
+against a reference flow of exactly 100 L/min. From the sensor's long-term characterization, 
+the standard deviation of a single reading is known to be 𝜎𝜎𝑋𝑋 = 4 L/min. A technician records 
+𝑛𝑛 = 64 independent readings and obtains a sample mean of 𝑥𝑥𝑥 = 101.1 L/min. The technician 
+wants to test, at 𝛼𝛼 = 0.05, whether the sensor's true mean reading differs from 100 L/min in 
+either direction. 
+ 
+(a) Define the population parameter and state 𝐻𝐻₀ and 𝐻𝐻₁. Explain why a two-sided test is 
+appropriate. 
+(b) Compute the standard error and the test statistic 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜. 
+(c) Write the p-value as the sum of the two tail probabilities and compute it. 
+(d) State in words what this p-value means for this study. 
+(e) Using 𝛼𝛼 = 0.05, state the decision and the conclusion in context. 
+ 
+Solution 
+(a)  
+Let 𝜇𝜇 = true mean reading (L/min) of the sensor at the 100 L/min reference flow. 
+𝐻𝐻₀: 𝜇𝜇 = 100    vs.    𝐻𝐻₁: 𝜇𝜇 ≠ 100    (a two-sided test) 
+A two-sided test is appropriate because a sensor that reads too high or too low is 
+miscalibrated, so a deviation in either direction matters. 
+ 
+(b) 
+𝑆𝑆𝑆𝑆 = 𝜎𝜎𝑋𝑋/√𝑛𝑛 = 4/√64 = 4/8 = 0.5 L/min 
+𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 = (𝑥𝑥𝑥 − 𝜇𝜇₀)/𝑆𝑆𝑆𝑆 = (101.1 − 100)/0.5 = 2.20  
+ 
+(c)  
+For a two-sided test, the p-value is the total probability of the two tails beyond ±|𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜|: 
+ 
+𝑝𝑝= 𝑃𝑃𝐻𝐻0[|𝑍𝑍| ≥+|𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜|] = 𝑃𝑃𝐻𝐻0[𝑍𝑍≤−|𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜|] + 𝑃𝑃𝐻𝐻0[𝑍𝑍≥|𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜|] = 𝑃𝑃[𝑍𝑍 ≤−2.20] + 𝑃𝑃[𝑍𝑍≥2.20] 
+ 
+From the table “Standard Normal Table”,  𝑃𝑃(𝑍𝑍 ≤ 2.20) = 0.9861, so 𝑃𝑃[𝑍𝑍 ≥ 2.20] = 1 −
+ 0.9861 = 0.0139. By symmetry of the 𝑁𝑁(0,1) distribution, 𝑃𝑃[𝑍𝑍 ≤ −2.20] = 1 −𝑃𝑃(𝑍𝑍 ≤
+ 2.20) = 0.0139 as well. Therefore 
+𝑝𝑝 = 0.0139 + 0.0139 = 0.0278 
+ 
+(d)  
+Assuming 𝐻𝐻₀ is true (the sensor's true mean reading is exactly 100 L/min), the probability that 
+the test statistic falls at least as far out in the tails as 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜= 2.20, in either direction, is 0.0278. 
+Since 𝑧𝑧 = (𝑥𝑥𝑥 − 𝜇𝜇₀)/𝑆𝑆𝑆𝑆, the event |𝑍𝑍| ≥ 2.20 is the same as |𝑋𝑋𝑋 − 100| ≥ 2.20 × 0.5 =
+ 1.1 L/min. So, if the sensor were truly centered at 100 L/min, a sample mean at least 1.1 L/min 
+away from 100 (in either direction) would arise by chance only about 2.8% of the time. 
+ 
+
+=== PDF PAGE 10 ===
+(e)  
+Since 𝑝𝑝 = 0.0278 ≤ 0.05, we reject 𝑯𝑯₀. At the 5% significance level there is sufficient 
+evidence that the sensor's true mean reading differs from 100 L/min; since 𝑥𝑥𝑥 = 101.1 > 100, 
+the sensor appears to read high. 
+ 
+ 
+10) (10 points) A materials lab compares the time to failure of components protected by a Standard 
+coating and by a New coating. Independent random samples of 𝑛𝑛 = 17 components were 
+tested in each condition. From long-term production data, the population standard deviations 
+of the time to failure are known: 𝜎𝜎𝑆𝑆= 22 h (Standard) and 𝜎𝜎𝑁𝑁= 25 h (New). The sample results 
+are: 
+ 
+Group 
+𝑛𝑛 
+Sample mean (h) 
+Known population SD (h) 
+Standard 
+17 
+120 
+𝜎𝜎𝑆𝑆= 22 
+New 
+17 
+138 
+𝜎𝜎𝑁𝑁= 25 
+ 
+The sample means differ by 18 hours. The lab wants to know whether the coating changes 
+the true mean time to failure, and to present the result as a figure. Use a two-sided test 
+with 𝛼𝛼= 0.05, chosen before the data were collected. Because the standard deviations are 
+known, the test uses the standard normal (z) distribution.  
+ 
+Fact you may use: for each sample, the sample mean satisfies 𝑋𝑋ത≈ 𝑁𝑁(𝜇𝜇, 𝜎𝜎𝑋𝑋²/𝑛𝑛) (exactly if the 
+measurements are Gaussian, approximately by the CLT otherwise). 
+ 
+(a) 
+Define the population parameter from the Standard coating case and for the New coating 
+case that will be used in the test, and state 𝐻𝐻₀ and 𝐻𝐻₁. 
+(b) 
+Let 𝐷𝐷= 𝑋𝑋ത𝑁𝑁−𝑋𝑋ത𝑆𝑆. Using the fact above and the independence of the two samples, give 
+the mean and the variance of 𝐷𝐷 under 𝐻𝐻₀, and justify the variance. State the distribution 
+of the standardized statistic 𝑍𝑍= 𝐷𝐷/𝑆𝑆𝐸𝐸𝐷𝐷 under 𝐻𝐻₀, where 𝑆𝑆𝐸𝐸𝐷𝐷 is the standard deviation 
+of 𝐷𝐷, 𝜎𝜎𝐷𝐷. Then compute 𝑆𝑆𝐸𝐸𝐷𝐷 and 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜. 
+(c) 
+Write the two-sided  p-value as the sum of two tail probabilities and compute it. 
+(d) 
+Using 𝛼𝛼 = 0.05, state the decision and the conclusion in the context of the study. 
+Confirm the decision with the critical-value method. 
+(e) 
+Build the figure the lab would publish: a bar chart of the two group means with ±SD 
+whiskers (use the known 𝜎𝜎 values) and a bracket joining the bars, labelled with the p-
+value (report p to two decimals). Label the axes with the quantity and units, start the y-
+axis at 0, and write a caption that states 𝑛𝑛, what the whiskers represent, and the test 
+used. You may draw it by hand or use software (Excel, Python, etc.). 
+(f) 
+Read your own figure. (i) A classmate says: “The New bar is 18 hours higher, so the new 
+coating clearly works.” Explain why the gap between the sample means cannot, by itself, 
+settle the question, and describe the two competing explanations for the gap. (ii) The SD 
+whiskers of the two bars overlap. Does that contradict your decision in part (e)? Explain.  
+ 
+ 
+
+=== PDF PAGE 11 ===
+Solution 
+(a)  
+Let 𝜇𝜇𝑆𝑆 = true mean time to failure under the Standard coating and 𝜇𝜇𝑁𝑁 = true mean time to failure 
+under the New coating. 
+𝐻𝐻0: 𝜇𝜇𝑆𝑆= 𝜇𝜇𝑁𝑁. Equivalently, and for the purpose of doing the test 𝐻𝐻0: 𝜇𝜇𝑁𝑁−𝜇𝜇𝑆𝑆= 0  the coating has 
+no effect on the true mean. 
+𝐻𝐻₁: 𝜇𝜇𝑆𝑆 ≠ 𝜇𝜇𝑁𝑁, equivalently 𝐻𝐻1:𝜇𝜇𝑁𝑁−𝜇𝜇𝑆𝑆≠0 (two-sided) 
+ 
+(b)  
+Each sample mean satisfies 𝑋𝑋̄~𝑁𝑁(𝜇𝜇, 𝜎𝜎²/𝑛𝑛). The two samples are independent, so 𝑋𝑋̄𝑁𝑁 and 𝑋𝑋̄𝑆𝑆 are 
+independent and 𝐶𝐶𝐶𝐶𝐶𝐶(𝑋𝑋̄𝑁𝑁, 𝑋𝑋̄𝑆𝑆) = 0. For 𝐷𝐷= 𝑋𝑋̄𝑁𝑁−𝑋𝑋̄𝑆𝑆: 
+ 
+𝐸𝐸[𝐷𝐷] = 𝜇𝜇𝑁𝑁−𝜇𝜇𝑆𝑆= 0 under 𝐻𝐻0 
+ 
+𝜎𝜎𝐷𝐷
+2 = 𝜎𝜎𝑋𝑋ത𝑁𝑁
+2 + 𝜎𝜎𝑋𝑋ത𝑆𝑆
+2 −2 𝐶𝐶𝐶𝐶𝐶𝐶(𝑋𝑋ത𝑁𝑁, 𝑋𝑋ത𝑆𝑆) = 𝜎𝜎𝑁𝑁
+2
+𝑛𝑛𝑁𝑁
++ 𝜎𝜎𝑆𝑆
+2
+𝑛𝑛𝑆𝑆
+ 
+ 
+The variances add, even though the means are subtracted, because each sample mean 
+contributes its own sampling noise and the covariance term vanishes by independence. A 
+difference of independent Gaussian variables is still a Gaussian random variable, so under 𝐻𝐻₀, 
+𝐷𝐷~𝑁𝑁(0, 𝜎𝜎𝑁𝑁²/𝑛𝑛𝑁𝑁+ 𝜎𝜎𝑆𝑆²/𝑛𝑛𝑆𝑆), and the standardized statistic is 
+ 
+𝑍𝑍= 𝐷𝐷
+𝑆𝑆𝐸𝐸𝐷𝐷
+=
+𝑋𝑋ത𝑁𝑁−𝑋𝑋ത𝑆𝑆
+ට𝜎𝜎𝑁𝑁
+2/𝑛𝑛𝑁𝑁+ 𝜎𝜎𝑆𝑆
+2/𝑛𝑛𝑆𝑆
+∼𝑁𝑁(0,1). 
+ 
+Computing 𝑆𝑆𝐸𝐸𝐷𝐷 and 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜: 
+𝜎𝜎𝑁𝑁²/𝑛𝑛𝑁𝑁= 25²/17 = 36.76 and 𝜎𝜎𝑆𝑆²/𝑛𝑛𝑆𝑆= 22²/17 = 28.47, so 
+ 
+𝑆𝑆𝐸𝐸𝐷𝐷= ට𝜎𝜎𝐷𝐷
+2 = √36.76 + 28.47 = √65.24 = 8.077 h,  
+𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜= 138 −120
+8.077
+= 2.229 
+ 
+(c)  
+For a two-sided test, the p-value is the total probability of the two tails beyond ±|𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜|: 
+ 
+𝑝𝑝= 𝑃𝑃𝐻𝐻0[|𝑍𝑍| ≥+|𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜|] = 𝑃𝑃𝐻𝐻0[𝑍𝑍≤−|𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜|] + 𝑃𝑃𝐻𝐻0[𝑍𝑍≥|𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜|] = 𝑃𝑃[𝑍𝑍 ≤−2.23] + 𝑃𝑃[𝑍𝑍≥2.23]  
+ 
+From the table “Standard Normal Table”,  𝑃𝑃(𝑍𝑍 ≤ 2.23) = 0.9871, so 𝑃𝑃[𝑍𝑍 ≥ 2.23] = 1 −
+ 0.9871 = 0.0129. By symmetry of the 𝑁𝑁(0,1) distribution, 𝑃𝑃[𝑍𝑍 ≤ −2.23] = 1 −𝑃𝑃(𝑍𝑍 ≤ 2.23) =
+ 0.0129 as well. Therefore 
+𝑝𝑝 = 0.0129 + 0.0129 = 0.0258 ≈0.03 
+ 
+ 
+(d)  
+𝑝𝑝 = 0.026 ≤ 0.05, so we reject 𝑯𝑯₀.  
+ 
+Critical-value check: the two-sided critical values are (from the table A3) Critical values for a 
+Standard Gaussian distribution)  ±1.960 and |𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜| = 2.229 > 1.960, so 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 lies in the rejection 
+region, the same decision. Conclusion: at the 5% significance level there is sufficient evidence 
+
+=== PDF PAGE 12 ===
+that the true mean time to failure differs between the two coatings; since the New coating's sample 
+mean is higher, the data suggest it lengthens mean life. 
+ 
+(e)  
+ 
+ 
+ 
+Caption: Time to failure of components with the Standard and New 
+coatings. Bars: sample mean; whiskers: ±1 SD (known population 
+values 𝜎𝜎𝑆𝑆= 22 h and 𝜎𝜎𝑆𝑆= 25 h); 𝑛𝑛 = 17 per group. Two-sided two-
+sample z-test, 𝑝𝑝 = 0.03. (image generated by Anthropic Claude AI) 
+ 
+ 
+(f) 
+(i) Any two samples drawn from the very same population will almost always have different sample 
+means, purely from the luck of which components happened to be tested. So a nonzero gap is 
+expected even if the coating does nothing. The 18-hour gap is consistent with two stories: (A) the 
+New coating truly changes mean life, and the gap reflects that effect plus ordinary sampling noise; 
+or (B) the coating does nothing, and the gap is simply an unlucky draw. Only the test, through its 
+p-value, measures how surprising this gap would be under story (B). 
+(ii) No, the overlap does not contradict the decision. The whiskers (Standard: 98 to 142 h; New: 
+113 to 163 h) show the spread of the individual measurements, not the precision of the group 
+means. The test compares the 18-hour gap with 𝑆𝑆𝐸𝐸𝐷𝐷= 8.08 h, which is built from the standard 
+errors of the two means (22/√17 = 5.34 h and 25/√17 = 6.06 h) and is much smaller than the 
+SDs. The gap is 2.2 times 𝑆𝑆𝐸𝐸𝐷𝐷, which is unusual under 𝐻𝐻₀ even though the SD whiskers overlap. 
+Eyeballing whisker overlap is not a substitute for running the test. 
+ 
+ 
+11) (10 points) A chemical engineer is evaluating whether a new catalyst improves the mean yield 
+of a reaction above the current process mean of 𝜇𝜇₀ = 78%. The process standard deviation 
+is known, from historical data, to be 𝜎𝜎𝑋𝑋 = 4 percentage points. The engineer plans to run 𝑛𝑛 =
+ 30 batches with the new catalyst and test 𝐻𝐻₀: 𝜇𝜇 ≤ 78 vs. 𝐻𝐻₁: 𝜇𝜇 > 78 at 𝛼𝛼 = 0.05. 
+
+=== PDF PAGE 13 ===
+ 
+(a) Find the rejection region for this test, expressed as a critical value for 𝑥𝑥̅ (i.e., “reject 𝐻𝐻₀ if 
+𝑥𝑥̄ > ⋯”). 
+(b) (i) State in words what a Type I error means in this study. (ii) Suppose the new catalyst 
+actually has no effect, so the true mean yield is 𝜇𝜇 = 78%. Compute the probability that 
+the engineer's test nevertheless rejects 𝐻𝐻₀, and compare it with 𝛼𝛼. 
+(c) (i) State in words what a Type II error means in this study. (ii) Suppose the new catalyst 
+truly increases the mean yield to μ = 80%. Compute β, the probability of a Type II error 
+(failing to detect this real 2-percentage-point improvement), and compute the power of the 
+test to detect it. 
+(d) Suppose the engineer wants fewer false alarms and lowers the significance level to 𝛼𝛼 =
+ 0.01 (all else unchanged: 𝑛𝑛 = 30, 𝜎𝜎𝑋𝑋 = 4, true 𝜇𝜇 = 80%). Find the new rejection region, 
+then compute the new probability of a Type I error (at 𝜇𝜇 = 78%) and of a Type II error (at 
+𝜇𝜇 = 80%). Which error became more likely and which became less likely? 
+(e) In one or two sentences, explain what would happen to the power computed in part (c) if 
+the engineer instead used 𝑛𝑛 = 50 batches (with 𝛼𝛼= 0.05 and all else unchanged), and 
+briefly explain why. (No calculation is required, but you are welcome to check your intuition 
+by recomputing 𝛽𝛽 and power at 𝑛𝑛 = 50.) 
+ 
+Solution 
+(a) 
+𝑆𝑆𝑆𝑆 = 𝜎𝜎𝑋𝑋/√𝑛𝑛 = 4/√30 = 0.7303     
+Critical value: 𝑧𝑧0.05 = 1.645  reject 𝐻𝐻₀ if 𝑥𝑥𝑥 > 78 + 1.645(0.7303) = 79.20 
+(b) 
+(i) A Type I error is rejecting 𝐻𝐻₀ when it is true: concluding that the new catalyst improves 
+the mean yield when it actually does not (𝜇𝜇 ≤ 78%). In practice, the plant would adopt a 
+new catalyst that gives no real benefit. 
+(ii) If the catalyst has no effect, 𝜇𝜇 = 78%, and the test rejects 𝐻𝐻₀ exactly when 𝑥𝑥𝑥 > 79.20: 
+𝑃𝑃[𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟 𝐻𝐻₀ | 𝜇𝜇= 78] = 𝑃𝑃[𝑀𝑀𝑛𝑛> 79.20 | 𝜇𝜇= 78] = 𝑃𝑃[𝑍𝑍 > (79.20 −78)/0.7303]  
+𝑃𝑃[𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟 𝐻𝐻₀ | 𝜇𝜇= 78] = 𝑃𝑃[𝑍𝑍 > 1.645] = 0.05  
+This equals 𝛼𝛼: the probability of a Type I error is the significance level chosen in advance, 
+and it does not depend on 𝑛𝑛 or on any alternative value of 𝜇𝜇. (For a true mean below 78% 
+the probability of rejecting would be even smaller, so 𝛼𝛼 is the largest Type I error probability 
+allowed under 𝐻𝐻₀.) 
+(c) 
+(i) A Type II error is failing to reject 𝐻𝐻₀ when it is false: not detecting a real improvement, 
+so the engineer would miss a catalyst that truly raises the yield  a missed detection. 
+(ii)  
+𝛽𝛽 = 𝑃𝑃[𝑀𝑀𝑛𝑛≤79.20 | 𝜇𝜇= 80] = 𝑃𝑃[𝑍𝑍≤(79.20 −80)/0.7303] = 𝑃𝑃[𝑍𝑍 ≤ −1.094] = 0.137  
+
+=== PDF PAGE 14 ===
+𝑃𝑃𝑃𝑃𝑃𝑃𝑃𝑃𝑃𝑃 = 1 − 𝛽𝛽 = 0.863  
+(d) 
+𝑧𝑧0.01 = 2.326  reject 𝐻𝐻₀ if 𝑥𝑥𝑥 > 78 + 2.326(0.7303) = 79.70 
+Type I error probability: by construction 𝛼𝛼 = 0.01, since 𝑃𝑃[𝑀𝑀𝑛𝑛> 79.70 | 𝜇𝜇 = 78] =
+ 𝑃𝑃[𝑍𝑍 > 2.326] = 0.01. 
+𝛽𝛽 = 𝑃𝑃[𝑀𝑀𝑛𝑛≤ 79.70 | 𝜇𝜇 = 80] = 𝑃𝑃[𝑍𝑍 ≤ (79.70 − 80)/0.7303]   
+𝛽𝛽= 𝑃𝑃[𝑍𝑍 ≤ −0.411] = 0.340 (Type II error probability), 
+The Type I error became less likely (0.05  0.01), but the Type II error became more likely 
+(0.137  0.340). Lowering 𝛼𝛼 moves the critical value farther from 𝜇𝜇₀, which makes 
+rejection harder: fewer false alarms, but more missed detections. For a fixed sample size, 
+the two error probabilities cannot both be reduced by moving the critical value; 𝛼𝛼 should 
+be chosen according to the relative cost of each error. 
+(e) 
+Increasing the sample size decreases the standard error (𝜎𝜎𝑋𝑋/√𝑛𝑛), which sharpens 
+(narrows) both sampling distributions (the one under 𝐻𝐻₀ and the one under the true 𝜇𝜇=
+80). A narrower spread means the critical value sits relatively farther, in standard-error 
+units, from the true mean, so less of the true-𝜇𝜇 distribution falls on the “fail to reject” side 
+of the critical value. This reduces 𝛽𝛽 and increases power.  
+ 
+ 
+12) (10 points) Components from two independent suppliers are tested for tensile strength 
+(MPa): 
+ 
+ 
+𝒏𝒏 
+Sample mean 
+Sample SD 𝜎𝜎ො 
+Supplier 1 
+10 
+502.4 
+6.1 
+Supplier 2 
+15 
+495.8 
+12.3 
+ 
+Test 𝐻𝐻₀: 𝜇𝜇₁ = 𝜇𝜇₂ vs. 𝐻𝐻₁: 𝜇𝜇₁ ≠ 𝜇𝜇₂ at 𝛼𝛼 = 0.05. (note that the population standard deviations 
+are not known) 
+(a) 
+Which test should be used by default, and why? Why is a paired test not appropriate 
+here? 
+(b) 
+Carry out the Welch test by calculating SE, 𝑡𝑡𝑊𝑊𝑜𝑜𝑜𝑜𝑜𝑜, degrees of freedom 𝜙𝜙, critical value, 
+p-value, and the 95 % confidence interval for 𝜇𝜇₁ − 𝜇𝜇₂. 
+(c) 
+Carry out the pooled (Student) test by calculating 𝜎𝜎ˆ𝑝𝑝2, 𝑡𝑡𝑝𝑝𝑜𝑜𝑜𝑜𝑜𝑜, 𝜙𝜙, critical value and p-value. 
+(d) 
+Compare the two analyses. Is the similar-variance assumption plausible here? Do the 
+decisions differ? 
+ 
+ 
+
+=== PDF PAGE 15 ===
+Solution 
+(a) 
+ 
+Use the Welch test by default: it does not assume equal variances, and it matches the pooled 
+test when the pooled conditions hold. A paired test is not appropriate because the two 
+samples come from different independent components of different suppliers, and sample 
+sizes differ (10 vs. 15): there is no natural pairing of observations, so the samples are 
+independent. 
+(b) 
+𝑎𝑎 = 𝜎𝜎ො1
+2/𝑛𝑛₁ = 6.1²/10 = 3.721;   𝑏𝑏 = 𝜎𝜎ො2
+2/𝑛𝑛₂ = 12.3²/15 = 10.086 
+𝑆𝑆𝑆𝑆 = √𝑎𝑎+ 𝑏𝑏  = √13.807 = 3.716;   𝑥𝑥𝑥₁ − 𝑥𝑥𝑥₂ = 6.6 
+𝑡𝑡𝑊𝑊𝑜𝑜𝑜𝑜𝑜𝑜 = 6.6/3.716 = 1.776. 
+𝜙𝜙 = (𝑎𝑎 + 𝑏𝑏)² / [𝑎𝑎²/(𝑛𝑛₁ − 1) + 𝑏𝑏²/(𝑛𝑛₂ − 1)] = 13.807² / (3.721²/9 + 10.086²/14) =   
+= 190.63/(1.5385 + 7.2663) = 21.65  
+Critical value 𝑡𝑡𝛼𝛼/2,𝜙𝜙= 𝑡𝑡0.025,21.65 = 2.076 ((from Matlab with tinv(1-0.025,21.65), a 
+table with 𝜙𝜙= 21 gives 2.080).   
+𝑝𝑝 = 2𝑃𝑃(𝑇𝑇 > 1.776) = 0.0898 (from Matlab with 2*tcdf(-abs(1.776),21.65)) 
+95 % CI for 𝜇𝜇₁ − 𝜇𝜇₂:  
+(𝑥𝑥𝑥₁ − 𝑥𝑥𝑥₂) ± 𝑡𝑡𝛼𝛼/2,𝜙𝜙 𝑆𝑆𝑆𝑆= 6.6 ± 2.076 × 3.716 = 6.6 ± 7.71 = (−1.11, 14.31) MPa   
+Test: 
+1.776 ൫ห𝑡𝑡𝑊𝑊𝑜𝑜𝑜𝑜𝑜𝑜ห൯< 2.076 (𝑡𝑡𝛼𝛼/2,𝜙𝜙), 𝑝𝑝 = 0.0898 > 0.05, and 0 ∈ CI ⇒ fail to reject 𝐻𝐻₀ (Welch)  
+ 
+(c) 
+𝜎𝜎ො𝑝𝑝2 = [(9)(6.1²) + (14)(12.3²)]/23 = (334.89 + 2118.06)/23 = 106.65;  𝜎𝜎ො𝑝𝑝= 10.33 
+𝑡𝑡𝑝𝑝𝑜𝑜𝑜𝑜𝑜𝑜 = 6.6/(10.33 √(1/10 + 1/15)) = 6.6/(10.33 × 0.4082) = 6.6/4.216 = 1.565;   
+𝜙𝜙 = 10 + 15 − 2 = 23  
+Critical value ±𝑡𝑡0.025,23 = ±2.069  ((from Matlab with tinv(1-0.025,23)) 
+𝑝𝑝 = 0.131 (from Matlab with 2*tcdf(-abs(1.565),23)). 
+ 
+Test: 
+1.565 ൫ห𝑡𝑡𝑝𝑝𝑜𝑜𝑜𝑜𝑜𝑜ห൯< 2.069 (𝑡𝑡𝛼𝛼/2,𝜙𝜙), 𝑝𝑝 = 0.131 > 0.05 ⇒ fail to reject 𝐻𝐻₀ (pooled). 
+ 
+ 
+ 
+ 
+
+=== PDF PAGE 16 ===
+(d) 
+Both tests fail to reject 𝐻𝐻₀, so there is not enough evidence of a difference in mean strength 
+between the suppliers at the 5 % level. The p-values differ (0.090 vs. 0.131) because the 
+pooled test forces a common variance: the ratio of sample variances is (12.3/6.1)² ≈ 4.1, 
+which makes equal variances questionable. The pooled SE (4.216) exceeds the Welch SE 
+(3.716). The Welch test is the safer choice here. 
+ 
+ 
+ 
+13) (10 points) To compare two protective coatings, each of 6 steel bars is cut in two halves: the 
+left half receives coating A and the right half coating B. After exposure, the corrosion depth 
+(µm) is measured: 
+Bar 
+1 
+2 
+3 
+4 
+5 
+6 
+Left (A) 
+12.1 
+15.4 
+9.8 
+18.2 
+13.5 
+16.0 
+Right (B) 
+10.6 
+14.1 
+8.9 
+16.5 
+12.6 
+14.2 
+ 
+(a) Why is this a paired design? Write 𝐻𝐻₀ and 𝐻𝐻₁ in terms of the mean difference 𝜇𝜇𝐷𝐷. 
+(b) Compute the differences 𝑑𝑑ᵢ= Left − Right, the sample mean 𝑑𝑑̅, the unbiased standard 
+deviation 𝜎𝜎ො𝐷𝐷, the standard error SE, the 𝑡𝑡𝑜𝑜𝑜𝑜𝑜𝑜 T-statistic, the critical value, the p-value, and 
+the 95% confidence interval for 𝜇𝜇_𝐷𝐷.  
+With all this information calculate the decision result of the test. 
+ 
+Solution 
+(a)   
+Each bar provides one measurement per coating, so measurements within a bar are 
+dependent (“strong bars stay strong”). 𝐻𝐻0: 𝜇𝜇𝐷𝐷= 𝜇𝜇𝐴𝐴−𝜇𝜇𝐵𝐵= 0 vs. 𝐻𝐻₁: 𝜇𝜇𝐷𝐷≠0 (two-sided), where 
+𝐷𝐷 = Left − Right. 
+  
+(b)   
+Bar 
+1 
+2 
+3 
+4 
+5 
+6 
+𝑑𝑑̅ 
+𝑑𝑑𝑖𝑖 = Left − Right 
+1.5 
+1.3 
+0.9 
+1.7 
+0.9 
+1.8 
+1.35 
+ 
+𝛴𝛴(𝑑𝑑𝑖𝑖−𝑑𝑑̅)² = 0.755 ⇒ 𝜎𝜎ො𝐷𝐷² = 0.755/5 = 0.151  ⇒ 𝜎𝜎ො𝐷𝐷 = 0.3886  
+ 
+𝑆𝑆𝑆𝑆 = 0.3886/√6 = 0.1586;   𝑡𝑡𝑜𝑜𝑜𝑜𝑜𝑜= 1.35/0.1586 = 8.51;   𝜙𝜙= 5 
+ 
+Critical values ±𝑡𝑡𝛼𝛼/2,𝜙𝜙= ±𝑡𝑡0.025,5 = ±2.571 (from Matlab with tinv(1-0.025,5)); 
+ 
+p = 0.00037 (from Matlab with 2*tcdf(-abs(8.51), 5)) 
+ 
+95 % CI: 𝑑𝑑̅ ± 𝑡𝑡𝛼𝛼/2,𝜙𝜙 𝜎𝜎𝐷𝐷ˆ /√𝑛𝑛= 1.35 ± 2.571 × 0.1586 = 1.35 ± 0.408 = (0.94, 1.76) µm 
+
+=== PDF PAGE 17 ===
+ 
+Test: 
+8.51 (|𝑡𝑡𝑜𝑜𝑜𝑜𝑜𝑜|) > 2.571 (𝑡𝑡𝛼𝛼/2,𝜙𝜙) ⇒ reject 𝐻𝐻₀.  
+Coating A bars show a larger corrosion depth than coating B, by about 0.94 to 1.76 µm 
+ 
+ 
+14) (5 points) The Vickers hardness (HV) of specimens given three heat treatments (A, B, C) is 
+measured: 
+ 
+Treatment 
+n 
+Observations (HV) 
+A 
+5 
+241, 229, 252, 236, 247 
+B 
+6 
+259, 248, 262, 255, 251, 260 
+C 
+4 
+238, 244, 233, 240 
+ 
+Test at 𝛼𝛼 = 0.05 whether the mean hardness is the same for all treatments. 
+(a) State the hypotheses and the model. Give 𝑘𝑘, 𝑁𝑁 and the degrees of freedom of 
+𝑆𝑆𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵 and 𝑆𝑆𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊. 
+(b) Compute the group means, group variances and the grand mean. 
+(c) Compute 𝑆𝑆𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊, 𝑀𝑀𝑀𝑀𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊, 𝑆𝑆𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵, and 𝑀𝑀𝑀𝑀𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵. Also verify that 
+𝑀𝑀𝑀𝑀𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊 is the weighted average of the group variances. 
+(d) Compute F, the critical value, and the p-value, and decide. 
+(e) Interpret the result in engineering terms. What can and can you not conclude? 
+What would you do next, and which assumptions underlie the F-test? 
+ 
+Solution 
+(a) 
+ 
+𝐻𝐻₀: 𝜇𝜇𝐴𝐴 = 𝜇𝜇𝐵𝐵 = 𝜇𝜇𝐶𝐶 vs. 𝐻𝐻₁: at least one 𝜇𝜇ᵢ differs.  
+Model: 𝑌𝑌ᵢⱼ = 𝜇𝜇ᵢ + 𝜀𝜀ᵢⱼ, with 𝜀𝜀ᵢⱼ i.i.d. 𝑁𝑁(0, 𝜎𝜎²).  
+Here k = 3, N = 5 + 6 + 4 = 15.  
+df(𝑆𝑆𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵) = 𝑘𝑘 − 1 = 2. 
+df(𝑆𝑆𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊) = 𝑁𝑁 − 𝑘𝑘 = 12. 
+ 
+(b) 
+  
+Treatment 
+𝒏𝒏 
+Mean Ȳᵢ 
+Variance 𝝈𝝈𝝈ᵢ² 
+𝜮𝜮𝜮(𝒀𝒀ᵢⱼ−Ȳᵢ)² 
+A 
+5 
+241.00 
+81.50 
+326.00 
+B 
+6 
+255.83 
+30.17 
+150.83 
+C 
+4 
+238.75 
+20.92 
+62.75 
+
+=== PDF PAGE 18 ===
+ 
+Grand mean Ȳ = (1205 + 1535 + 955)/15 = 3695/15 = 246.33 HV 
+ 
+(c) 
+ 
+𝑆𝑆𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊 = 326.00 + 150.83 + 62.75 = 539.61;    
+𝑀𝑀𝑀𝑀𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊 = 539.58/12 = 44.97 
+𝑆𝑆𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵 = 5(241.00 − 246.33)² + 6(255.83 − 246.33)² + 4(238.75 − 246.33)² 
+                   = 5(28.44) + 6(90.25) + 4(57.51) = 142.22 + 541.50 + 230.03 = 913.75 
+𝑀𝑀𝑀𝑀𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵 = 913.75/2 = 456.88  
+ 
+Verification that 𝑀𝑀𝑀𝑀𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊 is the weighted average of the group variances: 
+𝑀𝑀𝑀𝑀𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊=ൣ∑
+(𝑛𝑛𝑖𝑖−1)
+𝑘𝑘
+𝑖𝑖=1
+𝜎𝜎ො𝑖𝑖
+2൧/(𝑛𝑛−𝑘𝑘) = 4 × 81.50 + 5 × 30.17 + 3 × 20.92 = 539.58/12 =
+ 44.97  ✓ 
+ 
+(d) 
+ 
+𝐹𝐹 = 𝑀𝑀𝑀𝑀𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵/𝑀𝑀𝑀𝑀𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊 = 456.88/44.97 = 10.16 (we are already seeing a large F-
+value, well above 1),   
+𝐹𝐹 ∼ 𝐹𝐹(2, 12) under 𝐻𝐻₀ 
+Critical value 𝐹𝐹(0.05; 2, 12) = 3.885 (from Matlab, doing finv(0.95, 2, 12) ) 
+𝑝𝑝 = 𝑃𝑃(𝐹𝐹₂, ₁₂ ≥ 10.16) = 0.0026 (from Matlab, doing fcdf(10.16,2,12,’upper’) ) 
+𝐹𝐹 = 10.16 > 3.885 (𝑝𝑝 = 0.0026 < 0.05) ⇒ reject 𝐻𝐻₀. 
+ 
+(e) 
+ 
+There is strong evidence that the mean hardness is not the same for all three heat 
+treatments. ANOVA does not say which treatments differ; a post-hoc test such as Tukey’s 
+test is necessary to find out which treatment differs. The F-test assumes independent 
+observations, Gaussian errors, and equal variances across groups (here the sample 
+variances 81.5, 30.2 and 20.9 differ, but with such small samples that is not unusual; residual 
+plots/box plots should be examined).  
+ 
+ 
+ 
+Appendix 
+A1) Before You Begin: Finding Values from the Standard Normal Distribution 
+Some of the problems will require operations on the standard normal distribution, Z~𝑁𝑁(0,1). The 
+operations may be of two types: 
+
+=== PDF PAGE 19 ===
+Operation 1 — Finding a probability from a z-value 
+(used for p-values) 
+Given a value of 𝑧𝑧, find 𝑃𝑃(𝑍𝑍 ≤ 𝑧𝑧), the area under 
+the standard normal curve to the left of 𝑧𝑧. This is a 
+direct lookup. 
+Operation 2 — Finding a z-value from a probability 
+(used for critical values or confidence intervals) 
+Given a tail probability 𝛼𝛼 (or 𝛼𝛼/2), find the z-value 
+𝑧𝑧𝛼𝛼 such that 𝑃𝑃(𝑍𝑍 ≥ 𝑧𝑧𝛼𝛼) = 𝛼𝛼, or the value 𝑧𝑧𝛼𝛼/2  
+such that 𝑃𝑃[|𝑍𝑍| ≥𝑧𝑧𝛼𝛼/2] = 𝛼𝛼/2. This is the reverse 
+operation to Operation 1.   
+Method A: Using the Standard Normal Table 
+Operation 1: The table “Standard Normal Table” in the Appendix A2 gives 𝑃𝑃(𝑍𝑍 ≤ 𝑧𝑧) for 𝑧𝑧 from 
+0.00 to 3.49. To read it: 
+1. Split 𝑧𝑧 into two parts: the value to one decimal place (row) and the hundredths digit (column). 
+For example, for 𝑧𝑧 = 1.75, the row is 1.7 and the column is .05. 
+2. The value 𝑃𝑃(𝑍𝑍 ≤ 𝑧𝑧) is in the cell at the row and column obtained in step 1.  
+3. Example: 𝑃𝑃(𝑍𝑍 ≤ 1.75) = 0.9599 (row 1.7, column .05). 
+4. For a negative 𝑧𝑧, use the symmetry of the Gaussian distribution: 𝑃𝑃(𝑍𝑍 ≤ −𝑧𝑧) = 1 −𝑃𝑃(𝑍𝑍 ≤
+ 𝑧𝑧). So 𝑃𝑃(𝑍𝑍 ≤ −1.75) = 1 − 0.9599 = 0.0401. 
+5. For an upper-tail probability, use 𝑃𝑃(𝑍𝑍> 𝑧𝑧) = 1 −𝑃𝑃(𝑍𝑍 ≤ 𝑧𝑧). 
+ 
+Operation 2: Critical values can be found using the table “Critical values for a Standard Gaussian 
+distribution (~𝑁𝑁(0,1) )” in Appendix A3. 
+ 
+Method B: Using Software (recommended for exact values) 
+Since real engineering work is rarely done from a printed table, you may use any of the following 
+instead of Method A; all give more decimal places than a table: 
+▪ Excel / Google Sheets: =NORM.S.DIST(z, TRUE) returns 𝑃𝑃(𝑍𝑍 ≤ 𝑧𝑧).  =NORM.S.INV(p) 
+returns the z-value with 𝑃𝑃(𝑍𝑍 ≤ 𝑧𝑧) = 𝑝𝑝. 
+▪ Python (scipy): from scipy.stats import norm; norm.cdf(z) returns Φ(𝑧𝑧); 
+norm.ppf(p) returns the inverse. 
+▪ Matlab: normcdf(z) returns 𝑃𝑃(𝑍𝑍 ≤ 𝑧𝑧).  norminv(p) returns the z-value with 𝑃𝑃(𝑍𝑍 ≤ 𝑧𝑧) =
+ 𝑝𝑝. 
+▪ A calculator with a normalcdf / invNorm function (common on graphing calculators) does the 
+same two operations. 
+ 
+ 
+Ten Deutsche Mark note featuring Carl Friedrich Gauss and the 
+normal distribution curve (part of the final series of German 
+banknotes before switching to the Euro in 2002. 
+
+=== PDF PAGE 20 ===
+A2) Standard Normal Table 
+The table gives  𝑃𝑃(𝑍𝑍 ≤ 𝑧𝑧) for the standard normal distribution, for 𝑧𝑧 = 0.00 to 3.49. Find the row 
+for 𝑧𝑧 to one decimal place, then the column for the hundredths digit. For negative 𝑧𝑧, use 𝑃𝑃(𝑍𝑍 ≤
+ −𝑧𝑧) = 1 −𝑃𝑃(𝑍𝑍 ≤ 𝑧𝑧). 
+ 
+𝒛𝒛 
+.00 
+.01 
+.02 
+.03 
+.04 
+.05 
+.06 
+.07 
+.08 
+.09 
+0.0 
+0.5000 
+0.5040 
+0.5080 
+0.5120 
+0.5160 
+0.5199 
+0.5239 
+0.5279 
+0.5319 
+0.5359 
+0.1 
+0.5398 
+0.5438 
+0.5478 
+0.5517 
+0.5557 
+0.5596 
+0.5636 
+0.5675 
+0.5714 
+0.5753 
+0.2 
+0.5793 
+0.5832 
+0.5871 
+0.5910 
+0.5948 
+0.5987 
+0.6026 
+0.6064 
+0.6103 
+0.6141 
+0.3 
+0.6179 
+0.6217 
+0.6255 
+0.6293 
+0.6331 
+0.6368 
+0.6406 
+0.6443 
+0.6480 
+0.6517 
+0.4 
+0.6554 
+0.6591 
+0.6628 
+0.6664 
+0.6700 
+0.6736 
+0.6772 
+0.6808 
+0.6844 
+0.6879 
+0.5 
+0.6915 
+0.6950 
+0.6985 
+0.7019 
+0.7054 
+0.7088 
+0.7123 
+0.7157 
+0.7190 
+0.7224 
+0.6 
+0.7257 
+0.7291 
+0.7324 
+0.7357 
+0.7389 
+0.7422 
+0.7454 
+0.7486 
+0.7517 
+0.7549 
+0.7 
+0.7580 
+0.7611 
+0.7642 
+0.7673 
+0.7704 
+0.7734 
+0.7764 
+0.7794 
+0.7823 
+0.7852 
+0.8 
+0.7881 
+0.7910 
+0.7939 
+0.7967 
+0.7995 
+0.8023 
+0.8051 
+0.8078 
+0.8106 
+0.8133 
+0.9 
+0.8159 
+0.8186 
+0.8212 
+0.8238 
+0.8264 
+0.8289 
+0.8315 
+0.8340 
+0.8365 
+0.8389 
+1.0 
+0.8413 
+0.8438 
+0.8461 
+0.8485 
+0.8508 
+0.8531 
+0.8554 
+0.8577 
+0.8599 
+0.8621 
+1.1 
+0.8643 
+0.8665 
+0.8686 
+0.8708 
+0.8729 
+0.8749 
+0.8770 
+0.8790 
+0.8810 
+0.8830 
+1.2 
+0.8849 
+0.8869 
+0.8888 
+0.8907 
+0.8925 
+0.8944 
+0.8962 
+0.8980 
+0.8997 
+0.9015 
+1.3 
+0.9032 
+0.9049 
+0.9066 
+0.9082 
+0.9099 
+0.9115 
+0.9131 
+0.9147 
+0.9162 
+0.9177 
+1.4 
+0.9192 
+0.9207 
+0.9222 
+0.9236 
+0.9251 
+0.9265 
+0.9279 
+0.9292 
+0.9306 
+0.9319 
+1.5 
+0.9332 
+0.9345 
+0.9357 
+0.9370 
+0.9382 
+0.9394 
+0.9406 
+0.9418 
+0.9429 
+0.9441 
+1.6 
+0.9452 
+0.9463 
+0.9474 
+0.9484 
+0.9495 
+0.9505 
+0.9515 
+0.9525 
+0.9535 
+0.9545 
+1.7 
+0.9554 
+0.9564 
+0.9573 
+0.9582 
+0.9591 
+0.9599 
+0.9608 
+0.9616 
+0.9625 
+0.9633 
+1.8 
+0.9641 
+0.9649 
+0.9656 
+0.9664 
+0.9671 
+0.9678 
+0.9686 
+0.9693 
+0.9699 
+0.9706 
+1.9 
+0.9713 
+0.9719 
+0.9726 
+0.9732 
+0.9738 
+0.9744 
+0.9750 
+0.9756 
+0.9761 
+0.9767 
+2.0 
+0.9772 
+0.9778 
+0.9783 
+0.9788 
+0.9793 
+0.9798 
+0.9803 
+0.9808 
+0.9812 
+0.9817 
+2.1 
+0.9821 
+0.9826 
+0.9830 
+0.9834 
+0.9838 
+0.9842 
+0.9846 
+0.9850 
+0.9854 
+0.9857 
+2.2 
+0.9861 
+0.9864 
+0.9868 
+0.9871 
+0.9875 
+0.9878 
+0.9881 
+0.9884 
+0.9887 
+0.9890 
+2.3 
+0.9893 
+0.9896 
+0.9898 
+0.9901 
+0.9904 
+0.9906 
+0.9909 
+0.9911 
+0.9913 
+0.9916 
+2.4 
+0.9918 
+0.9920 
+0.9922 
+0.9925 
+0.9927 
+0.9929 
+0.9931 
+0.9932 
+0.9934 
+0.9936 
+2.5 
+0.9938 
+0.9940 
+0.9941 
+0.9943 
+0.9945 
+0.9946 
+0.9948 
+0.9949 
+0.9951 
+0.9952 
+2.6 
+0.9953 
+0.9955 
+0.9956 
+0.9957 
+0.9959 
+0.9960 
+0.9961 
+0.9962 
+0.9963 
+0.9964 
+
+=== PDF PAGE 21 ===
+𝒛𝒛 
+.00 
+.01 
+.02 
+.03 
+.04 
+.05 
+.06 
+.07 
+.08 
+.09 
+2.7 
+0.9965 
+0.9966 
+0.9967 
+0.9968 
+0.9969 
+0.9970 
+0.9971 
+0.9972 
+0.9973 
+0.9974 
+2.8 
+0.9974 
+0.9975 
+0.9976 
+0.9977 
+0.9977 
+0.9978 
+0.9979 
+0.9979 
+0.9980 
+0.9981 
+2.9 
+0.9981 
+0.9982 
+0.9982 
+0.9983 
+0.9984 
+0.9984 
+0.9985 
+0.9985 
+0.9986 
+0.9986 
+3.0 
+0.9987 
+0.9987 
+0.9987 
+0.9988 
+0.9988 
+0.9989 
+0.9989 
+0.9989 
+0.9990 
+0.9990 
+3.1 
+0.9990 
+0.9991 
+0.9991 
+0.9991 
+0.9992 
+0.9992 
+0.9992 
+0.9992 
+0.9993 
+0.9993 
+3.2 
+0.9993 
+0.9993 
+0.9994 
+0.9994 
+0.9994 
+0.9994 
+0.9994 
+0.9995 
+0.9995 
+0.9995 
+3.3 
+0.9995 
+0.9995 
+0.9995 
+0.9996 
+0.9996 
+0.9996 
+0.9996 
+0.9996 
+0.9996 
+0.9997 
+3.4 
+0.9997 
+0.9997 
+0.9997 
+0.9997 
+0.9997 
+0.9997 
+0.9997 
+0.9997 
+0.9997 
+0.9998 
+ 
+ 
+ 
+ 
+ 
+ 
+A3) Critical values for a Standard Gaussian distribution (~𝑵𝑵(𝟎𝟎, 𝟏𝟏) ) 
+ 
+Confidence level  
+(1 − 𝛼𝛼) 
+𝛼𝛼 
+𝛼𝛼/2 
+𝑧𝑧𝛼𝛼 
+𝑧𝑧𝛼𝛼/2 
+0.75 
+0.25 
+0.125 
+0.674 
+1.150 
+0.76 
+0.24 
+0.120 
+0.706 
+1.175 
+0.77 
+0.23 
+0.115 
+0.739 
+1.200 
+0.78 
+0.22 
+0.110 
+0.772 
+1.227 
+0.79 
+0.21 
+0.105 
+0.806 
+1.254 
+0.80 
+0.20 
+0.100 
+0.842 
+1.282 
+0.81 
+0.19 
+0.095 
+0.878 
+1.311 
+0.82 
+0.18 
+0.090 
+0.915 
+1.341 
+0.83 
+0.17 
+0.085 
+0.954 
+1.372 
+0.84 
+0.16 
+0.080 
+0.994 
+1.405 
+0.85 
+0.15 
+0.075 
+1.036 
+1.440 
+0.86 
+0.14 
+0.070 
+1.080 
+1.476 
+0.87 
+0.13 
+0.065 
+1.126 
+1.514 
+0.88 
+0.12 
+0.060 
+1.175 
+1.555 
+0.89 
+0.11 
+0.055 
+1.227 
+1.598 
+0.90 
+0.10 
+0.050 
+1.282 
+1.645 
+0.91 
+0.09 
+0.045 
+1.341 
+1.695 
+0.92 
+0.08 
+0.040 
+1.405 
+1.751 
+0.93 
+0.07 
+0.035 
+1.476 
+1.812 
+
+=== PDF PAGE 22 ===
+Confidence level  
+(1 − 𝛼𝛼) 
+𝛼𝛼 
+𝛼𝛼/2 
+𝑧𝑧𝛼𝛼 
+𝑧𝑧𝛼𝛼/2 
+0.94 
+0.06 
+0.030 
+1.555 
+1.881 
+0.95 
+0.05 
+0.025 
+1.645 
+1.960 
+0.96 
+0.04 
+0.020 
+1.751 
+2.054 
+0.97 
+0.03 
+0.015 
+1.881 
+2.170 
+0.98 
+0.02 
+0.010 
+2.054 
+2.326 
+0.99 
+0.01 
+0.005 
+2.326 
+2.576 
+ 
+ 
+ 
+ 
+A4) Finding Distribution Values 
+A number of exercises require critical values or p-values of the t and F distributions. You can 
+calculate these values using some widely available software. The following tables provide you 
+with a reference of how to calculate the values on different software (the tables also include 
+information for the standard normal distribution, which is useful in case the needed information is 
+not included in the previous tables A2 and A3): 
+Quantity 
+Excel / Sheets 
+R 
+Two-sided critical value 𝑡𝑡(𝛼𝛼/2, 𝜙𝜙) 
+=T.INV.2T(𝛼𝛼, 𝜙𝜙) 
+qt(1 −𝛼𝛼/2, 𝜙𝜙) 
+One-sided upper critical value 𝑡𝑡(𝛼𝛼, 𝜙𝜙) 
+=T.INV(1 −𝛼𝛼, 𝜙𝜙) 
+qt(1 −𝛼𝛼, 𝜙𝜙) 
+Two-sided p-value of observed T 
+=T.DIST.2T(ABS(t), 𝜙𝜙) 
+2*pt(−abs(t), 𝜙𝜙) 
+Lower-tail p-value P(T ≤ t) 
+=T.DIST(t, 𝜙𝜙, TRUE) 
+pt(t, 𝜙𝜙) 
+Critical value of F (upper tail, 𝛼𝛼) 
+=F.INV.RT(𝛼𝛼, 𝜙𝜙1, 𝜙𝜙2) 
+qf(1 −𝛼𝛼, 𝜙𝜙1, 𝜙𝜙2) 
+p-value of observed F (upper tail) 
+=F.DIST.RT(F, 𝜙𝜙1, 𝜙𝜙2) 
+pf(F, 𝜙𝜙1, 𝜙𝜙2, lower.tail=FALSE) 
+Standard normal quantile / cdf 
+=NORM.S.INV(p) / 
+=NORM.S.DIST(z, TRUE) 
+qnorm(p) / pnorm(z) 
+ 
+Quantity 
+Python (scipy.stats) 
+Matlab 
+Two-sided critical value 𝑡𝑡(𝛼𝛼/2, 𝜙𝜙) 
+t.ppf(1 −𝛼𝛼/2, 𝜙𝜙) 
+tinv(1 −𝛼𝛼/2, 𝜙𝜙) 
+One-sided upper critical value 𝑡𝑡(𝛼𝛼, 𝜙𝜙) 
+t.ppf(1 −𝛼𝛼, 𝜙𝜙) 
+tinv(1 −𝛼𝛼, 𝜙𝜙) 
+Two-sided p-value of observed T 
+2*t.sf(abs(t), 𝜙𝜙) 
+2*tcdf(-abs(t), 𝜙𝜙) 
+Lower-tail p-value P(T ≤ t) 
+t.cdf(t, 𝜙𝜙) 
+tcdf(t, 𝜙𝜙) 
+Critical value of F (upper tail, 𝛼𝛼) 
+f.ppf(1 −𝛼𝛼, 𝜙𝜙1, 𝜙𝜙2) 
+finv(1 −𝛼𝛼, 𝜙𝜙1, 𝜙𝜙2) 
+p-value of observed F (upper tail) 
+f.sf(F, 𝜙𝜙1, 𝜙𝜙2) 
+1 - fcdf(F, 𝜙𝜙1, 𝜙𝜙2) or 
+fcdf(F, 𝜙𝜙1, 𝜙𝜙2,'upper') 
+Standard normal quantile / cdf 
+norm.ppf(p) / norm.cdf(z) 
+norminv(p) / normcdf(z) 
+ 
+Example (Python): the two-sided 95 % critical value for 𝜙𝜙= 11 is from scipy import stats; 
+stats.t.ppf(0.975, 11) = 2.201.  The upper-tail p-value for F = 10 with (2, 12) degrees of 
+
+=== PDF PAGE 23 ===
+freedom is  stats.f.sf(10, 2, 12) = 0.0028. 
+Example (Matlab): norminv(0.975) = 1.96; tinv(0.975, 11) returns 2.201; 2*tcdf(-2.674, 
+11) returns 0.0217; finv(0.95, 2, 12) returns 3.885; 1-fcdf(10.16, 2, 12) returns 0.0026. 
+ 
+Note: This homework set and its solutions has been prepared with the assistance of Anthropic 
+Claude Sonnet 5.5 Medium. The process that was followed consisted of providing Claude with 
+the slide set and a list of exercises requests. The list included a description of the type of question 
+that was requested for the topic (e.g., conceptual questions for topics A, B and C, problems 
+exercises for topics D, E, and F). Claude returned homework questions with their solutions. The 
+first draft returned by Claude was reviewed and changes made as needed. Some parts of a 
+problem were removed, some parts were added, some problems were combined into one, some 
+problems were eliminated, some problems where modified to connect more directly with the 
+material seen in class. Problem 3 was not provided by Claude but was inspired in one provided 
+by Claude (to derive the variance of the sample mean). When needed solutions were edited to fill 
+in gaps or complete the explanation (for example, to include the commands used to do 
+calculations in Matlab). The process was repeated as many times as needed (in some cases up 
+to four reviews plus revise cycles). Claude was also helpful in providing the tables found in the 
+Appendices.  
+ 

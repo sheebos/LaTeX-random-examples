@@ -1,0 +1,276 @@
+% Standalone exam. pdfLaTeX. Solutions are in a separate document.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,array,tabularx,enumitem,xcolor,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\renewcommand{\arraystretch}{1.25}
+\newcount\workcount
+\newcommand{\work}[1]{\par\begingroup\color{black!22}\workcount=0\loop\ifnum\workcount<#1\vspace{0.22in}\hrule height0.2pt\advance\workcount by1\repeat\endgroup\par}
+\newcommand{\question}[4]{\newpage{\Large\bfseries #1. #2}\par\textbf{#3 points}\hfill Suggested time: #4 minutes\par\hrule\vspace{6pt}}
+\newcommand{\partq}[3]{\par\textbf{(#1) [#2 points]} #3\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SE}{\mathrm{SE}}
+\begin{document}
+{\LARGE\bfseries ENGR-701 Practice Exam}\par
+{\large Statistics \quad\textbullet\quad 90 minutes \quad\textbullet\quad 100 points}
+
+Name: \hrulefill\qquad Date: \rule{1.4in}{0.4pt}
+
+\textbf{Instructions}
+\begin{itemize}[leftmargin=*,itemsep=5pt]
+\item Answer all eight questions. Show formulas, substitutions, units, and conclusions; correct work earns partial credit.
+\item Use a scientific calculator, one double-sided sheet of notes, and the lookup values on page 10. During this timed practice, do not use AI, software, or electronic reference materials.
+\item There is no need to memorize critical values. All distribution values needed are supplied. Table-based probability bounds are acceptable where requested; do not invent exact $p$-values.
+\item Keep several digits during calculations; round reported quantities reasonably. For sample-size planning, round the final required count upward.
+\item For one-sided tests, include the null boundary in $H_0$. Choose the direction from the engineering question, not from the observed data.
+\item Each question has its own writing page. The lines are guides: you may draw, use the margins inside the page, or continue on a separate sheet marked with the question number.
+\end{itemize}
+
+\textbf{Suggested pacing}
+\begin{center}
+\begin{tabular}{clrr}
+Question & Topic & Points & Minutes\\\hline
+1 & Concepts and notation & 10 & 8\\
+2 & Joint probabilities and dependence & 12 & 10\\
+3 & Reading and drawing box plots & 8 & 6\\
+4 & Monte Carlo confidence and precision & 12 & 10\\
+5 & One-sided testing, errors, and power & 18 & 16\\
+6 & Two independent samples & 14 & 10\\
+7 & Matched observations & 12 & 9\\
+8 & Comparing three treatments & 14 & 13\\\hline
+ & Working time & 100 & 82\\
+ & Check work & & 8\\
+\end{tabular}
+\end{center}
+
+\textbf{About this practice exam.} Original AI-generated questions based on the
+ENGR-701 \textit{Statistics Homework---Solutions} and \textit{Statistics} slides
+(Oct. 15--29, 2026). It follows the homework's conceptual, calculation, and
+interpretation style, while also testing lecture material not directly assessed
+in the homework. It is not an official RIT examination or a prediction of its
+questions. A worked key is provided separately; keep it closed during practice.
+
+\question{1}{Concepts and notation}{10}{8}
+\partq{a}{3}{Consider the process $\{X(t,\omega):t\in I,\omega\in\Omega\}$.
+For each case, identify the resulting object: (i) fix $t$ and vary $\omega$;
+(ii) fix $\omega$ and vary $t$; (iii) fix both.}
+\work{5}
+\partq{b}{3}{Suppose $X$ and $Y$ have finite, positive standard deviations.
+What does $\rho_{X,Y}=-1$ mean? If instead $\rho_{X,Y}=0$, must $X$ and $Y$
+be independent? Explain briefly.}
+\work{5}
+\partq{c}{4}{For $n$ independent Gaussian measurements with unknown population
+SD, why does the one-sample statistic use a $t$ distribution instead of an exact
+standard normal distribution? State its degrees of freedom. Which is unbiased
+for its population counterpart: sample variance $s^2$ with denominator $n-1$,
+sample SD $s$, or both?}
+\work{7}
+
+\question{2}{Joint probabilities and dependence}{12}{10}
+A component's inspection is modeled by two random variables: $X=1$ if a visible
+defect is present, and $X=0$ otherwise; $Y$ is the number of adjustment steps,
+which is either 0 or 2. Their joint probability mass function is:
+\begin{center}
+\begin{tabular}{c|cc}
+ & $Y=0$ & $Y=2$\\\hline
+$X=0$ & 0.30 & 0.20\\
+$X=1$ & 0.10 & 0.40
+\end{tabular}
+\end{center}
+\partq{a}{3}{Compute $P(X=1)$, $P(Y=2)$, and $P(Y=2\mid X=1)$.}
+\work{5}
+\partq{b}{3}{Are $X$ and $Y$ independent? Demonstrate your answer using
+one joint probability and the appropriate product of marginal probabilities.}
+\work{4}
+\partq{c}{6}{Compute $\E[X]$, $\E[Y]$, $\E[XY]$, and $\operatorname{Cov}(X,Y)$.
+Interpret the sign of the covariance in this context.}
+\work{7}
+
+\question{3}{Read the plot, then choose the convention}{8}{6}
+An engineering report summarizes completion times (minutes) with
+$Q_1=12$, median $=16$, and $Q_3=20$. The minimum is 8. The largest value
+is 35, the second-largest is 29, and all remaining values lie between 8 and 29.
+The report's plotted whiskers extend to 8 and 35, but its caption does not
+define the whiskers.
+\partq{a}{3}{Compute the IQR and both Tukey fences. Would Tukey's rule flag 35?
+Under Tukey's convention, where should the upper whisker stop?}
+\work{5}
+\partq{b}{3}{Draw a horizontal Tukey box plot consistent with the summary.
+Label the median, quartiles, whisker endpoints, potential outlier, and units.
+What convention does the report's original whisker placement suggest?}
+\vspace{1.65in}
+\partq{c}{2}{A second group's box overlaps this box. A colleague concludes
+that the population means are equal. Is that conclusion justified by overlap
+alone? Explain in one or two sentences.}
+\work{5}
+
+\question{4}{Simulation output as a statistical sample}{12}{10}
+A Monte Carlo beam model returns an output $Y_i=g(\mathbf X^{(i)})$ in mm.
+The random inputs are independent across runs, so the outputs are i.i.d. with
+finite variance. From 400 runs, the output mean is 8.20 mm and sample SD is
+3.00 mm. These 400 runs took 2.00 minutes.
+\partq{a}{3}{The target is $\theta=\E[g(\mathbf X)]$. Identify its estimator.
+Which property makes the estimator unbiased, and which theorem justifies an
+approximate normal confidence interval for many runs?}
+\work{5}
+\partq{b}{5}{Using the course's large-sample normal approximation, compute
+the estimated SE, 95\% margin of error, and 95\% CI for $\theta$.
+Explain what the confidence level means.}
+\work{7}
+\partq{c}{4}{Use 3.00 mm as a pilot SD to plan a 95\% margin of error of at
+most 0.10 mm. How many \emph{total} runs are needed? Assuming time scales
+linearly, how long would that total run count take?}
+\work{6}
+
+\question{5}{A real improvement or a false alarm?}{18}{16}
+A new control algorithm is intended to increase a process's mean output above
+100 units. The population SD is known to be 5.00 units. An engineer collects
+25 independent Gaussian observations and obtains $\bar x=102.00$ units.
+The planned test is upper-tailed, with $\alpha=0.05$.
+\partq{a}{3}{Define the population parameter and state $H_0$ and $H_1$.
+Explain why an upper-tailed test fits the decision.}
+\work{4}
+\partq{b}{5}{Compute SE, the observed $z$, the upper-tail $p$-value, and
+the decision at $\alpha=0.05$. State the engineering conclusion and what
+the $p$-value measures.}
+\work{6}
+\partq{c}{4}{Express the rejection region as a cutoff for $\bar x$.
+Describe a Type I error in this study and give its probability at $\mu=100$.
+Would this same observed sample reject at $\alpha=0.01$?}
+\work{5}
+\partq{d}{6}{Suppose the true mean is actually $\mu=103$ units. For the
+\emph{original} $\alpha=0.05$ test, find the probability $\beta$ of failing
+to detect the improvement and find power. Use a probability bound or linear
+interpolation between the supplied normal-table entries. Explain qualitatively
+how increasing $n$, with everything else fixed, changes power.}
+\work{6}
+
+\question{6}{Two independent suppliers}{14}{10}
+Independent random samples of 9 components from each of two suppliers are
+tested. Each supplier's strength distribution is approximately Gaussian, with
+no severe outliers. The population SDs are unknown, and equal population
+variances are not assumed.
+\begin{center}
+\begin{tabular}{lrrr}
+ & $n$ & Mean (MPa) & Sample SD (MPa)\\\hline
+Supplier A & 9 & 52.0 & 6.0\\
+Supplier B & 9 & 49.0 & 3.0
+\end{tabular}
+\end{center}
+\partq{a}{3}{State the hypotheses for a difference in population means.
+Which two-sample test is the default here? Does the equal sample size make
+this a paired design? Explain.}
+\work{5}
+\partq{b}{6}{Using the appropriate independent-samples test, calculate
+the SE for A minus B, the test statistic, and the approximate degrees of
+freedom. Use the next lower supplied integer df row for subsequent lookups.}
+\work{7}
+\partq{c}{5}{Use $\alpha=0.05$ to find the two-sided critical value,
+make the decision, and form a 95\% CI for $\mu_A-\mu_B$ using that df row.
+Give a table-based bound on the two-sided $p$-value and interpret the result.}
+\work{7}
+
+\question{7}{Before and after on the same units}{12}{9}
+Five independent specimens are measured before and after treatment. The
+differences $d_i=\text{after}-\text{before}$, in MPa, are:
+\[
+1,\quad 2,\quad 1,\quad 3,\quad 3.
+\]
+Assume the population of within-specimen differences is Gaussian.
+\partq{a}{3}{Why is pairing appropriate? Define the population parameter
+and state $H_0$ and $H_1$ for a two-sided treatment effect.}
+\work{5}
+\partq{b}{5}{Compute $\bar d$, the unbiased sample variance $s_D^2$,
+the estimated SE, the $t$ statistic, and the degrees of freedom.}
+\work{7}
+\partq{c}{4}{At $\alpha=0.05$, decide using a critical value and compute
+a 95\% CI. Give a two-sided $p$-value bound using the supplied table and
+state the direction of the estimated effect.}
+\work{7}
+
+\question{8}{Three heat treatments}{14}{13}
+Independent specimens receive one of three treatments. The measured response
+is strength in MPa. Assume independent Gaussian errors with a common variance.
+The sample summaries are:
+\begin{center}
+\begin{tabular}{lrrr}
+Treatment & $n_i$ & Group mean (MPa) & Sample variance (MPa$^2$)\\\hline
+A & 4 & 10.0 & 4.0\\
+B & 4 & 12.0 & 4.0\\
+C & 4 & 15.0 & 4.0
+\end{tabular}
+\end{center}
+\partq{a}{3}{State $H_0$ and $H_1$, and identify the number of groups,
+total sample size, and between/within degrees of freedom.}
+\work{4}
+\partq{b}{7}{Compute the grand mean, $SS_{\rm within}$,
+$SS_{\rm between}$, both mean squares, and the ANOVA $F$ statistic.
+Label the degrees of freedom used in the $F$ lookup.}
+\work{8}
+\partq{c}{4}{At $\alpha=0.05$, decide using the supplied critical value
+and give a table-based $p$-value bound. What can you conclude, what can you
+\emph{not} conclude about particular pairs, and what follow-up would identify
+which pairs differ?}
+\work{6}
+
+\newpage
+{\Large\bfseries Lookup values supplied with this practice exam}\par
+Keep this page available during the timed attempt. Values are rounded;
+do not use statistical software. Probability bounds are sufficient when a
+table does not provide an exact value.
+
+\textbf{1. Standard normal left-cumulative probabilities}
+
+Each entry is $\Phi(z)=P(Z\le z)$ for $Z\sim N(0,1)$.
+For negative values, use symmetry: $\Phi(-z)=1-\Phi(z)$.
+\begin{center}
+\begin{tabular}{cr@{\qquad\qquad}cr}
+$z$ & $\Phi(z)$ & $z$ & $\Phi(z)$\\\hline
+0.00 & 0.5000 & 1.00 & 0.8413\\
+1.35 & 0.9115 & 1.36 & 0.9131\\
+1.64 & 0.9495 & 1.65 & 0.9505\\
+1.96 & 0.9750 & 2.00 & 0.9772\\
+2.32 & 0.9898 & 2.33 & 0.9901
+\end{tabular}
+\end{center}
+
+\textbf{2. Standard normal critical values (upper-tail convention)}
+
+$P(Z>z_q)=q$. For two-sided confidence $1-\alpha$, use $q=\alpha/2$.
+\begin{center}
+\begin{tabular}{c|rrrr}
+$q$ & 0.10 & 0.05 & 0.025 & 0.01\\\hline
+$z_q$ & 1.282 & 1.645 & 1.960 & 2.326
+\end{tabular}
+\end{center}
+
+\textbf{3. Student t critical values (\emph{one-tail} column headings)}
+
+Entry $t_{q,\phi}$ satisfies $P(T_\phi>t_{q,\phi})=q$.
+Use row $\phi$ = df; if an approximate df lies between supplied rows, use
+the next lower row for a conservative critical value and approximate bounds.
+\begin{center}
+\begin{tabular}{c|rrrrr}
+df $\phi$ & $q=.10$ & $.05$ & $.025$ & $.01$ & $.005$\\\hline
+4 & 1.533 & 2.132 & 2.776 & 3.747 & 4.604\\
+11 & 1.363 & 1.796 & 2.201 & 2.718 & 3.106
+\end{tabular}
+\end{center}
+For a positive observed magnitude between two entries, its upper-tail
+probability lies between the corresponding $q$ values. A two-sided probability
+has \emph{both} symmetric tails; report the resulting bound.
+
+\textbf{4. F critical values (upper-tail convention)}
+
+Entry $F_q(d_1,d_2)$ satisfies $P(F_{d_1,d_2}>F_q)=q$.
+$d_1$ is numerator df; $d_2$ is denominator df.
+\begin{center}
+\begin{tabular}{cc|rr}
+$d_1$ & $d_2$ & $q=.05$ & $q=.01$\\\hline
+2 & 9 & 4.256 & 8.022
+\end{tabular}
+\end{center}
+The ANOVA F test uses an upper tail. Do not double its tail probability.
+\end{document}

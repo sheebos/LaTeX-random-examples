@@ -1,0 +1,298 @@
+% Standalone worked key. Keep separate from the timed exam.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,array,tabularx,enumitem,xcolor,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\definecolor{navy}{HTML}{173E68}
+\newcommand{\heading}[2]{\par\vspace{7pt}{\large\bfseries\color{navy}#1. #2}\par}
+\newcommand{\partkey}[2]{\par\textbf{(#1)} #2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SE}{\mathrm{SE}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+{\LARGE\bfseries\color{navy} ENGR-701 Practice Exam: Worked Key}\par
+90-minute practice exam \quad\textbullet\quad 100 points \quad\textbullet\quad Prepared Dec. 4, 2026
+
+Use this after the timed attempt. Equivalent correct methods and reasonable
+table rounding receive credit. The suggested point breakdowns below sum to the
+exam's allocations; they are a practice rubric, not an instructor grading policy.
+
+\heading{1}{Concepts and notation \hfill 10 points}
+\partkey{a}{(i) A random variable at that fixed time; (ii) one sample path,
+a function of time; (iii) a single number. \textit{1 point each.}}
+
+\partkey{b}{$\rho=-1$ implies an exact decreasing linear relationship
+$Y=a+bX$, $b<0$, with probability 1. The intercept need not be zero.
+$\rho=0$ does not imply independence: it rules out linear covariance, not all
+forms of dependence. \textit{2 points for perfect negative linear dependence;
+1 for distinguishing zero correlation from independence.}}
+
+\partkey{c}{Replacing known $\sigma_X$ with sample SD $s$ introduces a random
+denominator; the standardized statistic is not exactly $N(0,1)$. For Gaussian
+observations, $T=(\bar X-\mu_0)/(s/\sqrt n)\sim t_{n-1}$ under the null.
+The sample variance with denominator $n-1$ is unbiased for $\sigma_X^2$;
+its square root is generally not unbiased for $\sigma_X$.
+\textit{1 point each: random denominator, df, unbiased variance, SD distinction.}}
+
+\heading{2}{Joint probabilities and dependence \hfill 12 points}
+\partkey{a}{Sum the appropriate row/column, then normalize the joint event:}
+\[
+P(X=1)=.10+.40=.50,\qquad P(Y=2)=.20+.40=.60,
+\]
+\[
+P(Y=2\mid X=1)=\frac{P(X=1,Y=2)}{P(X=1)}=\frac{.40}{.50}=.80.
+\]
+\textit{1 point per result.}
+
+\partkey{b}{Not independent: $P(X=1,Y=2)=.40$, whereas
+$P(X=1)P(Y=2)=.50(.60)=.30$. A single failed factorization disproves
+independence. \textit{1 point for the criterion; 2 for values and conclusion.}}
+
+\partkey{c}{Use all four cells, weighting each possible value/product by its mass:}
+\[
+\E[X]=0(.50)+1(.50)=.50,\qquad \E[Y]=0(.40)+2(.60)=1.20,
+\]
+\[
+\E[XY]=0(.30)+0(.20)+0(.10)+2(.40)=.80,
+\quad\Cov(X,Y)=.80-(.50)(1.20)=.20.
+\]
+The positive sign means visible defects tend to accompany more adjustment
+steps; it does not establish a causal mechanism. \textit{1 point for each mean,
+2 for the joint expectation, 1 for covariance, 1 for interpretation.}
+
+\heading{3}{Box-plot conventions \hfill 8 points}
+\partkey{a}{$\mathrm{IQR}=20-12=8$ min. Lower fence $=12-1.5(8)=0$;
+upper fence $=20+1.5(8)=32$. Thus 35 is a potential outlier; the upper
+Tukey whisker ends at the observed value 29, not at 32.
+\textit{1 point IQR; 1 fences; 1 outlier/whisker decision.}}
+
+\partkey{b}{Draw a box from 12 to 20, median at 16, whiskers at 8 and 29,
+and a separate point at 35, on an axis labeled time (min). The report's
+8--35 whiskers suggest minimum--maximum, although the convention cannot be
+confirmed without its caption. \textit{1 point box/labels, 1 whiskers/outlier,
+1 suggested convention.}}
+
+\partkey{c}{No. Box overlap describes sample quartiles and spread; it neither
+proves equal population means nor replaces a test or confidence interval for
+the mean difference. \textit{2 points for rejecting the claim with a valid reason.}}
+
+\newpage
+\heading{4}{Monte Carlo confidence and precision \hfill 12 points}
+\partkey{a}{The estimator is $M_n=\frac1n\sum_{i=1}^nY_i$.
+Linearity of expectation gives
+$\E[M_n]=\frac1n\sum_i\E[Y_i]=\theta$: unbiasedness does not require a
+Gaussian output distribution. Independence and finite variance support the
+CLT approximation for a large sample mean. The LLN explains consistency,
+but the CLT is what justifies the normal error shape.
+\textit{1 point estimator, 1 linearity/unbiasedness, 1 CLT.}}
+
+\partkey{b}{Use output SD $s=3.00$ mm, not input-variable SDs:}
+\[
+\widehat{\SE}=\frac{3}{\sqrt{400}}=.150\ \mathrm{mm},\qquad
+E=1.960(.150)=.294\ \mathrm{mm}.
+\]
+\[
+95\%\ \mathrm{CI}=8.20\pm.294=[7.906,8.494]\ \mathrm{mm}.
+\]
+In repeated independent sets of runs, approximately 95\% of intervals
+constructed this way would contain the fixed expected model output $\theta$.
+It is not an interval containing 95\% of individual outputs or a posterior
+probability statement about the fixed parameter.
+\textit{1 point SE, 1 margin, 1 endpoints/units, 2 interpretation.}
+
+\partkey{c}{Pilot-based planning is approximate because the true SD is unknown:}
+\[
+n\ge\left(\frac{1.96(3)}{.10}\right)^2=3457.44
+\quad\Longrightarrow\quad n=3458\text{ total runs}.
+\]
+\[
+\text{Total time}=2.00\frac{3458}{400}=17.29\text{ minutes}.
+\]
+The question asks total time, not the additional 15.29 minutes after the pilot.
+\textit{1 point planning formula, 1 upward rounding, 2 total-time scaling.}
+
+\heading{5}{One-sided testing, errors, and power \hfill 18 points}
+\partkey{a}{Let $\mu$ be the true mean output under the new algorithm, in units.
+$H_0:\mu\le100$ versus $H_1:\mu>100$. Only an increase supports the intended
+improvement, so the question specifies an upper tail.
+\textit{1 point parameter, 1 hypotheses, 1 direction.}}
+
+\partkey{b}{Under the null boundary $\mu_0=100$:}
+\[
+\SE=5/\sqrt{25}=1.00,\qquad z_{\rm obs}=(102-100)/1=2.00,
+\quad p=P(Z\ge2)=1-.9772=.0228.
+\]
+Reject at $.05$: the data provide sufficient evidence that the algorithm raises
+the mean above 100 units. If the true mean were 100, a mean at least as large
+as 102 would occur in about 2.28\% of samples of this size. This is not the
+probability that $H_0$ is true. \textit{1 point each: SE, z, p, decision, meaning.}
+
+\partkey{c}{Reject when $z>1.645$, equivalently
+$\bar x>100+1.645(1)=101.645$ units. A Type I error declares improvement when
+the mean has not increased. At $\mu=100$, its probability is approximately
+$.05$ (the slight difference comes from the rounded critical value).
+At $\alpha=.01$, the cutoff is $100+2.326=102.326$; $102<102.326$, so fail
+to reject. Equivalently, $.0228>.01$.
+\textit{1 point cutoff, 1 contextual error, 1 error probability, 1 .01 decision.}}
+
+\partkey{d}{Keep the original null cutoff fixed, but evaluate nonrejection
+under the specified alternative mean 103:}
+\[
+\beta=P_{\mu=103}(\bar X\le101.645)
+=\Phi\!\left(\frac{101.645-103}{1}\right)=\Phi(-1.355).
+\]
+By symmetry and the table, $\Phi(-1.36)=.0869$ and $\Phi(-1.35)=.0885$,
+so $.0869<\beta<.0885$. Linear interpolation gives $\beta\approx.0877$,
+power $1-\beta\approx.9123$; alternatively, $.9115<\text{power}<.9131$.
+Increasing $n$ reduces SE and increases power at the same true improvement
+and $\alpha$. \textit{1 point nonrejection event, 2 alternative standardization,
+1 beta, 1 power, 1 sample-size effect.}
+
+\newpage
+\heading{6}{Two independent suppliers \hfill 14 points}
+\partkey{a}{For $\Delta=\mu_A-\mu_B$, use $H_0:\Delta=0$ versus
+$H_1:\Delta\ne0$. Welch's two-sample t test is the default: SDs are estimated,
+and equal population variances are not assumed. Equal counts do not create
+matching; these components were sampled independently, so a paired test is
+inappropriate. \textit{1 point hypotheses, 1 Welch, 1 design explanation.}}
+
+\partkey{b}{The observed difference is $52-49=3$ MPa. Define
+$a=s_A^2/n_A=36/9=4$ and $b=s_B^2/n_B=9/9=1$. Then}
+\[
+\SE=\sqrt{a+b}=\sqrt5=2.23607\ \mathrm{MPa},\qquad
+t_W=\frac{3}{\sqrt5}=1.34164,
+\]
+\[
+\phi=\frac{(a+b)^2}{a^2/(n_A-1)+b^2/(n_B-1)}
+=\frac{25}{16/8+1/8}=11.7647.
+\]
+Use the supplied df 11 row, as instructed. \textit{2 points each for SE,
+statistic, and df (including using the appropriate table row).}
+
+\partkey{c}{Two-sided $.05$ uses the one-tail $.025$ column:
+$t_{.025,11}=2.201$. Since $1.34164<2.201$, fail to reject.}
+\[
+95\%\ \mathrm{CI}=3\pm2.201\sqrt5=3\pm4.92159
+=[-1.92159,7.92159]\ \mathrm{MPa}.
+\]
+The df-11 table gives $1.34164<t_{.10,11}=1.363$, hence an upper-tail
+probability greater than $.10$, and a two-sided $p>.20$. There is insufficient
+evidence of a population mean-strength difference at the 5\% level; equality
+has not been proved. Zero lies inside the difference CI, in agreement with
+the test. The row-rounded analysis is slightly conservative.
+\textit{1 point each: critical value, decision, CI, p bound, interpretation.}
+
+\textit{Check only, not required from the exam tables:} numerical
+$p\approx.2068$ at df 11; using df 11.7647 gives $p\approx.2050$.
+The exam does not require either exact value.
+
+\heading{7}{Matched observations \hfill 12 points}
+\partkey{a}{Before/after values belong to the same specimen and may be
+dependent within that specimen. Analyze their differences, with independent
+specimens providing independent pairs. Let $\mu_D=\E[\text{after}-\text{before}]$.
+Test $H_0:\mu_D=0$ against $H_1:\mu_D\ne0$.
+\textit{1 point pairing, 1 parameter, 1 hypotheses.}}
+
+\partkey{b}{There are 5 differences, not 10 independent observations:}
+\[
+\bar d=\frac{1+2+1+3+3}{5}=2,\quad
+\sum_i(d_i-\bar d)^2=1+0+1+1+1=4,
+\]
+\[
+s_D^2=4/(5-1)=1\ \mathrm{MPa}^2,\qquad
+\SE=1/\sqrt5=.447214\ \mathrm{MPa},
+\]
+\[
+t=2/.447214=4.47214,\qquad \phi=5-1=4.
+\]
+\textit{1 point each: mean, variance, SE, statistic, df.}
+
+\partkey{c}{The two-sided $.05$ critical value is $t_{.025,4}=2.776$.
+Reject because $4.47214>2.776$.}
+\[
+95\%\ \mathrm{CI}=2\pm2.776(.447214)
+=[.758535,3.241465]\ \mathrm{MPa}.
+\]
+Because $t_{.01,4}=3.747<4.47214<t_{.005,4}=4.604$, the one-tail area is
+between $.005$ and $.01$, and the two-sided $p$ satisfies $.01<p<.02$.
+The mean within-specimen change is positive: the treatment is associated with
+an increase in measured strength. \textit{1 point each: decision, CI, p bound,
+direction.} Numerical check only: $p\approx.01106$.
+
+\newpage
+\heading{8}{Three heat treatments \hfill 14 points}
+\partkey{a}{$H_0:\mu_A=\mu_B=\mu_C$;
+$H_1$: at least one mean differs. There are $k=3$ groups, $N=12$
+observations, between df $k-1=2$, and within df $N-k=9$.
+\textit{1 point hypotheses, 1 group/total counts, 1 df.}}
+
+\partkey{b}{Weight each group mean by its sample size:}
+\[
+\bar Y=\frac{4(10)+4(12)+4(15)}{12}=\frac{37}{3}=12.33333\ \mathrm{MPa}.
+\]
+\[
+SS_W=\sum_i(n_i-1)s_i^2=3(4)+3(4)+3(4)=36\ \mathrm{MPa}^2,
+\]
+\[
+SS_B=4(10-37/3)^2+4(12-37/3)^2+4(15-37/3)^2
+=\frac{152}{3}=50.66667\ \mathrm{MPa}^2.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrrrr}
+Source & SS & df & MS & $F$\\\hline
+Between & 50.66667 & 2 & 25.33333 & 6.33333\\
+Within & 36.00000 & 9 & 4.00000 & \\
+Total & 86.66667 & 11 & &
+\end{tabular}
+\end{center}
+\[
+F=\frac{MS_B}{MS_W}=\frac{25.33333}{4}=6.33333,
+\quad F\sim F_{2,9}\text{ under }H_0.
+\]
+\textit{1 point grand mean, 1 within SS, 2 between SS, 1 both MS, 1 F,
+1 correct df order. The total row is a useful check, not an additional requirement.}
+
+\partkey{c}{The upper-tail $.05$ critical value is $F_{.05}(2,9)=4.256$.
+Since $6.33333>4.256$, reject. Also $4.256<6.33333<8.022$, so
+$.01<p<.05$; do not double this upper-tail probability. There is evidence
+that not all treatment means are equal. ANOVA does not establish which
+pairs differ, or that every pair differs. Follow with multiplicity-adjusted
+comparisons such as Tukey's test.
+\textit{1 point each: decision, p bound, limits on pairwise conclusions,
+appropriate follow-up.} Numerical check only: $p\approx.01919$.}
+
+\heading{}{Coverage and realistic practice use}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\textbf{Question} & \textbf{Basis in the supplied course materials}\\\hline
+1(a,b) & Homework 2 and 1; statistics slides 19--20 and 27.\\
+1(c) & Lecture extension: slides 40 and 110--111; conceptual basis of t and the variance/SD distinction.\\
+2 & Lecture extension: slides 13--18 and 21--25; direct joint-pmf, conditional-probability, independence, and expectation calculations.\\
+3 & Homework 4; slides 48--52; new numerical summary and a hand-drawn plot.\\
+4 & Homework 5--6 and slides 55--72; new engineering-model sample.\\
+5 & Homework 7--9 and 11; slides 74--108; new upper-tail test and power scenario.\\
+6 & Homework 12; slides 115 and 119; new supplier sample and table-rounded Welch df.\\
+7 & Homework 13; slides 116--119; new differences and table-based p bound.\\
+8 & Homework 14; slides 121--129; new group summaries and table-based ANOVA.\\
+\end{tabularx}
+
+The 82-minute working budget plus 8-minute check period is a design estimate,
+not a student timing trial. Short summaries, small paired data, and supplied
+tables keep the arithmetic manageable. The exam samples the course; it does not
+test every slide or every homework variation. In particular, it does not require
+the full unbiased-variance proof, a numerical pooled t test, a separate two-sample
+known-SD z test, or full measure-theory definitions. Practice those separately.
+
+\textbf{AI disclosure.} Codex (GPT-6) generated the new questions, data,
+worked solutions, timing estimate, lookup extracts, and LaTeX from the supplied
+\textit{Statistics Homework---Solutions} and \textit{Statistics} slides
+(Oct. 15--29, 2026). Numerical results and table values were checked by AI using
+a local calculation script; this does not assert student review of these new
+materials. This is an unofficial practice resource.
+\end{document}
+

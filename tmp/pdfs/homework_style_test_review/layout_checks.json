@@ -1,0 +1,14 @@
+{
+  "engr701_homework_style_test": {
+    "pages": 14,
+    "page_size": "US Letter",
+    "text_bounds": "pass",
+    "overfull_boxes": 0
+  },
+  "engr701_homework_style_test_solutions": {
+    "pages": 7,
+    "page_size": "US Letter",
+    "text_bounds": "pass",
+    "overfull_boxes": 0
+  }
+}

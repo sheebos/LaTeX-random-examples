@@ -1,0 +1,2596 @@
+=== PDF PAGE 1 ===
+10/15/2026 to 10/29/2026
+Statistics
+
+=== PDF PAGE 2 ===
+|  2
+ENGR 701 – Interdisciplinary Research Methods
+A Note About The Use of Claude AI
+Around 60 % of the slides in this deck were created by interacting with Anthropic 
+Claude Sonnet 5.5 Medium.
+The workflow started from previous slides plus reference textbooks  These 
+informed the list of topics and subtopics fed to Claude  Claude provided a set of 
+slides matching the list  I then proceed to review and revise the slides (no slide 
+was left unmodified in this process, some slides were just modified removing or 
+adding content, or changing how the content was presented, other slides were 
+deleted, some slides were moved to other places in the slide set)  The revised 
+slides were sent back to Claude with further instructions for improvement  The 
+process kept repeating as long as necessary. 
+
+=== PDF PAGE 3 ===
+|  3
+ENGR 701 – Interdisciplinary Research Methods
+Probability Theory
+
+=== PDF PAGE 4 ===
+|  4
+ENGR 701 – Interdisciplinary Research Methods
+Probability Theory
+Seminal concept: Probability Space  formed by:
+• Sample Space: an abstract space that contains all elementary 
+outcomes (or “sample points”) of an experiment.
+ (think of “experiment” as observing “something”)
+• Event Space: the collection of subsets of the abstract space to 
+which we will assign a probability (we call each subset an “event”).
+• Probability Measure: a number between 0 and 1 assigned to each 
+event.
+
+=== PDF PAGE 5 ===
+|  5
+ENGR 701 – Interdisciplinary Research Methods
+Probability Theory – Sample Space (Denoted 𝛀𝛀)
+Intuitively: a listing of all conceivable finest-grain, distinguishable 
+outcomes of an experiment.
+Examples: 
+• Discrete Spaces:
+o A finite space Ω = {𝑎𝑎𝑘𝑘; 𝑘𝑘= 1,2, … , 𝐾𝐾} as the binary space 0,1
+o A countably infinite space Ω = {𝑎𝑎𝑘𝑘; 𝑘𝑘= 1,2, … } 
+• Continuous Spaces:
+o An interval of the real line ℝ, for example, Ω = (𝑎𝑎, 𝑏𝑏)
+• Product Spaces:
+o 𝐴𝐴𝑘𝑘= ∏𝑖𝑖=0
+𝑘𝑘−1 𝑎𝑎𝑘𝑘= {all 𝒂𝒂= 𝑎𝑎0, 𝑎𝑎1, … , 𝑎𝑎𝑘𝑘−1 with 𝑎𝑎𝑖𝑖∈𝐴𝐴 (a sample space)}
+
+=== PDF PAGE 6 ===
+|  6
+ENGR 701 – Interdisciplinary Research Methods
+Probability Theory – Event Space (Denoted 𝑭𝑭)
+Nonempty collection of subsets of Ω  (subsets of Ω are called “events”)
+Properties required from the events: 
+• If 𝐹𝐹∈𝑭𝑭, then also the complement event 𝐹𝐹𝐶𝐶∈𝑭𝑭.
+• Finite union of events must also be an event:
+• A countable union of events must also be an event:
+• It follows from the above and set theory (e.g., DeMorgan’s laws) that any set-
+theoretic operation (union, intersection, complementation, etc.) performed on 
+events must yield other events.
+Because of the above properties, the event space is also called a “sigma field”.
+ራ
+𝑖𝑖=1
+𝑛𝑛
+𝐹𝐹𝑖𝑖∈𝑭𝑭
+ራ
+𝑖𝑖=1
+∞
+𝐹𝐹𝑖𝑖∈𝑭𝑭
+
+=== PDF PAGE 7 ===
+|  7
+ENGR 701 – Interdisciplinary Research Methods
+Probability Theory – Probability Measure
+An assignment of a real number 𝑃𝑃(𝐹𝐹) to every member of the event space 𝐹𝐹 such 
+that 𝑃𝑃 obeys the following rules (called the axioms of probability): 
+• Axiom 1 (“no event has negative probability”)
+𝑃𝑃𝐹𝐹≥0 for all 𝐹𝐹∈𝑭𝑭
+• Axiom 2 (“the probability of the sample space is equal to 1”)
+𝑃𝑃Ω = 1
+• Axiom 3  If 𝐹𝐹𝑖𝑖, 𝑖𝑖= 1,2, … , 𝑛𝑛 are disjoint, then 𝑃𝑃⋃𝑖𝑖=1
+𝑛𝑛
+𝐹𝐹𝑖𝑖= ∑𝑖𝑖=1
+𝑛𝑛
+𝑃𝑃(𝐹𝐹𝑖𝑖)
+• Axiom 4  If 𝐹𝐹𝑖𝑖, 𝑖𝑖= 1,2, … are disjoint, then 𝑃𝑃⋃𝑖𝑖=1
+∞𝐹𝐹𝑖𝑖= ∑𝑖𝑖=1
+∞𝑃𝑃(𝐹𝐹𝑖𝑖)
+
+=== PDF PAGE 8 ===
+|  8
+ENGR 701 – Interdisciplinary Research Methods
+Properties of a Probability Space (𝛀𝛀, 𝑭𝑭, 𝑷𝑷)
+a) 𝑃𝑃𝐹𝐹𝐶𝐶= 1 −𝑃𝑃(𝐹𝐹).
+b) 𝑃𝑃𝐹𝐹≤1.
+c) 𝑃𝑃∅= 0.
+d) If {𝐹𝐹𝑖𝑖} is a finite or countably infinite partition of Ω, then 𝑃𝑃𝐺𝐺= ∑𝑖𝑖𝑃𝑃𝐺𝐺∩𝐹𝐹𝑖𝑖 
+for any event 𝐺𝐺. 
+A partition of a set is a grouping of its elements 
+into non-empty, mutually disjoint (non-overlapping) 
+subsets whose union equals the original set.
+
+=== PDF PAGE 9 ===
+|  9
+ENGR 701 – Interdisciplinary Research Methods
+Probability Spaces: Examples
+Ω is a finite or countable (discrete) set and 𝑭𝑭 is the power set of Ω :
+• We have a function of outcomes 𝜔𝜔 in the sample space:
+𝑝𝑝𝜔𝜔≥0 for all 𝜔𝜔∈Ω, and ෍
+𝜔𝜔∈Ω
+𝑝𝑝𝜔𝜔= 1
+• Defining the set function 𝑃𝑃𝐹𝐹= ∑𝜔𝜔∈F 𝑝𝑝(𝜔𝜔), for all 𝐹𝐹∈𝑭𝑭
+• A function 𝑝𝑝𝜔𝜔 that follows the definition above is called a probability mass 
+function (pmf). 
+It can be verified 
+that 𝑃𝑃(𝐹𝐹) is a 
+probability measure
+
+=== PDF PAGE 10 ===
+|  10
+ENGR 701 – Interdisciplinary Research Methods
+Probability Spaces: Examples
+The sample and event spaces are now the real line (continuous spaces):
+• We have a real-valued function on the real line that satisfies:
+𝑓𝑓𝑟𝑟≥0 for all 𝑟𝑟∈Ω, and න
+Ω
+𝑓𝑓𝑟𝑟𝑑𝑑𝑑𝑑= 1
+• Defining the set function 𝑃𝑃𝐹𝐹= ∫𝐹𝐹𝑓𝑓𝑟𝑟𝑑𝑑𝑑𝑑, for all 𝐹𝐹∈𝑭𝑭
+• A function 𝑓𝑓𝑟𝑟 that follows the definition above is called a probability density 
+function (pdf). 
+It can be verified 
+that 𝑃𝑃(𝐹𝐹) is a 
+probability measure
+
+=== PDF PAGE 11 ===
+|  11
+ENGR 701 – Interdisciplinary Research Methods
+Random Variables
+(   ///////  )
+𝑋𝑋−1(𝐵𝐵)
+Ω
+𝑋𝑋
+ℝ
+𝐵𝐵
+Given a probability space (Ω, 𝑭𝑭, 𝑃𝑃), a (real-valued) random variable is a 
+function X: Ω →ℝ with the property that if 𝐵𝐵 belongs to a sigma field of 
+all open intervals on the real line, then also 𝑋𝑋−1 𝐵𝐵= 𝜔𝜔: 𝑋𝑋𝜔𝜔∈𝐵𝐵∈𝑭𝑭
+
+=== PDF PAGE 12 ===
+|  12
+ENGR 701 – Interdisciplinary Research Methods
+Distribution of a Random Variable
+The distribution of a random variable 𝑋𝑋, 𝑃𝑃𝑋𝑋𝐵𝐵, measures the probability that the 
+random variable 𝑋𝑋 takes on a value in 𝐵𝐵:
+𝑃𝑃𝑋𝑋𝐵𝐵= 𝑃𝑃𝑋𝑋−1 𝐵𝐵
+= 𝑃𝑃
+𝜔𝜔: 𝑋𝑋𝜔𝜔∈𝐵𝐵
+; 𝐵𝐵⊆ℝ
+
+=== PDF PAGE 13 ===
+|  13
+ENGR 701 – Interdisciplinary Research Methods
+Distribution of a Random Variable – Important Cases
+When the spaces are discrete  a distribution 𝑃𝑃𝑋𝑋 and the corresponding pmf 𝑝𝑝𝑋𝑋 are 
+related through the formulas:
+Pr 𝑋𝑋= 𝑥𝑥= 𝑝𝑝𝑋𝑋𝑥𝑥= 𝑃𝑃𝑋𝑋
+𝑥𝑥
+, all 𝑥𝑥∈𝒜𝒜,
+and 𝑃𝑃𝑋𝑋𝐴𝐴= ෍
+𝑥𝑥∈𝐴𝐴
+𝑝𝑝𝑋𝑋𝑥𝑥, 𝐴𝐴∈𝒜𝒜
+When the spaces are continuous  if a pdf 𝑓𝑓𝑋𝑋 exists, the distribution becomes:
+𝑃𝑃𝑋𝑋𝐵𝐵= න
+𝐵𝐵
+𝑓𝑓𝑋𝑋𝑥𝑥𝑑𝑑𝑑𝑑, 𝐵𝐵⊆ℝ
+There’s no formula for Pr(𝑋𝑋= 𝑥𝑥) as in the discrete case because the pdf is not a 
+probability  Instead, we define the cumulative distribution function (cdf) 𝐹𝐹𝑋𝑋(𝑥𝑥) as: 
+𝐹𝐹𝑋𝑋𝛼𝛼= 𝑃𝑃𝑋𝑋
+−∞, 𝛼𝛼
+= 𝑃𝑃𝑋𝑋
+𝜔𝜔: 𝑥𝑥≤𝛼𝛼
+, 𝛼𝛼∈ℝ
+
+=== PDF PAGE 14 ===
+|  14
+ENGR 701 – Interdisciplinary Research Methods
+Random Vectors
+A random vector 𝑿𝑿 is a vector-valued function 𝑿𝑿: Ω →ℝ𝑘𝑘 defined as a finite collection 
+of random variables 𝑿𝑿= [𝑋𝑋0, 𝑋𝑋1, … , 𝑋𝑋𝑘𝑘−1].
+The probability measure for a random vector is still called a distribution and is defined 
+analogously  to the case of a random variable, only that now in 𝑘𝑘 dimensions:
+𝑃𝑃𝑿𝑿𝑩𝑩= 𝑃𝑃𝑿𝑿−1 𝑩𝑩
+= 𝑃𝑃
+𝜔𝜔: 𝑿𝑿𝜔𝜔∈𝑩𝑩
+= 𝑃𝑃
+𝜔𝜔: [𝑋𝑋0 𝜔𝜔, 𝑋𝑋1 𝜔𝜔, … , 𝑋𝑋𝑘𝑘−1 𝜔𝜔] ∈𝑩𝑩
+A more formal definition: a random vector 𝑿𝑿= [𝑋𝑋0, 𝑋𝑋1, … , 𝑋𝑋𝑘𝑘−1] is an indexed family 
+of random variables {𝑋𝑋𝑖𝑖; 𝑖𝑖∈𝑰𝑰} where 𝑰𝑰 is the index set 𝒁𝒁𝑘𝑘= {0,1, … , 𝑘𝑘−1}.
+An interpretation: 𝑋𝑋𝑖𝑖 is the measurement at time 𝑖𝑖 of an experiment that is done 𝑘𝑘 
+different times. Here the index set is the discrete time.
+
+=== PDF PAGE 15 ===
+|  15
+ENGR 701 – Interdisciplinary Research Methods
+Distribution of Random Vectors
+If the random vector has a discrete range space, the distribution is calculated from a 
+multidimensional pmf 𝑝𝑝𝑿𝑿𝒙𝒙= 𝑃𝑃𝑿𝑿
+𝒙𝒙
+= Pr(𝑿𝑿= 𝒙𝒙) by doing:
+If the random vector has a continuous range space, its distribution can be described 
+by integrating its multidimensional pdf 𝑓𝑓𝑿𝑿𝒙𝒙 as in,
+𝑃𝑃𝑿𝑿𝑨𝑨= ෍
+𝒙𝒙∈𝑨𝑨
+𝑝𝑝𝑿𝑿𝒙𝒙=
+෍
+𝑥𝑥0 𝑥𝑥1,…,𝑥𝑥𝑘𝑘−1 ∈𝑨𝑨
+𝑝𝑝𝑋𝑋0,𝑋𝑋1,…,𝑋𝑋𝑘𝑘−1(𝑥𝑥0, 𝑥𝑥1, … , 𝑥𝑥𝑘𝑘−1)
+𝑃𝑃𝑿𝑿𝑩𝑩= න
+𝑩𝑩
+𝑓𝑓𝑿𝑿𝒙𝒙𝑑𝑑𝒙𝒙
+And the cumulative distribution function (cdf) 𝐹𝐹𝑿𝑿(𝛼𝛼) is
+𝐹𝐹𝑿𝑿𝛼𝛼= 𝑃𝑃𝑿𝑿{𝒙𝒙: 𝑥𝑥𝑖𝑖≤𝛼𝛼𝑖𝑖; 𝑖𝑖= 0,1, … 𝑘𝑘−1} = 𝐹𝐹𝑋𝑋0,𝑋𝑋1,…,𝑋𝑋𝑘𝑘−1(𝛼𝛼0, 𝛼𝛼1, … , 𝛼𝛼𝑘𝑘−1)
+
+=== PDF PAGE 16 ===
+|  16
+ENGR 701 – Interdisciplinary Research Methods
+Independence
+A collection of events {𝐹𝐹𝑖𝑖: 𝑖𝑖= 0,1, … 𝑘𝑘−1} is said to be mutually independent if
+The random variables 𝑋𝑋0, 𝑋𝑋1, … , 𝑋𝑋𝑘𝑘−1 are mutually independent if and only if
+𝑃𝑃
+ሩ
+𝑖𝑖=0
+𝑘𝑘−1
+𝐹𝐹𝑖𝑖
+= ෑ
+𝑖𝑖=0
+𝑘𝑘−1
+𝑃𝑃(𝐹𝐹𝑖𝑖)
+𝑃𝑃𝑋𝑋0 𝑋𝑋1,…,𝑋𝑋𝑘𝑘−1
+ෑ
+𝑖𝑖=0
+𝑘𝑘−1
+𝐵𝐵𝑖𝑖
+= ෑ
+𝑖𝑖=0
+𝑘𝑘−1
+𝑃𝑃𝑋𝑋𝑖𝑖(𝐵𝐵𝑖𝑖)
+
+=== PDF PAGE 17 ===
+|  17
+ENGR 701 – Interdisciplinary Research Methods
+Conditional Probability 
+Consider the following: Given two independent events, the occurrence of one of the 
+events should not change the probability of the other event occurring.
+Given a probability space (Ω, 𝑭𝑭, 𝑃𝑃) and an event 𝐺𝐺 for which 𝑃𝑃𝐺𝐺> 0, the 
+conditional probability of an event 𝐹𝐹 given the occurrence of event 𝐺𝐺 is defined as   
+𝑃𝑃𝐹𝐹𝐺𝐺= 𝑃𝑃(𝐹𝐹∩𝐺𝐺)
+𝑃𝑃(𝐺𝐺)
+Interpreting the conditional probability: Once we know that an event 𝐺𝐺 has occurred, 
+we scale the probabilities to the actual smaller sample space 𝐺𝐺 by assessing what 
+part of the event 𝐹𝐹 belongs to 𝐺𝐺 (that is, the intersection of 𝐹𝐹 and 𝐺𝐺), following by a 
+normalization of the resulting probability by dividing by 𝑃𝑃(𝐺𝐺). 
+
+=== PDF PAGE 18 ===
+|  18
+ENGR 701 – Interdisciplinary Research Methods
+Conditional Probability and Independence
+Considering the conditional probability of an event 𝐹𝐹 given the occurrence of event 𝐺𝐺: 
+𝑃𝑃𝐹𝐹𝐺𝐺= 𝑃𝑃(𝐹𝐹∩𝐺𝐺)
+𝑃𝑃(𝐺𝐺)
+What would be the conditional probability if the events 𝐹𝐹 and 𝐺𝐺 are mutually 
+independent?   
+𝑃𝑃𝐹𝐹𝐺𝐺= 𝑃𝑃(𝐹𝐹∩𝐺𝐺)
+𝑃𝑃(𝐺𝐺)
+= 𝑃𝑃𝐹𝐹𝑃𝑃(𝐺𝐺)
+𝑃𝑃(𝐺𝐺)
+= 𝑃𝑃(𝐹𝐹)
+Interpretation of independence  When two events are independent the 
+occurrence of one does not provide any additional information about the likelihood 
+of occurrence for the other event.   
+
+=== PDF PAGE 19 ===
+|  19
+ENGR 701 – Interdisciplinary Research Methods
+Random Processes (a.k.a. Stochastic Processes)
+Discrete time random process: when 𝑰𝑰 is discrete (e.g., ℤ or ℤ+)  these are also 
+called a “time series”.      
+A random process is an indexed family of random variables {𝑋𝑋𝑡𝑡; 𝑡𝑡∈𝑰𝑰} (alternative 
+notation: {𝑋𝑋(𝑡𝑡); 𝑡𝑡∈𝑰𝑰}) defined in the common probability space (Ω, 𝑭𝑭, 𝑃𝑃).
+Continuous time random process: when 𝑰𝑰 is continuous (e.g., the interval 0, ∞ 
+or ℝ).
+Difference with a random vector: the index set of a random process is infinite.
+
+=== PDF PAGE 20 ===
+|  20
+ENGR 701 – Interdisciplinary Research Methods
+Holistic View of Random Processes and Vectors
+Implication: Random processes and vectors are actually a function of two arguments 
+𝑋𝑋𝑡𝑡, 𝜔𝜔; 𝑡𝑡∈𝑰𝑰, 𝜔𝜔∈Ω  the only difference between processes and vectors is whether 
+the index set is infinite or finite.     
+Remember: random variables are functions on an underlying sample space Ω, 
+which means that they implicitly depend on 𝜔𝜔∈Ω.
+If we fix the index 𝑡𝑡= 𝑡𝑡0 we have a random variable with distribution 𝑃𝑃𝑋𝑋(𝑡𝑡0) 𝐵𝐵
+= 𝑃𝑃
+𝜔𝜔: 𝑋𝑋𝑡𝑡0, 𝜔𝜔∈𝐵𝐵
+.
+If we fix 𝜔𝜔 (we look at the outcome of one run of an experiment) and we let 𝑡𝑡 to 
+evolve deterministically we have a continuous or discrete function of time.
+If we fix 𝜔𝜔 and the index 𝑡𝑡 we have a number (a single sample of a function of 
+time that is the outcome of one run of an experiment  not random anymore).
+
+=== PDF PAGE 21 ===
+|  21
+ENGR 701 – Interdisciplinary Research Methods
+Expectation (a.k.a. Mean or Ensemble Average)
+𝐸𝐸[𝑋𝑋] = ෍
+𝑥𝑥∈𝒜𝒜
+𝑥𝑥𝑝𝑝𝑋𝑋𝑥𝑥
+𝐸𝐸[𝑋𝑋] = න
+ℝ
+𝑥𝑥𝑓𝑓𝑋𝑋𝑥𝑥𝑑𝑑𝑑𝑑 
+Discrete random variable
+Continuous random variable
+Expectation of functions of random variables  Fundamental theorem of expectation:
+Given a function 𝑔𝑔: ℝ→ℝ of the random variable 𝑋𝑋, the resulting random 
+variable 𝑌𝑌= 𝑔𝑔(𝑋𝑋) has expectation  
+𝐸𝐸[𝑌𝑌] = ෍
+𝑥𝑥∈𝒜𝒜
+𝑔𝑔(𝑥𝑥)𝑝𝑝𝑋𝑋𝑥𝑥
+𝐸𝐸[𝑌𝑌] = න
+ℝ
+𝑔𝑔(𝑥𝑥)𝑓𝑓𝑋𝑋𝑥𝑥𝑑𝑑𝑑𝑑 
+Discrete random variable
+Continuous random variable
+The mean is also called the “1st order raw moment”, or simply, “1st order moment”. 
+
+=== PDF PAGE 22 ===
+|  22
+ENGR 701 – Interdisciplinary Research Methods
+Expectation of Functions of Multiple Random Variables
+For a function 𝑌𝑌= 𝑔𝑔(𝑋𝑋0, 𝑋𝑋1, … , 𝑋𝑋𝑘𝑘−1):
+𝐸𝐸[𝑌𝑌] =
+෍
+𝑥𝑥0,…,𝑥𝑥𝑘𝑘−1
+𝑔𝑔(𝑥𝑥0, … , 𝑥𝑥𝑘𝑘−1)𝑝𝑝𝑋𝑋0,…,𝑋𝑋𝑘𝑘−1 𝑥𝑥0, … , 𝑥𝑥𝑘𝑘−1
+𝐸𝐸[𝑌𝑌] = න
+ℝ𝑘𝑘
+𝑔𝑔(𝑥𝑥0, … , 𝑥𝑥𝑘𝑘−1)𝑓𝑓𝑋𝑋0,…,𝑋𝑋𝑘𝑘−1 𝑥𝑥0, … , 𝑥𝑥𝑘𝑘−1 𝑑𝑑𝑥𝑥0, … , 𝑥𝑥𝑘𝑘−1
+Discrete 
+Continuous 
+Note that the expectation calculated as above results in a deterministic value (not 
+random anymore).
+However, if we calculate expectation over a subset of the random variables (which 
+is possible), the result is a function of random variables (those that were not part 
+of the subset for which the expectation was calculated).
+
+=== PDF PAGE 23 ===
+|  23
+ENGR 701 – Interdisciplinary Research Methods
+Correlation
+Correlation  is the expected value of the product of two random variables:
+𝐸𝐸𝑋𝑋𝑋𝑋=
+ඵ
+ℝ2
+𝑥𝑥𝑥𝑥𝑓𝑓𝑋𝑋,𝑌𝑌𝑥𝑥, 𝑦𝑦𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑
+෍
+𝑥𝑥
+෍
+𝑦𝑦
+𝑥𝑥𝑥𝑥𝑝𝑝𝑋𝑋,𝑌𝑌(𝑥𝑥, 𝑦𝑦)
+ Discrete
+ Continuous
+
+=== PDF PAGE 24 ===
+|  24
+ENGR 701 – Interdisciplinary Research Methods
+Correlation
+Two random variables for which it holds 𝐸𝐸𝑋𝑋𝑋𝑋= 𝐸𝐸𝑋𝑋𝐸𝐸[𝑌𝑌] are said to be 
+uncorrelated.
+Two uncorrelated random variables need not be independent  to be independent 
+the functions of random variables 𝑔𝑔(𝑋𝑋) and ℎ(𝑌𝑌) have to uncorrelated for all 
+functions 𝑔𝑔 and ℎ (alternatively, if we can find any functions 𝑔𝑔 and ℎ for which 
+𝐸𝐸𝑔𝑔𝑋𝑋ℎ𝑌𝑌
+≠𝐸𝐸𝑔𝑔𝑋𝑋𝐸𝐸[ℎ𝑌𝑌], we can say that 𝑋𝑋 and 𝑌𝑌 are not independent).
+If 𝑋𝑋 and 𝑌𝑌 are independent, and 𝑔𝑔(𝑋𝑋) and ℎ(𝑌𝑌) are the identity functions, we see 
+that for two independent random variables 𝐸𝐸𝑋𝑋𝑋𝑋= 𝐸𝐸𝑋𝑋𝐸𝐸[𝑌𝑌] (implying that two 
+independent random variables are uncorrelated, but two uncorrelated random 
+variables need not be independent).
+If 𝐸𝐸𝑋𝑋𝑋𝑋= 0 we say that 𝑋𝑋 and 𝑌𝑌 are orthogonal.
+
+=== PDF PAGE 25 ===
+|  25
+ENGR 701 – Interdisciplinary Research Methods
+Covariance and Variance
+The covariance of the two random variables 𝑋𝑋 and 𝑌𝑌 is defined as:
+𝐶𝐶𝐶𝐶𝐶𝐶𝑋𝑋, 𝑌𝑌= 𝐸𝐸[ 𝑋𝑋−𝐸𝐸𝑋𝑋
+𝑌𝑌−𝐸𝐸[𝑌𝑌] ]
+It can be shown using the expectation linearity property that
+Expectation linearity property: 
+𝐸𝐸∑𝑖𝑖𝑋𝑋𝑖𝑖= ∑𝑖𝑖𝐸𝐸[𝑋𝑋𝑖𝑖]
+For two independent random variables: 𝐶𝐶𝐶𝐶𝐶𝐶𝑋𝑋, 𝑌𝑌= 𝐸𝐸𝑋𝑋𝑋𝑋−𝐸𝐸𝑋𝑋𝐸𝐸𝑌𝑌= 𝐸𝐸𝑋𝑋𝐸𝐸𝑌𝑌
+−𝐸𝐸𝑋𝑋𝐸𝐸𝑌𝑌= 0 (independent random variables are uncorrelated but not necessarily 
+the other way around).
+Note that this is the correlation of 𝑋𝑋 
+and 𝑌𝑌 “centralized” to have 0 mean.
+𝐶𝐶𝐶𝐶𝐶𝐶𝑋𝑋, 𝑌𝑌= 𝐸𝐸𝑋𝑋𝑋𝑋−𝐸𝐸𝑋𝑋𝐸𝐸[𝑌𝑌].
+For two uncorrelated random variables: 𝐶𝐶𝐶𝐶𝐶𝐶𝑋𝑋, 𝑌𝑌= 𝐸𝐸𝑋𝑋𝑋𝑋−𝐸𝐸𝑋𝑋𝐸𝐸𝑌𝑌= 𝐸𝐸𝑋𝑋𝐸𝐸𝑌𝑌
+−𝐸𝐸𝑋𝑋𝐸𝐸𝑌𝑌= 0. 
+
+=== PDF PAGE 26 ===
+|  26
+ENGR 701 – Interdisciplinary Research Methods
+Variance and Standard Deviation
+The variance of a random variable 𝑋𝑋, 𝜎𝜎𝑋𝑋
+2, is the covariance with itself:
+𝜎𝜎𝑋𝑋
+2 = 𝐶𝐶𝐶𝐶𝐶𝐶𝑋𝑋, 𝑋𝑋= 𝐸𝐸𝑋𝑋2 −𝐸𝐸𝑋𝑋
+2
+The standard deviation (SD) of a random variable 𝑋𝑋, 𝜎𝜎𝑋𝑋, is the 
+square root of the variance:
+𝜎𝜎𝑋𝑋=
+𝐶𝐶𝐶𝐶𝐶𝐶𝑋𝑋, 𝑋𝑋
+The variance is also called the “2nd order central moment”. 
+
+=== PDF PAGE 27 ===
+|  27
+ENGR 701 – Interdisciplinary Research Methods
+Correlation Coefficient
+A measure of covariance normalized to the standard deviation of the random 
+variables:
+𝜌𝜌𝑋𝑋,𝑌𝑌= 𝐶𝐶𝐶𝐶𝐶𝐶[𝑋𝑋, 𝑌𝑌]
+𝜎𝜎𝑋𝑋𝜎𝜎𝑌𝑌
+= 𝐸𝐸𝑋𝑋𝑋𝑋−𝐸𝐸𝑋𝑋𝐸𝐸[𝑌𝑌]
+𝜎𝜎𝑋𝑋𝜎𝜎𝑌𝑌
+,
+Key property: −1 ≤𝜌𝜌𝑋𝑋,𝑌𝑌≤1
+Key property: 𝜌𝜌𝑋𝑋,𝑌𝑌= 1 when 𝑋𝑋 and 𝑌𝑌 are linearly related 𝑌𝑌= 𝑎𝑎𝑎𝑎+ 𝑏𝑏, with 𝑎𝑎> 0.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ When 𝑋𝑋 increases 𝑌𝑌 increases.   
+Key property: 𝜌𝜌𝑋𝑋,𝑌𝑌= −1 when 𝑋𝑋 and 𝑌𝑌 are linearly related 𝑌𝑌= 𝑎𝑎𝑎𝑎+ 𝑏𝑏, with 𝑎𝑎< 0.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ When 𝑋𝑋 increases 𝑌𝑌 decreases. 
+Key property: We say that when 𝜌𝜌𝑋𝑋,𝑌𝑌= 0, that 𝑋𝑋 and 𝑌𝑌 are uncorrelated.      
+
+=== PDF PAGE 28 ===
+|  28
+ENGR 701 – Interdisciplinary Research Methods
+Random Processes Autocorrelation and Autocovariance
+Given a random process 𝑋𝑋𝑡𝑡: 𝑡𝑡∈𝑰𝑰:
+The autocorrelation function 𝑅𝑅𝑋𝑋𝑡𝑡, 𝑠𝑠; 𝑡𝑡, 𝑠𝑠∈𝑰𝑰 is defined as
+𝑅𝑅𝑋𝑋𝑡𝑡, 𝑠𝑠= 𝐸𝐸𝑋𝑋𝑡𝑡𝑋𝑋𝑠𝑠; all 𝑡𝑡, 𝑠𝑠∈𝑰𝑰
+The autocovariance function (or simply the covariance function) 
+𝐾𝐾𝑋𝑋𝑡𝑡, 𝑠𝑠; 𝑡𝑡, 𝑠𝑠∈𝑰𝑰 is defined as 𝐾𝐾𝑋𝑋𝑡𝑡, 𝑠𝑠= 𝐶𝐶𝐶𝐶𝐶𝐶(𝑋𝑋𝑡𝑡, 𝑋𝑋𝑠𝑠)
+The variance 𝜎𝜎𝑋𝑋𝑡𝑡
+2 is defined as 𝜎𝜎𝑋𝑋𝑡𝑡
+2 = 𝐾𝐾𝑋𝑋𝑡𝑡, 𝑡𝑡
+The covariance and autocorrelation function are related through 
+the expression: 𝐾𝐾𝑋𝑋𝑡𝑡, 𝑠𝑠= 𝑅𝑅𝑋𝑋𝑡𝑡, 𝑠𝑠−𝐸𝐸𝑋𝑋𝑡𝑡]𝐸𝐸[𝑋𝑋𝑠𝑠.
+
+=== PDF PAGE 29 ===
+|  29
+ENGR 701 – Interdisciplinary Research Methods
+Statistics
+
+=== PDF PAGE 30 ===
+|  30
+ENGR 701 – Interdisciplinary Research Methods
+Representing a Stochastic Phenomenon
+A phenomenon exhibiting randomness:
+→The outcome of an event in the real world that isn't fully predictable in advance, 
+even when observing under similar conditions.
+→Examples: a coin flip, a patient's response to a drug, tomorrow's rainfall, a 
+customer's purchase decision. 
+Random variable:
+→A function that maps each possible outcome of the phenomenon to a number.
+→Examples: number of heads in 10 coin flips, surgery recovery time in days, 
+amount spent in dollars. 
+
+=== PDF PAGE 31 ===
+|  31
+ENGR 701 – Interdisciplinary Research Methods
+Population and Samples
+Population:
+→The set of all possible outcomes of an experiments.
+→What we formally called the “Sample Space” Ω of the probability space.
+→Examples: every possible dice roll. 
+→When doing an experiment, we rarely observe the whole population:
+Population
+Sample:
+→The subset we actually observe, drawn from the 
+population.
+→We define a random sample: 𝐗𝐗= [𝑋𝑋1, 𝑋𝑋2, … , 𝑋𝑋𝑛𝑛]
+→Note that statisticians talk about “a sample” to 
+refer to “a population sample” (a vector of 
+outcomes from a repeated experiment). 
+
+=== PDF PAGE 32 ===
+|  32
+ENGR 701 – Interdisciplinary Research Methods
+Statistics
+We collect samples (data) from an experiment and use them to say something 
+about the population we can't fully observe.
+Working with data to infer something about the population always carries 
+uncertainty, because a sample never captures the complete information about 
+the population.
+Statistics is the discipline that provides a formal toolset that tells us 
+how to design good ways of sampling from a population, 
+summarize the data we gather, and rigorously draw conclusions 
+(with quantified uncertainty) about the population from the sample. 
+
+=== PDF PAGE 33 ===
+|  33
+ENGR 701 – Interdisciplinary Research Methods
+Sample Mean and Sample Variance
+
+=== PDF PAGE 34 ===
+|  34
+ENGR 701 – Interdisciplinary Research Methods
+The Sample Mean
+Let 𝑋𝑋 be a random variable (for example, the output of an experiment).
+Let’s assume that we don’t know the mean 𝐸𝐸𝑋𝑋= 𝜇𝜇 of the population
+Suppose we have 𝑛𝑛 independent repeated measurements of 𝑋𝑋: 𝑋𝑋1, … , 𝑋𝑋𝑛𝑛  It is 
+said that the random variables 𝑋𝑋𝑖𝑖 are independent and identically distributed (i.i.d.)
+To estimate the mean 𝐸𝐸[𝑋𝑋] we define the sample mean of the sequence 𝑋𝑋1, … , 𝑋𝑋𝑛𝑛: 
+𝑀𝑀𝑛𝑛= 1
+𝑛𝑛෍
+𝑗𝑗=1
+𝑛𝑛
+𝑋𝑋𝑗𝑗
+Notation note: 𝑀𝑀𝑛𝑛 is a random variable (more about this in the next slide); we’ll 
+denote one realization of the sample mean as ̅𝑥𝑥.  
+
+=== PDF PAGE 35 ===
+|  35
+ENGR 701 – Interdisciplinary Research Methods
+Expectation and Variance of the Sample Mean
+Note that the sample mean is a random variable  as an estimator of the mean 
+𝐸𝐸𝑋𝑋= 𝜇𝜇 it should have two properties:
+1) Unbiased estimator: Its expected value should equal the correct value of the 
+parameter that is being estimated: 𝐸𝐸𝑀𝑀𝑛𝑛= 𝜇𝜇
+2) It should have a small variance 𝐸𝐸[ 𝑀𝑀𝑛𝑛−𝜇𝜇2] (the estimation error is small)
+𝐸𝐸[𝑀𝑀𝑛𝑛] = 𝐸𝐸1
+𝑛𝑛෍
+𝑗𝑗=1
+𝑛𝑛
+𝑋𝑋𝑗𝑗= 1
+𝑛𝑛෍
+𝑗𝑗=1
+𝑛𝑛
+𝐸𝐸[𝑋𝑋𝑗𝑗] = 𝜇𝜇
+Expected value of the sample mean:
+Variance of the sample mean: 𝜎𝜎𝑀𝑀𝑛𝑛
+2
+= 𝐸𝐸[𝑀𝑀𝑛𝑛2] −𝐸𝐸[𝑀𝑀𝑛𝑛] 2 = 𝜎𝜎𝑋𝑋
+2
+𝑛𝑛
+Or, in another way, the standard deviation of the sample mean 𝜎𝜎𝑀𝑀𝑛𝑛 (known as the standard 
+error) decreases in proportion to the square root of the sample size 𝑛𝑛: 𝜎𝜎𝑀𝑀𝑛𝑛∝1/ 𝑛𝑛
+
+=== PDF PAGE 36 ===
+|  36
+ENGR 701 – Interdisciplinary Research Methods
+(A Pause for a Comment)
+-4
+-3
+-2
+-1
+0
+1
+2
+3
+4
+x
+10
+-20
+10
+-15
+10
+-10
+10
+-5
+10
+0
+10
+5
+|Series - exp(x)|  (log scale)
+Absolute Error of Taylor Series Approximation vs. Number of Terms
+1 terms
+2 terms
+4 terms
+8 terms
+12 terms
+-4
+-3
+-2
+-1
+0
+1
+2
+3
+4
+x
+0
+10
+20
+30
+40
+50
+60
+f(x)
+Taylor Series Approximation of exp(x) with Increasing Number of Terms
+exp(x)
+1 terms
+2 terms
+4 terms
+8 terms
+12 terms
+Remember when you study convergence of series, e.g., the power series ∑𝑘𝑘=0
+∞
+𝑥𝑥𝑘𝑘/𝑘𝑘!
+lim
+𝑛𝑛→∞෍
+𝑘𝑘=0
+𝑛𝑛𝑥𝑥𝑘𝑘
+𝑘𝑘! = 𝑒𝑒𝑥𝑥
+The more terms that the series 
+has, the error becomes smaller
+With the sample mean we have a similar situation (e.g., how does the sample 
+mean converge?) with the difference that now we are working with a sequence 
+of random variables  This is studied through two laws of large numbers.
+
+=== PDF PAGE 37 ===
+|  37
+ENGR 701 – Interdisciplinary Research Methods
+Laws of Large Numbers (LLN)
+Because there are different forms of convergence for a sequence of random variables, 
+we have more than one (two, actually) laws of large numbers.
+Weak Law of Large Numbers: for a large enough fixed value of 𝑛𝑛, the 
+sample mean using 𝑛𝑛 samples will be close to the true mean with high 
+probability  Let 𝑋𝑋1, … , 𝑋𝑋𝑛𝑛 be a sequence of i.i.d. random variables with finite 
+mean 𝐸𝐸𝑋𝑋= 𝜇𝜇, then for 𝜖𝜖> 0,   
+lim
+𝑛𝑛→∞𝑃𝑃𝑀𝑀𝑛𝑛−𝜇𝜇< 𝜖𝜖= 1
+
+=== PDF PAGE 38 ===
+|  38
+ENGR 701 – Interdisciplinary Research Methods
+Laws of Large Numbers (LLN)
+Suppose we have 𝑋𝑋1, … , 𝑋𝑋𝑛𝑛 be the sequence of independent measurements that 
+results from measuring the result of an experiment 𝑛𝑛 times.
+From the sequence of i.i.d. random variables 𝑋𝑋1, … , 𝑋𝑋𝑛𝑛 we can construct a sequence 
+of sample means 𝑀𝑀1, … , 𝑀𝑀𝑛𝑛, where 𝑀𝑀𝑛𝑛 is the sample mean computed using 𝑛𝑛 terms.
+Strong Law of Large Numbers: with probability 1, every sequence of 
+sample mean calculations will eventually approach and stay close to 
+𝐸𝐸𝑋𝑋= 𝜇𝜇  Let 𝑋𝑋1, … , 𝑋𝑋𝑛𝑛 be a sequence of i.i.d. random variables with 
+finite mean 𝐸𝐸𝑋𝑋= 𝜇𝜇 and finite variance, then   
+𝑃𝑃lim
+𝑛𝑛→∞𝑀𝑀𝑛𝑛= 𝜇𝜇= 1
+
+=== PDF PAGE 39 ===
+|  39
+ENGR 701 – Interdisciplinary Research Methods
+Central Limit Theorem (CLT)
+The Weak and Strong Laws of Large Numbers deal with the convergence of a 
+sequence of random variables  Another law that also deals with convergence of 
+sequence of random variables (but in a different way) is the Central Limit Theorem.
+Central Limit Theorem: Let 𝑆𝑆𝑛𝑛 be the sum of 𝑛𝑛 i.i.d. random variables with finite mean 
+𝐸𝐸𝑋𝑋= 𝜇𝜇 and finite variance 𝜎𝜎2, and let 𝑍𝑍𝑛𝑛 be the zero-mean unit-variance random 
+variable define by
+ 
+     then  
+𝑍𝑍𝑛𝑛= 𝑆𝑆𝑛𝑛−𝑛𝑛𝑛𝑛
+𝜎𝜎𝑛𝑛
+,
+lim
+𝑛𝑛→∞𝑃𝑃𝑍𝑍𝑛𝑛≤𝑧𝑧=
+1
+2𝜋𝜋
+න
+−∞
+𝑧𝑧
+𝑒𝑒−𝑥𝑥2/2𝑑𝑑𝑑𝑑
+• As 𝑛𝑛 becomes large, the cdf of the 
+normalized 𝑆𝑆𝑛𝑛 approaches that of a 
+Gaussian random variable.
+• Insight: Measurements of a 
+macroscopic phenomenon resulting 
+from the addition of many 
+independent microscopic processes 
+will show a Gaussian distribution.
+
+=== PDF PAGE 40 ===
+|  40
+ENGR 701 – Interdisciplinary Research Methods
+The Sample Variance
+It is an estimate of the variance of a population calculated from samples of that 
+population.
+An intuitive choice:
+However, we can calculate that
+The unbiased estimate of the variance of a population is:̂
+𝑆𝑆2 = 1
+𝑛𝑛෍
+𝑗𝑗=1
+𝑛𝑛
+(𝑋𝑋𝑗𝑗−𝑀𝑀𝑛𝑛)2 
+𝐸𝐸[̂𝑆𝑆2] = 𝑛𝑛−1
+𝑛𝑛
+𝜎𝜎𝑋𝑋
+2
+ො𝜎𝜎2 =
+1
+𝑛𝑛−1 ෍
+𝑗𝑗=1
+𝑛𝑛
+(𝑋𝑋𝑗𝑗−𝑀𝑀𝑛𝑛)2 
+This is called a “biased” estimate. 
+We want an “unbiased” estimate
+𝐸𝐸̂ 𝜎𝜎2 = 𝜎𝜎𝑋𝑋
+2
+Unbiased  
+
+=== PDF PAGE 41 ===
+|  41
+ENGR 701 – Interdisciplinary Research Methods
+Mode and Median
+▪For a random variable, the (population) median 𝑚𝑚 satisfies that for the cdf 𝐹𝐹𝑋𝑋𝑥𝑥 we 
+have that 𝐹𝐹𝑋𝑋(𝑚𝑚) = ½: half of the probability lies on each side.
+▪Mode: the most frequently occurring 
+value (for continuous data: the location 
+of the peak of the pdf / histogram).
+▪May not be unique: a distribution with 
+two peaks is “bimodal”.
+▪Median: the middle value of the ordered sample 𝑥𝑥₍₁₎ ≤ 𝑥𝑥₍₂₎ ≤ … ≤ 𝑥𝑥₍ₙ₎:
+▪𝑛𝑛 odd: the middle value, 𝑥𝑥((ₙ+1)/2)
+▪𝑛𝑛 even: the average of the two middle values, ½(𝑥𝑥𝑛𝑛/2 + 𝑥𝑥( 𝑛𝑛/2 +1))
+*Image created by Claude AI
+
+=== PDF PAGE 42 ===
+|  42
+ENGR 701 – Interdisciplinary Research Methods
+Setting Up Our Running Example
+Running Example: Tensile Strength
+Scenario: 
+A manufacturer produces a structural component and claims its 
+mean tensile strength is 𝜇𝜇0 = 500 MPa.
+An engineer receives a shipment and wants to check this claim 
+before certifying the components for use.
+From long production history, the process standard deviation is 
+known: 𝜎𝜎= 20 MPa. (Unless noted otherwise, we treat 𝜎𝜎 as known 
+throughout this lecture).
+*Image by Microsoft Copilot
+
+=== PDF PAGE 43 ===
+|  43
+ENGR 701 – Interdisciplinary Research Methods
+Median vs. Mean: Robustness
+▪Ten tensile-strength measurements 
+(MPa). In a second version, one value is 
+mis-recorded: 509  420
+▪The mean and ො𝜎𝜎 are pulled strongly by a 
+single extreme value; the median barely 
+changes.
+▪A statistic that is not much affected by a 
+few extreme values is called robust.
+▪For more on robustness (breakdown point, 
+influence function): Maronna, Martin, Yohai and 
+Salibián-Barrera, Robust Statistics: Theory and 
+Methods (with R), 2nd ed., Wiley, 2019.
+Mean
+Median
+ෝ𝝈𝝈
+Original
+499.20
+499.00
+6.80
+One value 
+changed
+490.30
+497.50
+25.39
+*Image created by Claude AI
+
+=== PDF PAGE 44 ===
+|  44
+ENGR 701 – Interdisciplinary Research Methods
+Data Graphing and Presentation
+
+=== PDF PAGE 45 ===
+|  45
+ENGR 701 – Interdisciplinary Research Methods
+Physical Analogs to Mean and Variance
+Consider a set of mass points
+The sample mean is the center of mass.
+The variance is the second moment about the center of mass, that is, the moment 
+of inertia about the balance point.
+Would you be able to effectively describe a physical object by its sample mean?
+No (unless in specific cases and context – e.g., Newton’s Laws)
+It depends on macroscopic vs. microscopic focus.
+Important to keep in mind: mean and standard deviation are summary statistics 
+and, as such, they present limited information that can be misleading (e.g., bad 
+results can be hidden in a sample mean with a very good outlier result)  Your 
+figure is not worth a thousand words. 
+
+=== PDF PAGE 46 ===
+|  46
+ENGR 701 – Interdisciplinary Research Methods
+Importance of Graph Choices: Anscombe’s Quartet
+▪Four datasets (𝑛𝑛 = 11 each) with nearly 
+identical summary statistics:
+▪̅ 𝑥𝑥= 9.0, ത𝑦𝑦= 7.50
+▪ො𝜎𝜎2(𝑦𝑦) ≈ 4.1
+▪correlation coefficient 𝜌𝜌𝑋𝑋,𝑌𝑌≈ 0.816
+▪fitted line: 𝑦𝑦 = 3.00 + 0.50𝑥𝑥
+▪Yet the data are completely different.
+▪Summary statistics compress the data; 
+effective plotting reveals the structure 
+they hide.
+▪
+Sources: Anscombe, F. J. (1973). Graphs in Statistical 
+Analysis. The American Statistician, 27(1), 17–21. 
+https://doi.org/10.1080/00031305.1973.10478966,
+     https://en.wikipedia.org/wiki/Anscombe%27s_quartet 
+*Image created by Claude AI
+
+=== PDF PAGE 47 ===
+|  47
+ENGR 701 – Interdisciplinary Research Methods
+https://www.autodesk.com/research/publications/same-stats-different-graphs
+“Recently, Alberto Cairo created the Datasaurus dataset which urges people to “never trust summary statistics alone; 
+always visualize your data.” While the data exhibits normal-seeming statistics, plotting the data reveals a picture of a 
+dinosaur. Inspired by Anscombe’s Quartet and Datasaurus, we present, The Datasaurus Dozen (download.csv).”
+“The Datasaurus Dozen. While different in 
+appearance, each dataset has the same 
+summary statistics (mean, standard deviation, 
+and Pearson’s correlation) to two decimal places.” 
+
+=== PDF PAGE 48 ===
+|  48
+ENGR 701 – Interdisciplinary Research Methods
+Principles of Good Scientific Figures
+▪Show the data, not only summary statistics: a 
+bar of mean ± SD can hide very different 
+distributions.
+▪Label axes with the quantity and units.
+▪Use the same scale on panels that are 
+compared; avoid truncated axes on bar charts.
+▪State 𝑛𝑛, and say what error bars/whiskers 
+represent.
+▪Avoid 3-D effects and decoration; use color-
+blind-safe colors and do not rely on color 
+alone.
+▪Choose the plot that answers the question 
+being asked.
+While the most common convention 
+for the whiskers is to plot ±SD, 
+there are other conventions (e.g., 
+min-max, ±SE)  always indicate 
+your convention.
+*Image created by Claude AI
+
+=== PDF PAGE 49 ===
+|  49
+ENGR 701 – Interdisciplinary Research Methods
+The Graphing Toolbox: Four Views of the Same Data
+▪Histogram: shape of the 
+distribution (depends on bin 
+width).
+▪Scatter plot: relationship 
+between two variables.
+▪Empirical CDF: no binning; 
+read quantiles directly.
+▪Box plot: compact summary 
+of location, spread, skew and 
+outliers; ideal for comparing 
+groups (next slides).
+*Image created by Claude AI
+Count
+Probability
+
+=== PDF PAGE 50 ===
+|  50
+ENGR 701 – Interdisciplinary Research Methods
+Quartiles and the Interquartile Range (IQR)
+▪The p-quantile 𝑞𝑞𝑝𝑝is the value below which 
+a fraction 𝑝𝑝 of the distribution lies: 𝐹𝐹𝑋𝑋(𝑞𝑞𝑝𝑝) 
+= 𝑝𝑝.
+▪The 100p-th percentile is the p-quantile; 
+e.g., the 90th percentile is 𝑞𝑞0.9.
+▪Quartiles: 
+▪𝑄𝑄1 = 𝑞𝑞0.25, 
+▪𝑄𝑄2 = median = 𝑚𝑚= 𝑞𝑞0.5, 
+▪𝑄𝑄3 = 𝑞𝑞0.75.
+▪Interquartile range (IQR): 𝐼𝐼𝐼𝐼𝐼𝐼 = 𝑄𝑄3 −𝑄𝑄1 
+ the spread of the middle 50 % of the 
+data. It is robust, unlike ො𝜎𝜎.
+▪For Gaussian data, 𝐼𝐼𝐼𝐼𝐼𝐼≈1.349 𝜎𝜎.
+This definition is for continuous distributions. In 
+general, 𝑞𝑞𝑝𝑝 = inf{𝑥𝑥∶ 𝐹𝐹𝑋𝑋(𝑥𝑥) ≥ 𝑝𝑝}, which also covers 
+discrete distributions. 
+For a sample with ordered values 𝑥𝑥₍₁₎ ≤⋯≤𝑥𝑥₍ₙ₎, 
+use linear interpolation: let ℎ= 𝑛𝑛−1 𝑝𝑝+ 1, 𝑘𝑘= ℎ 
+and 𝑓𝑓= ℎ−𝑘𝑘. Then ˆ𝑞𝑞𝑝𝑝= 𝑥𝑥𝑘𝑘+ 𝑓𝑓𝑥𝑥𝑘𝑘+1 −𝑥𝑥𝑘𝑘
+.
+*Image created by Claude AI
+
+=== PDF PAGE 51 ===
+|  51
+ENGR 701 – Interdisciplinary Research Methods
+Box-and-Whisker Plot
+▪Box: from Q1 to Q3 (middle 50 % 
+of the data).
+▪Line in box: median.
+▪Whiskers (Tukey’s convention): 
+extend to the most extreme data 
+points within the fences Q1 − 1.5 
+IQR and Q3 + 1.5 IQR.
+▪Points beyond the fences: 
+plotted individually and flagged 
+as potential outliers.
+Always explain your plots in the figure legend (or Methods section):
+Tukey introduced the box-and-whisker plots, so his convention is the 
+original one. However, there are other conventions: (a) 10 to 90 percentiles, 
+(b) 5 and 95 percentiles, (c) 1 and 99 percentiles, (d) min to max, ….
+*Image created by Claude AI
+
+=== PDF PAGE 52 ===
+|  52
+ENGR 701 – Interdisciplinary Research Methods
+Reading and Comparing Box Plots
+▪Box plots make side-by-side comparison
+of groups easy.
+▪Center: compare the median lines.
+▪Spread: compare box heights (IQR) and 
+whisker lengths.
+▪Skewness: median off-center in the box 
+and unequal whiskers.
+▪Suppliers A and B have similar centers but 
+B is much more variable; the distribution 
+for C is skewed to the right.
+▪Grey dots: the individual observations (𝑛𝑛= 
+30 each, synthetic).
+*Image created by Claude AI
+
+=== PDF PAGE 53 ===
+|  53
+ENGR 701 – Interdisciplinary Research Methods
+“Never trust summary statistics alone; always visualize your data” – Alberto Cairo
+J Cell Biol (2020) 219 (6): e202001064. https://doi.org/10.1083/jcb.202001064
+Use significant thought 
+and consideration in how 
+you present, visualize and 
+summarize your data.
+
+=== PDF PAGE 54 ===
+|  54
+ENGR 701 – Interdisciplinary Research Methods
+Confidence Intervals
+
+=== PDF PAGE 55 ===
+|  55
+ENGR 701 – Interdisciplinary Research Methods
+Estimator, Point Estimate, and the Standard Error Metric
+▪Let 𝜃𝜃 be an unknown (fixed) parameter of the population, e.g., a mean, a 
+variance, a proportion.
+▪An estimator ෡Θ is a function of the sample: a random variable. Its observed 
+value ෠𝜃𝜃, computed from our data, is a point estimate of 𝜃𝜃 (not random).
+▪A different sample would give a different ෠𝜃𝜃. A point estimate alone does not tell 
+us how far ෠𝜃𝜃 may be from 𝜃𝜃.
+▪The standard error is the standard deviation of the estimator 𝑆𝑆𝑆𝑆 = 𝑆𝑆𝑆𝑆෡Θ =
+𝜎𝜎෡Θ  it measures how much the estimator varies from sample to sample.
+
+=== PDF PAGE 56 ===
+|  56
+ENGR 701 – Interdisciplinary Research Methods
+The Standard Error Metric of the Sample Mean
+▪The sample mean ̅𝑥𝑥 is a point estimate of 𝜇𝜇: a single deterministic value.
+▪Sample mean distribution: Mn ~ 𝑁𝑁𝜇𝜇, 𝜎𝜎𝑋𝑋
+2/𝑛𝑛 (exact for Gaussian data; approximate for large 
+𝑛𝑛 by the CLT).
+▪The standard error:
+𝑆𝑆𝑆𝑆 = 𝜎𝜎𝑋𝑋
+𝑛𝑛
+▪The SE describes the uncertainty of the 
+estimate of the mean (it is the SD of 𝑀𝑀𝑛𝑛, 𝜎𝜎𝑀𝑀𝑛𝑛)
+▪Note: The SD describes the spread of 
+individual measurements (what we see in a 
+box plot).
+𝜎𝜎𝑋𝑋= 20 MPa, 𝑛𝑛= 25  𝑆𝑆𝑆𝑆= 20/ 25 = 4 MPa
+Running Example: Tensile Strength
+*Image created by Claude AI
+
+=== PDF PAGE 57 ===
+|  57
+ENGR 701 – Interdisciplinary Research Methods
+Definition of a Confidence Interval
+▪Let 𝑋𝑋₁, … , 𝑋𝑋𝑋 be a random sample. A (1 −𝛼𝛼) confidence interval (CI) for 𝜃𝜃 is an 
+interval [𝐿𝐿, 𝑈𝑈] whose endpoints are statistics, 𝐿𝐿 = 𝐿𝐿(𝑋𝑋₁, … , 𝑋𝑋𝑋) and 𝑈𝑈 = 𝑈𝑈(𝑋𝑋₁, … , 𝑋𝑋𝑋), 
+such that:
+𝑃𝑃𝐿𝐿 ≤𝜃𝜃≤ 𝑈𝑈= 1 −𝛼𝛼
+▪By definition, 𝐿𝐿 = 𝐿𝐿(𝑋𝑋₁, … , 𝑋𝑋𝑋) and 𝑈𝑈 = 𝑈𝑈(𝑋𝑋₁, … , 𝑋𝑋𝑋) are random variables (they 
+change from sample to sample), the ones over which the probability is calculated.
+▪1 −𝛼𝛼 is the confidence level, a probability close to 1 (typically 0.90, 0.95 or 0.99).
+▪𝛼𝛼 is the probability that the interval fails to contain 𝜃𝜃 (e.g., 𝛼𝛼 = 0.05 for a 95 % 
+confidence level).
+𝑃𝑃𝑋𝑋1,…,𝑋𝑋𝑋
+𝐿𝐿≤𝜃𝜃⋂(𝑈𝑈≥𝜃𝜃) = 1 −𝛼𝛼
+
+=== PDF PAGE 58 ===
+|  58
+ENGR 701 – Interdisciplinary Research Methods
+Constructing a Confidence Interval: The Pivot
+▪Suppose ෡Θ is (approximately) Gaussian, unbiased, 
+with known standard error: ෡Θ~𝑁𝑁(𝜃𝜃, 𝑆𝑆𝑆𝑆²).
+▪Standardize  
+▪𝑍𝑍is a pivot  a function of the data (through ෡Θ) 
+and of the unknown parameter 𝜃𝜃 whose 
+distribution does not depend on the unknown 
+parameter  we can make exact probability 
+statements about it.
+▪Let 𝑧𝑧𝛼𝛼/2 be the realization of a random variable 
+𝑍𝑍~𝑁𝑁(0,1) with probability 𝛼𝛼/2 above it, so that the 
+CI in terms of the pivot follows 𝑃𝑃[−𝑧𝑧𝛼𝛼/2 ≤𝑍𝑍≤𝑧𝑧𝛼𝛼/2] = 1 −𝛼𝛼, (e.g., 𝑧𝑧0.025 = 1.96)
+𝑍𝑍 = (෡Θ −𝜃𝜃)/𝑆𝑆𝑆𝑆 ~ 𝑁𝑁(0,1)
+*Image created by Claude AI
+
+=== PDF PAGE 59 ===
+|  59
+ENGR 701 – Interdisciplinary Research Methods
+Constructing a CI: Flipping the Statement
+𝑃𝑃[−𝑧𝑧𝛼𝛼/2 ≤𝑍𝑍≤𝑧𝑧𝛼𝛼/2] = 1 −𝛼𝛼
+Equivalent event
+−𝑧𝑧𝛼𝛼/2 ≤(෡Θ −𝜃𝜃)/𝑆𝑆𝑆𝑆≤𝑧𝑧𝛼𝛼/2
+−𝐸𝐸≤෡Θ −𝜃𝜃≤𝐸𝐸  (with error margin 𝐸𝐸≜𝑧𝑧𝛼𝛼/2 ⋅𝑆𝑆𝑆𝑆)
+𝜃𝜃∈[෡Θ −𝐸𝐸, ෡Θ + 𝐸𝐸]
+Equivalent event
+Equivalent event
+With probability 1 −𝛼𝛼 the 
+estimator ෡Θ lands within an 
+error margin 𝑬𝑬= 𝒛𝒛𝜶𝜶/𝟐𝟐⋅𝑺𝑺𝑺𝑺 of 𝜃𝜃
+*Image created by Claude AI
+෡Θ~𝑁𝑁(𝜃𝜃, 𝑆𝑆𝑆𝑆²)
+𝐿𝐿
+𝑈𝑈
+
+=== PDF PAGE 60 ===
+|  60
+ENGR 701 – Interdisciplinary Research Methods
+Constructing a CI: Flipping the Statement
+▪With observed data, replace ෡Θ by ෠𝜃𝜃 and 
+we can write the CI as estimate ± margin 
+of error 𝐸𝐸 
+𝐶𝐶𝐶𝐶 = ෠𝜃𝜃± 𝑧𝑧𝛼𝛼/2 ⋅𝑆𝑆𝑆𝑆
+𝑃𝑃[−𝑧𝑧𝛼𝛼/2 ≤𝑍𝑍≤𝑧𝑧𝛼𝛼/2] = 1 −𝛼𝛼
+Equivalent event
+−𝑧𝑧𝛼𝛼/2 ≤(෡Θ −𝜃𝜃)/𝑆𝑆𝑆𝑆≤𝑧𝑧𝛼𝛼/2
+−𝐸𝐸≤෡Θ −𝜃𝜃≤𝐸𝐸  (with error margin 𝐸𝐸≜𝑧𝑧𝛼𝛼/2 ⋅𝑆𝑆𝑆𝑆)
+𝜃𝜃∈[෡Θ −𝐸𝐸, ෡Θ + 𝐸𝐸]
+Equivalent event
+Equivalent event
+With probability 1 −𝛼𝛼 the 
+estimator ෡Θ lands within an 
+error margin 𝑬𝑬= 𝒛𝒛𝜶𝜶/𝟐𝟐⋅𝑺𝑺𝑺𝑺 of 𝜃𝜃
+The CI is random (it moves 
+with ෠𝜃𝜃); 𝜃𝜃is fixed
+*Image created by Claude AI
+෡Θ~𝑁𝑁(𝜃𝜃, 𝑆𝑆𝑆𝑆²)
+𝐿𝐿
+𝑈𝑈
+
+=== PDF PAGE 61 ===
+|  61
+ENGR 701 – Interdisciplinary Research Methods
+What Does a Confidence Interval Tell Us?
+▪Before the data are collected, [𝐿𝐿, 𝑈𝑈] is random: with probability 1 −𝛼𝛼 it will 
+contain 𝜃𝜃.
+▪After the data are collected, the interval is a pair of numbers 𝑙𝑙= 𝐿𝐿(𝑥𝑥₁, … , 𝑥𝑥ₙ) 
+and 𝑢𝑢= 𝑈𝑈(𝑥𝑥₁, … , 𝑥𝑥ₙ). 𝜃𝜃 is fixed, so the interval either contains 𝜃𝜃 or it does not; 
+we do not know which.
+▪The confidence level describes the reliability of the procedure: in repeated 
+sampling, a fraction 1 −𝛼𝛼 of the intervals constructed this way contain 𝜃𝜃.
+▪“95 % confident” means: we used a method that captures 𝜃𝜃 within the interval 
+95 % of the time.
+
+=== PDF PAGE 62 ===
+|  62
+ENGR 701 – Interdisciplinary Research Methods
+The Confidence Interval Formula and Its Width
+Confidence level 
+𝟏𝟏 − 𝜶𝜶
+𝜶𝜶
+𝒛𝒛𝜶𝜶/𝟐𝟐
+90 %
+0.10
+1.645
+95 %
+0.05
+1.960
+99 %
+0.01
+2.576
+▪Width = 2𝐸𝐸 = 2 · 𝑧𝑧𝛼𝛼/2 · 𝑆𝑆𝑆𝑆.
+▪Higher confidence  wider interval: a 
+larger 𝑧𝑧𝛼𝛼/2 is needed to be more certain 
+of capturing 𝜃𝜃 within the interval.
+▪Smaller SE (smaller error margin)  
+narrower interval: less variable 
+estimators give more precise intervals.
+▪Trade-off: confidence vs. precision. We 
+cannot have both for free.
+The recipe 𝐶𝐶𝐶𝐶= ෠𝜃𝜃± 𝑧𝑧𝛼𝛼/2 × 𝑆𝑆𝑆𝑆 applies when 
+෡Θ is (approximately) Gaussian, unbiased, 
+with known SE. When these conditions fail 
+(e.g., when SE must be estimated), the 
+same logic applies with a different pivot, 
+such as the t-interval covered later. 
+𝐸𝐸
+𝐸𝐸
+*Image created by Claude AI
+
+=== PDF PAGE 63 ===
+|  63
+ENGR 701 – Interdisciplinary Research Methods
+Common Misconceptions
+▪CORRECT: In repeated sampling, a fraction 1 −𝛼𝛼 of the intervals 
+[𝐿𝐿(𝑥𝑥1
+(𝑘𝑘), … , 𝑥𝑥ₙ(𝑘𝑘)), 𝑈𝑈(𝑥𝑥1
+(𝑘𝑘), … , 𝑥𝑥ₙ(𝑘𝑘))] constructed from each sample data contain 𝜃𝜃.
+▪MISCONCEPTION: “95 % of the data lie in this interval”  The CI is about the 
+parameter 𝜃𝜃, not about individual observations. (Data spread is described by SD, 
+box plots, quantiles.)
+
+=== PDF PAGE 64 ===
+|  64
+ENGR 701 – Interdisciplinary Research Methods
+What Does “95 % Confident” Mean?
+Running Example: Tensile Strength
+▪Draw many samples of the same size from the 
+same population and compute the interval from 
+each one.
+▪The figure: 50 samples (𝑛𝑛 = 25) from a 
+population with true mean 𝜇𝜇 = 500 and 95 % 
+CIs for 𝜇𝜇.
+▪Each interval is different, determined by the 
+random data in the corresponding sample; 𝜇𝜇 is 
+a fixed (unknown) parameter.
+▪Intervals that missed 𝜇𝜇 are in red. In the long 
+run, 5 % of them would not capture 𝜇𝜇.
+▪In practice we have one sample and one 
+interval, and we do not know whether it is one of 
+the red ones  See next slide
+
+=== PDF PAGE 65 ===
+|  65
+ENGR 701 – Interdisciplinary Research Methods
+Example: 𝜽𝜽= 𝝁𝝁 (with 𝝈𝝈𝑿𝑿 Known)
+Running Example: Tensile Strength
+▪Setting: a manufacturer claims the mean tensile strength of a component is 500 MPa. 
+An engineer measures 𝑛𝑛= 25 components. Past experience gives 𝜎𝜎𝑋𝑋 = 20 MPa 
+(assumed known). The sample mean is ̅𝑥𝑥= 493 MPa (this is the center of the CI).
+▪Assumptions: independent observations; 𝜎𝜎𝑋𝑋 known; 𝑀𝑀𝑀 Gaussian (exact for Gaussian 
+data, approximate for large 𝑛𝑛 by the CLT).
+▪Specializing to this case: 𝜃𝜃= 𝜇𝜇, ෠𝛩𝛩= 𝑀𝑀𝑛𝑛, 𝑆𝑆𝑆𝑆= 𝜎𝜎𝑋𝑋/ 𝑛𝑛, pivot 𝑍𝑍= (𝑀𝑀𝑛𝑛−𝜇𝜇)/(𝜎𝜎𝑋𝑋/ 𝑛𝑛), 
+confidence interval 𝐶𝐶𝐶𝐶=̅ 𝑥𝑥± 𝑧𝑧𝛼𝛼/2 ⋅𝜎𝜎𝑋𝑋/ 𝑛𝑛, margin of error 𝐸𝐸= 𝑧𝑧𝛼𝛼/2 ⋅𝜎𝜎𝑋𝑋/ 𝑛𝑛.
+▪Calculating using the data in the sample: 
+▪𝑆𝑆𝑆𝑆= 20/ 25 = 4 MPa.
+▪1 −𝛼𝛼= 0.95 ⇒𝛼𝛼= 0.05 ⇒𝑧𝑧𝛼𝛼/2 = 𝑧𝑧0.025 = 1.96  𝐸𝐸= 1.96 × 4 = 7.84 MPa.
+▪
+95 % 𝐶𝐶𝐶𝐶= 493 ± 7.84 = 485.16, 500.84 MPa
+
+=== PDF PAGE 66 ===
+|  66
+ENGR 701 – Interdisciplinary Research Methods
+From Interval to Statement
+Running Example: Tensile Strength
+▪Both the estimate ̅𝑥𝑥 and the interval change from sample to sample; we report the 
+ones from our one sample. The 95 % describes how reliable the procedure is.
+▪Note: ̅𝑥𝑥 is always at the center of its own interval (̅𝑥𝑥± 𝐸𝐸), so “̅𝑥𝑥 lies inside the CI” 
+says nothing. The CI is a statement about 𝜇𝜇.
+What the engineer reports: “The mean tensile strength of the shipment is 
+estimated to be 493 MPa, with a 95 % margin of error of ±7.84 MPa: I am 
+95 % confident that 𝜇𝜇 lies between 485.16 and 500.84 MPa.”
+“Confident”: the engineer used a method that captures 𝜇𝜇 in 95 % of repeated 
+applications. The engineer acts as if 𝜇𝜇 is in the interval, knowing that such 
+statements are wrong 5 % of the time.
+What the data support: values of 𝜇𝜇 between about 485 and 501 MPa. Values well 
+outside (e.g., 480 or 510 MPa) are not compatible with the data at this confidence 
+level.
+95 % 𝐶𝐶𝐶𝐶= 493 ± 7.84 = 485.16, 500.84 MPa
+
+=== PDF PAGE 67 ===
+|  67
+ENGR 701 – Interdisciplinary Research Methods
+Changing the Confidence Level
+Running Example: Tensile Strength
+▪Changing the confidence level changes the interval:
+▪Same data (̅𝑥𝑥= 493 MPa, 𝑆𝑆𝑆𝑆= 4): more confidence requires a wider interval.
+*Image created by Claude AI
+𝑧𝑧𝛼𝛼/2 = 𝑧𝑧0.025 = 1.96 
+𝑧𝑧𝛼𝛼/2 = 𝑧𝑧0.05 = 1.645 
+𝑧𝑧𝛼𝛼/2 = 𝑧𝑧0.005 = 2.576 ̅
+𝑥𝑥= 493
+
+=== PDF PAGE 68 ===
+|  68
+ENGR 701 – Interdisciplinary Research Methods
+Precision vs. Sample Size
+Running Example: Tensile Strength
+▪Margin of error 𝐸𝐸= 𝑧𝑧𝛼𝛼/2 ⋅𝜎𝜎𝑋𝑋/ 𝑛𝑛shrinks  like  
+1/ 𝑛𝑛.
+▪Quadrupling 𝑛𝑛 only halves the margin 𝐸𝐸  
+diminishing returns.
+▪𝑛𝑛= 25: ±7.84 MPa; 𝑛𝑛= 100: ±3.92 MPa;  𝑛𝑛
+= 400: ±1.96 MPa
+▪Design rule: choose 𝑛𝑛 before the experiment 
+from the precision you need: 
+𝑛𝑛≥𝑧𝑧𝛼𝛼/2 𝜎𝜎𝑋𝑋
+𝐸𝐸
+2
+.
+▪Reducing 𝜎𝜎𝑋𝑋(better measurement, more 
+controlled process) helps as much as 
+increasing 𝑛𝑛.
+*Image created by Claude AI
+
+=== PDF PAGE 69 ===
+|  69
+ENGR 701 – Interdisciplinary Research Methods
+Error Bars: SD, SE or CI?
+Running Example: Tensile Strength
+▪Three different error bars, three different 
+meanings:
+▪SD: variability of the data
+▪SE: uncertainty of 𝑀𝑀𝑛𝑛 (𝑆𝑆𝑆𝑆෡Θ = 𝜎𝜎෡Θ)
+▪95 % CI: range of plausible 𝜇𝜇 
+(± 1.96 𝑆𝑆𝑆𝑆)
+▪Always state in the caption which one is 
+shown, and the value of 𝑛𝑛.
+𝑛𝑛= 25
+*Image created by Claude AI
+
+=== PDF PAGE 70 ===
+|  70
+ENGR 701 – Interdisciplinary Research Methods
+Case Study: The Monte Carlo Method
+
+Problem: Compute a number defined as an expectation of a 
+model output, 𝑔𝑔𝑋𝑋where 𝑋𝑋is the random vector of uncertain 
+inputs):
+
+For complicated 𝑔𝑔or many inputs, the integral 
+cannot be computed analytically. 
+
+Monte Carlo method idea: simulate the random inputs on the 
+computer. Run the model 𝑛𝑛times, each run with independent 
+random inputs, and average the outputs:
+
+The 𝑛𝑛outputs, 𝑌𝑌𝑌 = 𝑔𝑔(𝑋𝑋⁽ⁱ⁾), are independent and identically 
+distributed, exactly like 𝑛𝑛repeated laboratory trials, and the 
+estimate is their sample mean with 𝑛𝑛runs playing the role of 
+the sample size.
+1. Define the model
+𝑌𝑌 = 𝑔𝑔(𝑋𝑋) and the
+distribution of 𝑋𝑋
+2. Run 𝒊𝒊 = 𝟏𝟏, … , 𝒏𝒏:
+draw random inputs 𝑋𝑋⁽ⁱ⁾
+(independent of other runs)
+3. Evaluate the model
+𝑌𝑌𝑌 = 𝑔𝑔(𝑋𝑋⁽ⁱ⁾)
+4. Average the n outputs 𝑔𝑔(𝑋𝑋⁽ⁱ⁾)
+estimate of 𝜃𝜃
+𝜃𝜃= 𝐸𝐸𝑔𝑔𝑋𝑋
+= න𝑔𝑔𝑥𝑥𝑓𝑓𝑋𝑋𝑥𝑥𝑑𝑑𝑑𝑑
+ˆ𝜃𝜃𝑛𝑛= 1
+𝑛𝑛෍
+𝑖𝑖=1
+𝑛𝑛
+𝑔𝑔𝑋𝑋𝑖𝑖
+,
+𝑋𝑋(1), … , 𝑋𝑋(𝑛𝑛) independent draws from 𝑓𝑓𝑋𝑋
+
+=== PDF PAGE 71 ===
+|  71
+ENGR 701 – Interdisciplinary Research Methods
+Monte Carlo Estimation Error
+The Monte Carlo estimate is itself random: other realizations of the random inputs 
+give slightly different answers  The behavior follows from the sample-mean 
+results. Let 𝜎𝜎𝑔𝑔2 denote the variance of one output 𝑔𝑔(𝑋𝑋).
+Unbiased and consistent estimator: 𝐸𝐸෠𝜃𝜃𝑛𝑛= 𝜃𝜃 and from the Law of Large 
+Numbers ෠𝜃𝜃𝑛𝑛→𝜃𝜃.
+Standard error: 𝜎𝜎෡𝜃𝜃𝑛𝑛
+2 = 𝜎𝜎𝑔𝑔2/𝑛𝑛  𝑆𝑆𝑆𝑆= 𝜎𝜎𝑔𝑔/ 𝑛𝑛≈ ො𝜎𝜎𝑔𝑔/ 𝑛𝑛, where the estimate of 𝜎𝜎𝑔𝑔 is 
+the sample SD of the 𝑛𝑛 outputs, available at no cost from the simulation.
+Confidence interval (CLT, large 𝑛𝑛): ෠𝜃𝜃𝑛𝑛± 1.96 ො𝜎𝜎𝑔𝑔/ 𝑛𝑛.
+Consequences: Error decreases like 1/ 𝑛𝑛: running the experiment for 4 times as 
+many runs halves the error; running100 times more increases accuracy 10 times.
+Design choice: Runs needed for a margin of error 𝐸𝐸 (𝜎𝜎𝑔𝑔 obtained from a pilot 
+run as estimate ො𝜎𝜎𝑔𝑔):
+
+=== PDF PAGE 72 ===
+|  72
+ENGR 701 – Interdisciplinary Research Methods
+Monte Carlo Example: Estimating 𝝅𝝅
+
+Draw 𝑈𝑈₁, 𝑈𝑈₂ uniformly in the first 
+quadrant unit square. The quarter disc 
+𝑈𝑈1
+2 + 𝑈𝑈2
+2 ≤1 has area 𝜋𝜋/4, so
+
+We define the output of one experiment 
+run as 𝑌𝑌= 𝑔𝑔𝑈𝑈₁, 𝑈𝑈₂ = 4 if 𝑈𝑈1
+2 + 𝑈𝑈2
+2 ≤ 1 
+and 0 otherwise. Then, 𝐸𝐸𝑌𝑌= 4 ⋅𝑝𝑝+ 0
+⋅1 −𝑝𝑝= 𝜋𝜋 and 𝜎𝜎𝑔𝑔2 = 16 𝑝𝑝1 −𝑝𝑝.
+
+Example: with 𝑛𝑛 = 1000 runs, we get 
+780 points inside the quarter circle. Then,
+𝑝𝑝= 𝑃𝑃𝑃[𝑈𝑈1
+2 + 𝑈𝑈2
+2 ≤1] = 𝜋𝜋
+4 ⇒ ො𝜋𝜋= 4𝑝𝑝
+
+Let 𝑈𝑈₁ and 𝑈𝑈₂ be two i.i.d. random 
+variables, each 𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈𝑈[0,1]
+ˆ𝜋𝜋= 4 ⋅780
+1000 = 3.120 with 𝑆𝑆𝑆𝑆= 4 0.78 ⋅0.22
+1000
+= 0.052 and 95% CI: 3.017, 3.223 ∋𝜋𝜋
+*Image created by Claude AI
+
+=== PDF PAGE 73 ===
+|  73
+ENGR 701 – Interdisciplinary Research Methods
+Hypothesis Testing
+
+=== PDF PAGE 74 ===
+|  74
+ENGR 701 – Interdisciplinary Research Methods
+What Is “Hypothesis Testing”?
+A hypothesis test is a formal procedure that uses sample data to decide between 
+two competing claims about a population parameter.
+The sample data is used to decide one of two complementary hypothesis:
+The null hypothesis, 𝑯𝑯𝟎𝟎, which we believe to be true. 
+The alternative hypothesis, 𝑯𝑯𝟏𝟏 (or 𝑯𝑯𝑨𝑨), represents the claim we adopt only if 
+the data provide evidence against 𝐻𝐻0.
+𝐻𝐻₀ is the default claim (that the experiment has no effect, that there is no discovery). 
+The “burden of proof” is on the alternative in the sense that the result of the 
+experiment is to either reject 𝐻𝐻0 or, based on the evidence, not be able to reject 𝐻𝐻0 
+(“failed to reject 𝐻𝐻0”),
+Hypothesis testing does not prove either hypothesis true (in the sense of knowing 
+with complete certainty that 𝐻𝐻0 or 𝐻𝐻1 are the case)  It quantifies how compatible 
+the observed data are with 𝐻𝐻0, and gives a decision rule with a controlled error rate.
+
+=== PDF PAGE 75 ===
+|  75
+ENGR 701 – Interdisciplinary Research Methods
+Remember Our Running Example
+Running Example: Tensile Strength
+Scenario: 
+A manufacturer produces a structural component and claims its 
+mean tensile strength is 𝜇𝜇0 = 500 MPa.
+An engineer receives a shipment and wants to check this claim 
+before certifying the components for use.
+From long production history, the process standard deviation is 
+known: 𝜎𝜎𝑋𝑋= 20 MPa. (We treat 𝜎𝜎𝑋𝑋 as known throughout this lecture).
+The engineer tests a random sample of 𝑛𝑛 = 25 components and 
+measures a sample mean tensile strength of ̅𝑥𝑥= 493 MPa.
+Question: is this difference (493 vs. 500 MPa) just sampling variability, or 
+real evidence that the true mean is not 500 MPa?
+True mean is that of the population.
+*Image by Microsoft Copilot
+
+=== PDF PAGE 76 ===
+|  76
+ENGR 701 – Interdisciplinary Research Methods
+One- and Two-Sided Tests
+The hypotheses are set in terms of a parameter 𝜃𝜃 (e.g., 𝜇𝜇) of the population and a 
+value 𝜃𝜃0 that the parameter can take.
+Depending on how 𝐻𝐻0 and 𝐻𝐻1 are defined, we say that we have either a one-sided 
+or a two-sided test:
+Null 
+hypothesis​ 𝐻𝐻0
+Alternative 
+hypothesis​ 𝐻𝐻1
+𝜃𝜃 = 𝜃𝜃𝜃𝜃
+𝜃𝜃 ≠ 𝜃𝜃𝜃𝜃
+Two-sided test problem​
+𝜃𝜃 ≥ 𝜃𝜃𝜃𝜃
+𝜃𝜃 < 𝜃𝜃𝜃𝜃
+One-sided test problem​
+𝜃𝜃 ≤ 𝜃𝜃𝜃𝜃
+𝜃𝜃 > 𝜃𝜃𝜃𝜃
+One-sided test problem​
+In this class, we’ll only cover “parametric 
+tests”, there is a whole other family of “non-
+parametric test” that we are not covering.
+
+=== PDF PAGE 77 ===
+|  77
+ENGR 701 – Interdisciplinary Research Methods
+Choosing Between One- and Two-Sided
+The choice is driven by the research question, not by the data.
+Ask: “Would I act differently if the parameter moved in either direction, or only in 
+one direction?”
+Two-sided: any deviation from 𝜃𝜃0 matters (quality control checking for drift in 
+either direction).
+One-sided: only deviation in one specific direction is actionable (checking for 
+degradation, not improvement).
+Critical rule (we will return to this later): the sidedness of the test must be 
+decided before the data are collected/examined.
+Null hypothesis​ 𝐻𝐻0
+Alternative hypothesis 𝐻𝐻1
+𝜃𝜃 = 𝜃𝜃𝜃𝜃
+𝜃𝜃 ≠ 𝜃𝜃𝜃𝜃
+Two-sided test problem​
+𝜃𝜃 ≥ 𝜃𝜃𝜃𝜃
+𝜃𝜃 < 𝜃𝜃𝜃𝜃
+One-sided test problem​
+𝜃𝜃 ≤ 𝜃𝜃𝜃𝜃
+𝜃𝜃 > 𝜃𝜃𝜃𝜃
+One-sided test problem​
+
+=== PDF PAGE 78 ===
+|  78
+ENGR 701 – Interdisciplinary Research Methods
+Creating Quality Hypotheses
+Hypotheses should have a concrete measurable outcome.
+Specific: stated as a precise claim about a population parameter (𝜇𝜇, 𝜎𝜎², ...), not a 
+vague statement about the data.
+Don’t forget: exactly one of 𝐻𝐻₀, 𝐻𝐻₁ can be true.
+Draw a line in the sand: Before you start your experiment, decide how much 
+difference is meaningful.
+Stated in advance: 𝐻𝐻₀ and 𝐻𝐻₁ (including sidedness) are fixed before looking at 
+the sample data.
+Your hypothesis should be informed by theory  Why do you expect to see the 
+results you are testing for? Without support of underlying theory you are just 
+taking stabs in the dark, and possibly doing unnecessary experiments (and too 
+many experiments leads to increased risk of false positives).
+
+=== PDF PAGE 79 ===
+|  79
+ENGR 701 – Interdisciplinary Research Methods
+From Research Question to Statistical Hypotheses
+Running Example: Tensile Strength
+Research question: “Does this shipment of components meet the manufacturer's 
+tensile-strength specification of 500 MPa?”
+Step 1  identify the parameter: 𝜇𝜇 = true mean tensile strength of the shipment.
+Step 2  identify the claimed value: 𝜇𝜇𝜇 = 500 MPa.
+Step 3  decide sidedness from the decision at stake: here we care about any 
+deviation (over- or under-strength changes the material's certified rating), so we 
+choose a two-sided test.
+Result:   𝑯𝑯𝑯: 𝝁𝝁 = 𝟓𝟓𝟓𝟓𝟓𝟓      vs.      𝑯𝑯𝑯: 𝝁𝝁 ≠ 𝟓𝟓𝟓𝟓𝟓𝟓
+
+=== PDF PAGE 80 ===
+|  80
+ENGR 701 – Interdisciplinary Research Methods
+Components of a Hypothesis Test
+1. A test statistic 𝑍𝑍 computed from the sample data 
+2. The assumed distribution of the test statistic under 𝐻𝐻𝐻
+3. A tolerance for error, the significance level 𝛼𝛼
+4. A rejection region defined through critical value(s), 𝑧𝑧𝛼𝛼.
+Together, these four pieces let us turn one number (the test statistic) into a 
+reject / fail-to-reject decision with a known, controlled error rate.
+Test statistic
+The observed z
+In rejection region?
+Boundary set by 𝜶𝜶
+Fail to reject 𝑯𝑯𝟎𝟎
+Keep the default
+Reject 𝑯𝑯𝟎𝟎
+Adopt 𝑯𝑯𝟏𝟏
+
+=== PDF PAGE 81 ===
+|  81
+ENGR 701 – Interdisciplinary Research Methods
+Component 1: Test Statistic, z-values
+Test statistic: a single number computed from the sample that measures how far 
+the data are from what 𝐻𝐻𝐻 predicts. For example, in the case when the parameter 
+is the mean (and assuming we know the population standard deviation 𝜎𝜎𝑋𝑋):
+𝑍𝑍= 𝑀𝑀𝑛𝑛−𝜇𝜇0
+𝜎𝜎𝑋𝑋/ 𝑛𝑛
+Defined:
+Computed from the sample:
+𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜=̅ 𝑥𝑥−𝜇𝜇0
+𝜎𝜎𝑋𝑋/ 𝑛𝑛
+A reminder about notation: per established convention, we use upper-case letters 
+to denote random variables and lower-case letters to denote outcomes of a 
+random variable (an actual known number). In this way 𝑀𝑀𝑛𝑛 denotes the random 
+variable “sample mean” and ̅𝑥𝑥 denotes an outcome of the sample mean, resulting 
+from calculating the value using sample data.
+We use the letter ‘z’ in the 
+notation because these values 
+are often called “z-values”
+
+=== PDF PAGE 82 ===
+|  82
+ENGR 701 – Interdisciplinary Research Methods
+Component 1: A Note About z-values
+The definition of 𝑍𝑍 in the previous slide is specialized to the case 𝜃𝜃= 𝜇𝜇.
+The general definition of 𝑍𝑍 is:
+We have seen this expression before (CI) under the name of a “pivot”.
+The general definition works provided that:
+෡Θ is approximately Gaussian (usually justified by a CLT-type result, for large 𝑛𝑛);
+෡Θ s approximately unbiased;
+we have a valid formula for 𝑆𝑆𝑆𝑆(෡Θ), either known or consistently estimated.
+ From this point forward we will focus on the case 𝜃𝜃= 𝜇𝜇.
+𝑍𝑍=
+෡Θ −𝜃𝜃
+𝑆𝑆𝐸𝐸(෡Θ)
+
+=== PDF PAGE 83 ===
+|  83
+ENGR 701 – Interdisciplinary Research Methods
+Component 2: The Assumed Distribution
+We need to know how the test statistic 𝑍𝑍 behaves if 𝐻𝐻𝐻 were true.
+For example, for the sample mean, the Central Limit Theorem (previous lecture) 
+tells us that, for large 𝑛𝑛:
+𝑀𝑀𝑛𝑛~𝑁𝑁( 𝜇𝜇 , 𝜎𝜎𝑋𝑋
+2/𝑛𝑛 )      (approximately, by the CLT)
+Assuming that 𝜎𝜎𝑋𝑋 is known (our assumption for this lecture), under 𝐻𝐻₀: 𝜇𝜇 = 𝜇𝜇₀, 
+our test statistic 𝑍𝑍 from the previous slide is (approximately, via the CLT) a 
+standard normal random variable:
+When 𝜎𝜎𝑋𝑋 is unknown, we usually need to use some techniques we’ll see later.
+𝑍𝑍= 𝑀𝑀𝑛𝑛−𝜇𝜇0
+𝜎𝜎𝑋𝑋/ 𝑛𝑛 ~ 𝑁𝑁(0,1)
+
+=== PDF PAGE 84 ===
+|  84
+ENGR 701 – Interdisciplinary Research Methods
+Component 3: Tolerance for Error (𝜶𝜶)
+The tolerance for error, 𝛼𝛼 (also known as the significance level), is the 
+probability we are willing to accept of rejecting 𝐻𝐻𝐻 when 𝐻𝐻𝐻 is actually true (this 
+is called a “Type I error” or a “false alarm error”).
+𝛼𝛼 = 𝑃𝑃[𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟 𝐻𝐻𝐻 | 𝐻𝐻𝐻 𝑡𝑡𝑡𝑡𝑡𝑡𝑡𝑡]
+𝛼𝛼 is chosen by the analyst before the test, based on how costly a false alarm 
+would be. Common conventional choices: 0.05, 0.01, 0.10. (throughout this 
+lecture we’ll use 𝛼𝛼 = 0.05, i.e., we are willing to falsely reject a true 𝐻𝐻₀ five 
+times in a hundred).
+
+=== PDF PAGE 85 ===
+|  85
+ENGR 701 – Interdisciplinary Research Methods
+Component 4: Rejection Region / Decision Rule
+Find the critical value(s) 𝑧𝑧𝛼𝛼 that define the boundary for the rejection region in 
+the distribution of the test statistic that separates the “fail to reject” from “reject” 
+decisions  this is the region where depending on the value of 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 with respect 
+to the rejection region, we reject 𝐻𝐻0 or not. The rejection region is determined 
+solely by 𝛼𝛼 and the assumed distribution. 
+Critical values are determined exclusively by 𝛼𝛼 and the distribution of the test 
+statistic  For the standard normal distribution 𝑁𝑁(0,1) at 𝛼𝛼 = 0.05:
+Two-sided: critical values ±𝑧𝑧0.025 = ±1.96 
+One-sided (lower tail): critical value −𝑧𝑧0.05 = −1.645
+Decision rule: reject 𝑯𝑯₀ if the test statistic falls beyond the critical value(s), 
+into the rejection region.
+
+=== PDF PAGE 86 ===
+|  86
+ENGR 701 – Interdisciplinary Research Methods
+Two-Sided Tests Revisited
+Used when we care about a deviation in either direction from the claimed value:
+Tensile strength framing: “Is the true mean strength different from 500 MPa whether 
+stronger or weaker?”
+The rejection region is split between both tails of the sampling distribution of the test 
+statistic.
+H0: 𝜇𝜇= 𝜇𝜇0   vs.   𝐻𝐻1: 𝜇𝜇≠𝜇𝜇0
+Shaded area is the rejection 
+region: 𝛼𝛼 defines the total area 
+of the rejection region under 
+the assumed distribution from 
+Component 2 (area is 𝛼𝛼/2 on 
+each tail in this case).
+𝛼𝛼 = 𝑃𝑃[𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟 𝐻𝐻₀ | 𝐻𝐻₀ 𝑡𝑡𝑡𝑡𝑡𝑡𝑡𝑡]
+𝑍𝑍= 𝑀𝑀𝑛𝑛−𝜇𝜇0
+𝜎𝜎𝑋𝑋/ 𝑛𝑛
+*Image created by Claude AI
+
+=== PDF PAGE 87 ===
+|  87
+ENGR 701 – Interdisciplinary Research Methods
+One-Sided Tests Revisited
+Used when we only care about a deviation in one specific direction.
+Lower-tailed example:  𝐻𝐻𝐻: 𝜇𝜇 ≥ 𝜇𝜇𝜇      vs.      𝐻𝐻𝐻: 𝜇𝜇 < 𝜇𝜇𝜇
+Tensile strength framing: “Is the true mean strength lower than 500 MPa?” (A safety-
+relevant, one-directional concern as we don’t mind if it's stronger than claimed).
+The entire rejection region (area 𝛼𝛼) sits in a single tail.
+Shaded area is the rejection 
+region: 𝛼𝛼 defines the total area 
+of the rejection region under 
+the assumed distribution from 
+Component 2.
+𝛼𝛼 = 𝑃𝑃[𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟𝑟 𝐻𝐻𝐻 | 𝐻𝐻𝐻 𝑡𝑡𝑡𝑡𝑡𝑡𝑡𝑡]
+𝑍𝑍= 𝑀𝑀𝑛𝑛−𝜇𝜇0
+𝜎𝜎𝑋𝑋/ 𝑛𝑛
+*Image created by Claude AI
+
+=== PDF PAGE 88 ===
+|  88
+ENGR 701 – Interdisciplinary Research Methods
+How to Conduct a Hypothesis Test: Step-by-Step
+1. State 𝐻𝐻𝐻 and 𝐻𝐻𝐻 (parameter, claimed value, sidedness) before looking at the 
+data.
+2. Choose the significance level 𝛼𝛼.
+3. Identify the assumed distribution of the test statistic under 𝐻𝐻𝐻.
+4. Compute the test statistic from the sample 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜.
+5. Determine the critical value(s) / rejection region from 𝛼𝛼 and the assumed 
+distribution.
+6. Decide: reject 𝐻𝐻𝐻 if the test statistic falls in the rejection region; otherwise, fail to 
+reject 𝐻𝐻𝐻.
+7. State the conclusion in the context of the original question, not just “reject/fail to 
+reject.”
+
+=== PDF PAGE 89 ===
+|  89
+ENGR 701 – Interdisciplinary Research Methods
+Worked Example — Setting Up the Test
+Running Example: Tensile Strength
+𝜇𝜇₀ = 500 MPa   (claimed mean tensile strength)
+𝜎𝜎𝑋𝑋 = 20 MPa   (known population standard deviation)
+𝑛𝑛 = 25 (sample size)
+̅ 𝑥𝑥= 493 MPa   (observed sample mean)
+𝐻𝐻₀: 𝜇𝜇 = 500  vs.   𝐻𝐻₁: 𝜇𝜇 ≠ 500   (two-sided, any deviation matters)
+𝛼𝛼 = 0.05
+
+=== PDF PAGE 90 ===
+|  90
+ENGR 701 – Interdisciplinary Research Methods
+Worked Example — Computing the Decision
+Running Example: Tensile Strength
+Step 4: compute the test statistic 
+Step 5: critical values for a two-sided test at 𝛼𝛼 = 0.05 are 𝑧𝑧𝛼𝛼/2 = ±1.96.
+Step 6: is |−1.75| > 1.96?   No (because 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 = −1.75 does not fall in the 
+rejection region  Decision: fail to reject H₀.
+Conclusion: the sample provides insufficient evidence, at the 5% significance level, 
+that the true mean tensile strength differs from the claimed 500 MPa.
+𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜=̅ 𝑥𝑥−𝜇𝜇0
+𝜎𝜎𝑋𝑋/ 𝑛𝑛= 493 −500
+20/ 25
+= −7
+4 = −1.75
+𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜= −1.75
+*Image created by Claude AI
+
+=== PDF PAGE 91 ===
+|  91
+ENGR 701 – Interdisciplinary Research Methods
+Building Intuition: Why Does This Work?
+Imagine 𝐻𝐻𝐻 is true. The test statistic 𝑍𝑍 then follows a known distribution that in our 
+example is centered at 0.
+𝛼𝛼 determines the outer regions of that distribution that are “rare” if 𝐻𝐻𝐻 is true (the 
+rejection region)  This “rare region” has a probability equal to 𝛼𝛼.
+If our observed 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 lands in that rare region, one of two things is true: 
+a) 𝐻𝐻𝐻 is true and we got an unlucky, rare sample (probability 𝛼𝛼), or
+b) 𝐻𝐻𝐻 is false.
+Because (a) is deliberately made rare, landing in the rejection region is 
+treated as evidence favoring (b): we reject H₀.
+The tolerance for error 𝜶𝜶 sets how rare “rare” means  the critical value(s) 
+marks on the distribution where rare begins.
+
+=== PDF PAGE 92 ===
+|  92
+ENGR 701 – Interdisciplinary Research Methods
+Intuition Applied to Our Example
+Running Example: Tensile Strength
+Our observed 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 = −1.75 sits inside the “fail to reject” region — it is not 
+extreme enough, at 𝛼𝛼 = 0.05, to be treated as rare evidence against 𝐻𝐻₀.
+𝑍𝑍= 𝑀𝑀𝑛𝑛−𝜇𝜇0
+𝜎𝜎𝑋𝑋/ 𝑛𝑛
+*Image created by Claude AI
+
+=== PDF PAGE 93 ===
+|  93
+ENGR 701 – Interdisciplinary Research Methods
+Test Decisions Using the p-Value
+It is common to do a hypothesis test using the “p-value” instead of the rejection 
+region.
+The p-value:
+It is the probability, assuming 𝐻𝐻𝐻 is true, that the test statistic 𝑍𝑍 falls in the 
+tail(s) of its distribution under 𝐻𝐻𝐻 at least as far out as the value we actually 
+observed 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜, in the direction(s) that would count against 𝐻𝐻𝐻.
+The rejection region is the tail whose boundary 𝑧𝑧𝛼𝛼 we chose in advance (so that 
+its probability is 𝛼𝛼). The p-value is the tail whose boundary is the observation.
+Mathematically:
+One-sided  Lower-tailed 𝐻𝐻1: 𝜇𝜇 < 𝜇𝜇0 : 𝑝𝑝 = 𝑃𝑃𝐻𝐻0[𝑍𝑍 ≤ 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜]       
+ 
+ 
+ 
+ Upper-tailed (𝐻𝐻1: 𝜇𝜇 > 𝜇𝜇𝜇): 𝑝𝑝 = 𝑃𝑃𝐻𝐻0[𝑍𝑍 ≥ 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜]
+Two-sided  𝑝𝑝= 𝑃𝑃𝐻𝐻0 𝑍𝑍≤−𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜
++ 𝑃𝑃𝐻𝐻0 𝑍𝑍≥𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜
+The p-value is 
+a probability
+
+=== PDF PAGE 94 ===
+|  94
+ENGR 701 – Interdisciplinary Research Methods
+Two-Sided and One-Sided Test p-values
+One-sided
+Lower-tailed (𝐻𝐻𝐻: 𝜇𝜇 < 𝜇𝜇𝜇): 𝑝𝑝 = 𝑃𝑃[𝑍𝑍 ≤ 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜]       
+Upper-tailed (𝐻𝐻𝐻: 𝜇𝜇 > 𝜇𝜇𝜇): 𝑝𝑝 = 𝑃𝑃[𝑍𝑍 ≥ 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜]
+Two-sided
+𝑝𝑝= 𝑃𝑃𝐻𝐻0 𝑍𝑍≤−𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜
++ 𝑃𝑃𝐻𝐻0 𝑍𝑍≥𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 
+ 
+The rejection region is the tail whose boundary 𝑧𝑧𝛼𝛼 
+we chose in advance (so that its probability is 𝛼𝛼). 
+The p-value is the tail whose boundary is the 
+observation, 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜.
+𝑧𝑧𝛼𝛼= ±1.96
+𝑍𝑍= 𝑀𝑀𝑛𝑛−𝜇𝜇0
+𝜎𝜎𝑋𝑋/ 𝑛𝑛
+*Image created by Claude AI
+*Image created by Claude AI
+
+=== PDF PAGE 95 ===
+|  95
+ENGR 701 – Interdisciplinary Research Methods
+Test Decisions Using the p-Value
+The p-value gives an equivalent, and often more informative, decision rule to 
+comparing the test statistic against a critical value.
+Hypothesis test decision rule:
+Reject 𝐻𝐻₀ if  𝑝𝑝 ≤ 𝛼𝛼     Fail to reject 𝐻𝐻₀ if  𝑝𝑝 > 𝛼𝛼
+Advantage over reporting only “reject / fail to reject”: the p-value also 
+communicates how close the decision was.
+A p-value is a measure of how compatible the data are with 𝐻𝐻₀  a 
+small p-value means the data would be unusual if 𝐻𝐻₀ were true.
+Tensile strength (two-sided) example: the p-value for 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜= −1.75 
+is 0.08 (see next slide)  There is about an 8 % chance I would 
+observe |𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜| = 1.75 or greater in my 𝐻𝐻0 distribution, so with an 𝛼𝛼
+= 0.05 I should not reject 𝐻𝐻0.
+A p-value of 0.049 and a p-value of 0.0001 both lead to “reject” at 
+𝛼𝛼 = 0.05, but they represent very different strengths of evidence.
+
+=== PDF PAGE 96 ===
+|  96
+ENGR 701 – Interdisciplinary Research Methods
+Worked Example: p-values
+Running Example: Tensile Strength
+Recall 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜= −1.75.
+Two-sided (𝐻𝐻𝐻: 𝜇𝜇 ≠ 500): 𝑝𝑝= 𝑃𝑃𝐻𝐻0 𝑍𝑍≤−𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜
++ 𝑃𝑃𝐻𝐻0 𝑍𝑍≥𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜 
+One-sided (𝐻𝐻𝐻: 𝜇𝜇 < 500): 𝑝𝑝 = 𝑃𝑃(𝑍𝑍 ≤ −1.75) = 0.0401
+Comparing to 𝜶𝜶 = 𝟎𝟎. 𝟎𝟎𝟎𝟎: the two-sided p-value (0.0802) exceeds 0.05  
+  fail to reject; the one-sided p-value (0.0401) is below 0.05    reject.
+Same data, same 𝑧𝑧𝑜𝑜𝑜𝑜𝑜𝑜, but different conclusions, because the question 
+being asked is different. We return to the implications of this soon.
+= 0.0401 + 0.0401 = 0.0802
+
+=== PDF PAGE 97 ===
+|  97
+ENGR 701 – Interdisciplinary Research Methods
+Confidence Intervals: A Quick Refresher
+A (1 − 𝛼𝛼) confidence interval for 𝜇𝜇 (𝜎𝜎𝑋𝑋 known) is:̅
+𝑥𝑥± 𝑧𝑧𝛼𝛼/2 × (𝜎𝜎𝑋𝑋/ 𝑛𝑛)
+The confidence level (1 − 𝛼𝛼) is directly linked to the significance level of a two-
+sided test at that same 𝛼𝛼: a 95% CI corresponds to a two-sided test at 𝛼𝛼 = 0.05, a 
+99% CI to 𝛼𝛼 = 0.01, and so on.
+Interpretation: if we repeated the sampling process many times, 100(1 − 𝛼𝛼) % of 
+the resulting intervals would contain the true 𝜇𝜇.
+
+=== PDF PAGE 98 ===
+|  98
+ENGR 701 – Interdisciplinary Research Methods
+Test Decisions Using Confidence Intervals
+Running Example: Tensile Strength
+Decision rule: reject 𝑯𝑯₀: 𝝁𝝁 = 𝝁𝝁₀ (two-sided, at level 𝜶𝜶) if and only if 𝝁𝝁₀ falls 
+outside the (𝟏𝟏 − 𝜶𝜶) confidence interval.
+Our example:
+ 
+95% 𝐶𝐶𝐶𝐶 =̅ 𝑥𝑥± 𝑧𝑧𝛼𝛼/2 ×
+𝜎𝜎𝑋𝑋
+𝑛𝑛= 493 ± 1.96(4) = 493 ± 7.84 = (485.16, 500.84).
+𝝁𝝁₀ = 𝟓𝟓𝟓𝟓𝟓𝟓 falls inside this interval    fail to reject H₀  exactly the same 
+conclusion as the critical-value and two-sided p-value methods.
+*Image created by Claude AI
+
+=== PDF PAGE 99 ===
+|  99
+ENGR 701 – Interdisciplinary Research Methods
+Three Roads, One Answer
+Method
+Rule
+Our Example
+Decision
+Critical value
+Reject if |𝑧𝑧_𝑜𝑜𝑜𝑜𝑜𝑜| > 𝑧𝑧𝛼𝛼/2
+|−1.75| vs 1.96
+Fail to reject
+p-value
+Reject if 𝑝𝑝 ≤ 𝛼𝛼
+0.0802 vs 0.05
+Fail to reject
+Confidence interval
+Reject if 𝜇𝜇𝜇 ∉ 𝐶𝐶𝐶𝐶
+500 ∈ (485.16, 500.84)
+Fail to reject
+For a two-sided test, all three approaches are mathematically equivalent, they 
+always agree.
+
+=== PDF PAGE 100 ===
+|  100
+ENGR 701 – Interdisciplinary Research Methods
+The Ethical Line: Decide Before You Look
+A one-sided test is, all else equal, more likely to reject 𝐻𝐻𝐻 than a two-sided test at 
+the same 𝛼𝛼 because the entire rejection region sits in one tail instead of being split 
+in two.
+This means the same data, the same sample, the same 𝜶𝜶, can lead to 
+opposite formal conclusions (“reject” vs. “fail to reject”) depending purely 
+on which test was chosen.
+This is not a flaw in the mathematics — it reflects the fact that a one- and a two-
+sided test answer genuinely different questions.
+The danger is using this fact after the fact: choosing whichever version of the test 
+happens to produce the answer you want.
+Correct approach: state 𝑯𝑯𝑯, 𝑯𝑯𝑯, sidedness, and 𝜶𝜶 in a pre-registered analysis 
+plan, before the data are collected or examined.
+
+=== PDF PAGE 101 ===
+|  101
+ENGR 701 – Interdisciplinary Research Methods
+Back to the Tensile Strength Example
+Running Example: Tensile Strength
+Two-sided (planned in advance, because any deviation changes the material's 
+certified rating): 𝑝𝑝 = 0.0802  →  fail to reject.
+One-sided (planned in advance, because only weakening below spec is a safety 
+concern): 𝑝𝑝 = 0.0401  →  reject.
+Both are legitimate analyses of the same data  as long as the choice of 
+sidedness was tied to the engineering question and made before the data 
+were collected, not chosen afterward to reach a preferred conclusion.
+
+=== PDF PAGE 102 ===
+|  102
+ENGR 701 – Interdisciplinary Research Methods
+Two-Group Comparison Test
+Example: Two-Group Comparison
+What is being shown in the figure: a published-style result 
+comparing cell migration speed under a Control condition vs. a 
+Drug treatment (bars show the mean, whiskers show ±SD).
+This is the same logical structure as the one-sample test seen 
+so far (e.g., mean tensile strength) only that now it is applied to 
+working with two sample groups by looking at the difference 
+between their means.
+Sample means: control ≈ 45 μm/min, drug ≈ 32 μm/min  a 
+visible gap, reported with “p = 0.02.”
+The question every careful reader should ask: does this 
+gap tell us the drug truly changes the mean speed, or could 
+a gap this big show up even if the drug does nothing at all?
+Setting Up the Comparison  𝜇𝜇𝑐𝑐 = true mean speed under 
+controlled conditions;  𝜇𝜇𝑑𝑑 = true mean speed under drug 
+treatment.
+𝑝𝑝= 0.02
+Mean ± SD
+𝐻𝐻₀: 𝜇𝜇𝑐𝑐= 𝜇𝜇𝑑𝑑
+vs.
+𝐻𝐻₁: 𝜇𝜇𝑐𝑐≠ 𝜇𝜇𝑑𝑑
+*Image created by Claude AI
+
+=== PDF PAGE 103 ===
+|  103
+ENGR 701 – Interdisciplinary Research Methods
+Z-Value Test Statistic in Two-Group Comparison Test
+Hypothesis
+𝐻𝐻₀: 𝜇𝜇𝑐𝑐= 𝜇𝜇𝑑𝑑
+vs.
+𝐻𝐻₁: 𝜇𝜇𝑐𝑐≠ 𝜇𝜇𝑑𝑑
+Hypothesis for the test
+𝐻𝐻0: 𝜇𝜇𝑐𝑐−𝜇𝜇𝑑𝑑= 0
+vs.
+𝐻𝐻1: 𝜇𝜇𝑐𝑐−𝜇𝜇𝑑𝑑≠0
+Define: D = ത𝑋𝑋𝑐𝑐−ത𝑋𝑋𝑑𝑑
+Distribution of D: 𝐷𝐷~𝑁𝑁(𝜇𝜇𝐷𝐷, 𝜎𝜎𝐷𝐷
+2) because the linear combination of Gaussian random variables 
+is a Gaussian random variable.
+Mean of D: 𝜇𝜇𝐷𝐷= 𝐸𝐸ത𝑋𝑋𝑐𝑐−𝑋𝑋𝑑𝑑= 𝐸𝐸ത𝑋𝑋𝑐𝑐−𝐸𝐸ത𝑋𝑋𝑑𝑑= 𝜇𝜇𝑐𝑐−𝜇𝜇𝑑𝑑  Under 𝐻𝐻0: 𝜇𝜇𝐷𝐷= 0.
+Variance of D: 𝜎𝜎𝐷𝐷
+2 = 𝐸𝐸𝐷𝐷2 −𝐸𝐸𝐷𝐷
+2 = 𝐸𝐸
+ത𝑋𝑋𝑐𝑐−ത𝑋𝑋𝑑𝑑2 −𝜇𝜇𝐷𝐷
+2 = 𝜎𝜎ത𝑋𝑋𝑐𝑐
+2 /𝑛𝑛𝑐𝑐+ 𝜎𝜎ത𝑋𝑋𝑑𝑑
+2 /𝑛𝑛𝑑𝑑−2 𝐶𝐶𝐶𝐶𝐶𝐶ത𝑋𝑋𝑐𝑐, ത𝑋𝑋𝑑𝑑
+Define Z-value test statistic:
+𝑍𝑍= 𝐷𝐷
+𝜎𝜎𝐷𝐷
+∼𝑁𝑁0,1
+under 𝐻𝐻0
+ത𝑋𝑋𝑐𝑐 and ത𝑋𝑋𝑑𝑑 are sample means
+(two-sided test)
+
+=== PDF PAGE 104 ===
+|  104
+ENGR 701 – Interdisciplinary Research Methods
+A Visible Gap Isn't Enough, On Its Own
+Just by the randomness inherent to any practical measurement alone, 
+any two samples drawn from the very same population will almost always 
+show somewhat different sample means  A nonzero gap between the 
+control and drug sample means is expected
+By itself, the gap between means cannot distinguish between two very 
+different stories:
+a) The drug does nothing at all, and this gap is simply an unlucky draw.
+b) The drug has a true effect, and this gap reflects it (plus some ordinary 
+sampling noise).
+The SD whiskers show the spread of the raw measurements, not the 
+precision of the means. Eyeballing whether whiskers overlap is not the 
+same as running the test and can result in errors.
+What we actually need: a principled way to measure how surprising a gap 
+this large would be, if there were truly no difference between the groups 
+ That is exactly what a hypothesis test and its p-value provides.
+Example: Two-Group Comparison
+*Image created by Claude AI
+
+=== PDF PAGE 105 ===
+|  105
+ENGR 701 – Interdisciplinary Research Methods
+What Does p = 0.02 Actually Mean?
+Example: Two-Group Comparison
+p = 0.02 is the probability, assuming 𝐻𝐻𝐻 is true (the drug 
+truly has no effect (so Control and Drug are just two random 
+samples from the same population), of getting a gap 
+between the two sample means at least as large as the one 
+we actually observed (≈ 13 μm/min).
+In plain language: if the drug truly did nothing, a gap this 
+large between two sample means (≈ 13 μm/min) would 
+happen only about 2% of the time, just by chance.
+p = 0.02 only measures how compatible the observed gap is 
+with the assumption of no difference between the means. 
+The p-value is the probability, assuming 𝐻𝐻𝐻 is true, that the test statistic falls in the tail(s) of 
+its distribution under 𝐻𝐻𝐻 at least as far out as the value we observed, in the direction(s) that 
+would count against 𝐻𝐻𝐻   𝑝𝑝= 𝑃𝑃𝐻𝐻0( |𝑋𝑋𝑐𝑐−𝑋𝑋𝑑𝑑| ≥ 13 𝜇𝜇𝜇𝜇/𝑚𝑚𝑚𝑚𝑚𝑚)
+*Image created by Claude AI
+
+=== PDF PAGE 106 ===
+|  106
+ENGR 701 – Interdisciplinary Research Methods
+Type I Error: Significance
+Type I error: rejecting 𝑯𝑯₀ when 𝑯𝑯₀ is actually true  a “false alarm” (a 
+“false discovery”).
+Probability of a Type I Error: 𝜶𝜶 = 𝑷𝑷[𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫 𝑯𝑯₀ | 𝑯𝑯₀ 𝐭𝐭𝐭𝐭𝐭𝐭𝐭𝐭]
+Because 𝛼𝛼 is set directly by the analyst when choosing the significance level, 
+the probability of making a Type I Error is known before seeing the data.
+Tensile strength framing: with a Type I Error we’ll reject a shipment that actually 
+meets the 500 MPa specification (wasted good material, unnecessary cost).
+Called the “Significance”
+
+=== PDF PAGE 107 ===
+|  107
+ENGR 701 – Interdisciplinary Research Methods
+Type II Error and Power
+Type II error: failing to reject H₀ when H₀ is actually false  a “missed 
+detection” (because the alternate, “not-null”, hypothesis is present and we fail 
+to detect it).
+𝜷𝜷 = 𝑷𝑷[𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐟 𝐭𝐭𝐭𝐭 𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫 𝑯𝑯𝑯 | 𝑯𝑯𝑯 𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐟]       𝑷𝑷𝑷𝑷𝑷𝑷𝑷𝑷𝑷𝑷= 𝟏𝟏−𝜷𝜷= 𝑷𝑷[𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫𝐫 𝑯𝑯𝑯 | 𝑯𝑯𝑯 𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐟𝐟]
+Unlike 𝛼𝛼, 𝛽𝛽 is not a single number  it depends on how far the true parameter is 
+from 𝜇𝜇₀ (the “effect size”), on 𝑛𝑛, on 𝜎𝜎𝑋𝑋, and on 𝛼𝛼.
+Tensile strength framing: failing to catch a shipment that is actually weaker than 
+claimed.
+
+=== PDF PAGE 108 ===
+|  108
+ENGR 701 – Interdisciplinary Research Methods
+Hypothesis Testing Errors
+Fail to reject 𝑯𝑯₀
+Reject 𝑯𝑯𝑯
+𝑯𝑯𝑯 is actually true
+Correct decision  (probability 1 − 𝛼𝛼)
+Type I Error  (“significance”, 
+probability 𝜶𝜶)
+𝑯𝑯𝑯 is actually false
+Type II Error  (probability 𝜷𝜷)
+Correct decision  (“power,” 
+probability 1 − 𝛽𝛽)
+There is no way to make a hypothesis test error-free  there’s a tradeoff 
+between significance and power, so we can only control and balance the 
+two error rates.
+TRUTH
+DECISION
+
+=== PDF PAGE 109 ===
+T-tests
+
+=== PDF PAGE 110 ===
+|  110
+ENGR 701 – Interdisciplinary Research Methods
+Recall the z-test of 𝐻𝐻₀: 𝜇𝜇= 𝜇𝜇₀  The data 𝑋𝑋₁, … , 𝑋𝑋ₙ are independent 
+with mean 𝜇𝜇 and standard deviation 𝜎𝜎𝑋𝑋, and the test statistic 𝑍𝑍 is
+Introducing the T-statistic: It’s the Z-statistic we’ve known, but 
+now the population standard deviation 𝜎𝜎𝑋𝑋 is replaced by its 
+unbiased estimate, obtained from the same 𝑛𝑛 measurements used 
+to get the sample mean:
+Key question: to do hypothesis testing using the T-statistic we need its 
+distribution under 𝐻𝐻𝐻 𝑍𝑍was 𝑁𝑁(0,1) but 𝑇𝑇has a random denominator that 
+changes from sample to sample, so it cannot be exactly 𝑁𝑁(0,1). What is it?
+From Z to 𝑻𝑻: When 𝝈𝝈𝑿𝑿 Is Unknown
+𝑍𝑍= 𝑀𝑀𝑛𝑛−𝜇𝜇0
+𝜎𝜎𝑋𝑋/ 𝑛𝑛
+ො𝜎𝜎2 =
+1
+𝑛𝑛−1 ෍
+𝑗𝑗=1
+𝑛𝑛
+(𝑋𝑋𝑗𝑗−𝑀𝑀𝑛𝑛)2 
+Computing 𝑍𝑍 requires knowing the population standard deviation 𝜎𝜎𝑋𝑋. 
+(e.g., in the tensile example we assumed it was known from a long 
+production history).
+𝑇𝑇= 𝑀𝑀𝑛𝑛−𝜇𝜇0
+ ො𝜎𝜎/ 𝑛𝑛
+
+=== PDF PAGE 111 ===
+|  111
+ENGR 701 – Interdisciplinary Research Methods
+Gaussian Data: The Exact Distribution of T
+Special case: Assume 𝑋𝑋𝑋, … , 𝑋𝑋𝑋 are independent 
+𝑁𝑁(𝜇𝜇, 𝜎𝜎𝑋𝑋
+2). Three facts (from probability theory):
+1) The sample mean is Gaussian: 𝑀𝑀𝑛𝑛∼𝑁𝑁𝑁𝜇𝜇, 𝜎𝜎𝑋𝑋
+2/𝑛𝑛
+2) A scaled sample variance is chi-square. A chi-
+square variable with 𝜙𝜙 degrees of freedom is a 
+sum of 𝜙𝜙 squared independent 𝑁𝑁(0,1) random 
+variables:
+𝑛𝑛−1 ˆ𝜎𝜎2
+𝜎𝜎2
+∼𝜒𝜒𝑛𝑛−1
+2
+3) The sample mean and the sample variance are 
+independent (special to Gaussian data).
+𝑻𝑻~ Student’s t distribution with 
+𝝓𝝓= 𝒏𝒏−𝟏𝟏 degrees of freedom.
+Can be shown that the distribution 
+of T under 𝐻𝐻₀ is:
+𝑇𝑇=
+𝑍𝑍
+𝑊𝑊/𝜙𝜙
+𝑍𝑍~𝑁𝑁(0,1)
+𝑊𝑊∼𝜒𝜒𝑛𝑛−1
+2
+ with 𝜙𝜙= 𝑛𝑛−1 
+
+=== PDF PAGE 112 ===
+|  112
+ENGR 701 – Interdisciplinary Research Methods
+The T-Distribution
+𝝓𝝓
+5
+10
+24
+60
+1000
+∞
+𝑡𝑡0.025,𝜙𝜙two−sided 95%
+2.571 2.228
+2.064
+2.000
+1.962
+1.960
+𝑡𝑡0.05,𝜙𝜙one−sided 95%
+2.015 1.812
+1.711
+1.671
+1.646
+1.645
+To do a hypothesis test we need to find the critical values such that 𝑃𝑃𝑇𝑇> 𝑡𝑡𝛼𝛼,𝜙𝜙= 𝛼𝛼
+Note that: (a) Critical values are larger than with 𝑁𝑁0,1 because tails are heavier; (b) as 𝜙𝜙
+→∞, 𝑡𝑡→~𝑁𝑁(0,1).
+Example: Two-sided test at 𝛼𝛼 = 0.05 with 𝑛𝑛 = 25 (𝜙𝜙= 24): reject 𝐻𝐻₀ if |𝑇𝑇| > 2.064 
+(recall for z-test was 1.960).
+The (1 −𝛼𝛼) confidence interval is:
+Two-sided test 
+One-sided 𝐻𝐻₁: 𝜇𝜇< 𝜇𝜇₀ 
+One-sided 𝐻𝐻₁: 𝜇𝜇> 𝜇𝜇₀ ̅
+𝑥𝑥± 𝑡𝑡𝛼𝛼/2,𝜙𝜙ˆ𝜎𝜎𝑋𝑋/ 𝑛𝑛
+(−∞,̅ 𝑥𝑥+ 𝑡𝑡𝛼𝛼,𝜙𝜙ˆ𝜎𝜎𝑋𝑋/ 𝑛𝑛]
+[̅ 𝑥𝑥−𝑡𝑡𝛼𝛼,𝜙𝜙ˆ𝜎𝜎𝑋𝑋/ 𝑛𝑛, ∞)
+*Image created by Claude AI
+
+=== PDF PAGE 113 ===
+|  113
+ENGR 701 – Interdisciplinary Research Methods
+When the Data Are Not Gaussian: What Still Holds
+Assume now that 𝑋𝑋₁, … , 𝑋𝑋𝑋 are i.i.d. with finite mean 𝜇𝜇 and variance 𝜎𝜎𝑋𝑋
+2  No Gaussian 
+assumption. 
+Write 𝑇𝑇 as the Z-statistic times a correction factor:
+Slutsky’s theorem: 𝑁𝑁(0,1) in the limit times a 
+factor tending to 1 is still 𝑁𝑁(0,1) in the limit.
+The t-test is therefore approximately valid for non-
+Gaussian data: for large 𝑛𝑛, 𝑃𝑃𝑇𝑇> critical value ≈𝛼𝛼.
+We still use t critical values: they agree with 𝑧𝑧 as 𝑛𝑛 
+grows and are slightly more cautious at finite 𝑛𝑛.
+Standardized sample mean of 
+exponential data (strongly 
+skewed) against 𝑁𝑁(0,1). (𝑛𝑛= 1 
+is the data distribution itself).
+𝑇𝑇= 𝑀𝑀𝑛𝑛−𝜇𝜇0
+ො𝜎𝜎/ 𝑛𝑛
+= 𝑀𝑀𝑛𝑛−𝜇𝜇0
+𝜎𝜎𝑋𝑋/ 𝑛𝑛
+𝑍𝑍𝑛𝑛
+⋅ด
+𝜎𝜎𝑋𝑋
+ ˆ𝜎𝜎 
+→1
+⇒𝑇𝑇 →
+ 𝑑𝑑 𝑁𝑁0,1 as 𝑛𝑛→∞
+From CLT, 𝑍𝑍𝑛𝑛 factor is approximately 
+𝑁𝑁(0,1) for large 𝑛𝑛, for any data distribution.
+From LLN.
+*Image created by Claude AI
+
+=== PDF PAGE 114 ===
+|  114
+ENGR 701 – Interdisciplinary Research Methods
+When Is the t-Test Valid?
+In the case of Gaussian data T follows the t distribution exactly, with 𝜙𝜙= 𝑛𝑛−1, for any 𝑛𝑛.
+In the case of non-Gaussian data T approximately follows the t distribution for large 𝑛𝑛.
+ How large is “large”?  There is no universal number. It depends on:
+Skewedness: How far the data are from Gaussian  The more skewed 
+(asymmetric) the data, the larger 𝑛𝑛 must be.
+Outliers and heavy tails: Extreme values inflate the sample SD and can 
+dominate the mean.
+What you test  One-sided tests are more affected than two-sided ones, 
+and a smaller 𝜶𝜶’s (smaller p-values) needs larger 𝒏𝒏’s.
+Rules of thumb such as “𝑛𝑛 ≥ 30” are a guide for mildly non-Gaussian data,  
+not a guarantee.
+Good practice: Know your data, plot your data (e.g., histograms), know your test.
+
+=== PDF PAGE 115 ===
+|  115
+ENGR 701 – Interdisciplinary Research Methods
+Two Sample T-Statistic: Different Sample Size
+Setup  Two samples 𝑋𝑋 and 𝑌𝑌, formed by units 𝑋𝑋𝑖𝑖 and 𝑌𝑌𝑖𝑖 from different (independent) 
+populations: 𝑛𝑛₁ values 𝑋𝑋 from a population with mean 𝜇𝜇₁ SD 𝜎𝜎₁, sample mean ത𝑋𝑋and 
+sample variance ˆ𝜎𝜎1
+2 ,and 𝑛𝑛₂ values 𝑌𝑌 from a population with mean 𝜇𝜇₂ and SD 𝜎𝜎₂, sample 
+mean ഥY and sample variance ˆ𝜎𝜎2
+2.
+Similar Variance  Pooled (Student) test
+𝑇𝑇𝑝𝑝=
+ത𝑋𝑋−ത𝑌𝑌
+ˆ𝜎𝜎𝑝𝑝1/𝑛𝑛1 + 1/𝑛𝑛2
+∼𝑡𝑡𝜙𝜙,
+ 𝜙𝜙= 𝑛𝑛1 + 𝑛𝑛2 −2,
+ˆ𝜎𝜎𝑝𝑝2 = 𝑛𝑛1 −1 ˆ𝜎𝜎1
+2 + 𝑛𝑛2 −1 ˆ𝜎𝜎2
+2
+𝑛𝑛1 + 𝑛𝑛2 −2
+Different Variance  Welch test
+𝑇𝑇𝑊𝑊=
+ത𝑋𝑋−ത𝑌𝑌
+ˆ𝜎𝜎1
+2/𝑛𝑛1 + ˆ𝜎𝜎2
+2/𝑛𝑛2
+~𝑡𝑡𝜙𝜙 (approximate), 𝜙𝜙=
+𝑎𝑎+ 𝑏𝑏2
+𝑎𝑎2
+𝑛𝑛1 −1 +
+𝑏𝑏2
+𝑛𝑛2 −1
+,
+𝑎𝑎= ˆ𝜎𝜎1
+2
+𝑛𝑛1
+, 𝑏𝑏= ˆ𝜎𝜎2
+2
+𝑛𝑛2
+(By default use Welch test because it approximately matches pooled test when the 
+condition for the later are met) 
+
+=== PDF PAGE 116 ===
+|  116
+ENGR 701 – Interdisciplinary Research Methods
+When pairing applies:
+Paired Samples: When the Groups Are Not Independent
+Considered the following examples of data:
+“Before/after”  Comparing weight of individuals 
+before and after taking a weight loss drug.
+Two methods on one specimen  Comparing 
+two different machine learning algorithms to do 
+object classification in images.
+“Left/Right”  Comparing rust formation on two 
+halves of the same metal bar treated with 
+different coating.
+All these are examples of paired 
+data
+Paired data: each unit gives two 
+measurements: 𝑋𝑋𝑖𝑖, 𝑌𝑌𝑖𝑖, 𝑖𝑖= 1 … 𝑛𝑛.
+The two values in a pair are 
+dependent because they come 
+from the same unit (“strong 
+specimens stay strong”)
+
+=== PDF PAGE 117 ===
+|  117
+ENGR 701 – Interdisciplinary Research Methods
+Solution: Work with the difference
+Paired Samples: When the Groups Are Not Independent
+No more independent samples: When pairing applies pairs of units in different 
+samples are not independent
+This makes the Welch test invalid (because its variance formula assumed independence).
+Define: 𝐷𝐷𝑖𝑖= 𝑌𝑌𝑖𝑖−𝑋𝑋𝑖𝑖⇒𝜇𝜇𝐷𝐷= 𝜇𝜇2 −𝜇𝜇1    ///  Denote: ഥ𝐷𝐷 is the sample mean
+Define test as a one sample t-test case with sample 𝐷𝐷  𝐻𝐻0: 𝜇𝜇𝐷𝐷= 𝜇𝜇2 −𝜇𝜇1 = 0; 𝐻𝐻1: 𝜇𝜇𝐷𝐷≠0
+𝑇𝑇=
+ഥ𝐷𝐷
+ˆ𝜎𝜎𝐷𝐷/ 𝑛𝑛∼𝑡𝑡𝑛𝑛−1 under 𝐻𝐻0
+ˆ𝜎𝜎𝐷𝐷
+2 =
+1
+𝑛𝑛−1 ෍
+𝑖𝑖=1
+𝑛𝑛
+𝐷𝐷𝑖𝑖−ഥ𝐷𝐷2
+
+=== PDF PAGE 118 ===
+|  118
+ENGR 701 – Interdisciplinary Research Methods
+Component
+1
+2
+3
+4
+5
+6
+7
+8
+Mean
+Before (MPa)
+512
+497
+505
+489
+520
+501
+494
+508
+503.25
+After (MPa)
+518
+499
+513
+490
+531
+503
+501
+515
+508.75
+𝑑𝑑= After − Before
+6
+2
+8
+1
+11
+2
+7
+7̅
+𝑑𝑑= 5.50
+Paired t-Test Example
+Tensile strength of 8 components before and after a heat treatment:
+𝐻𝐻0: 𝜇𝜇A −𝜇𝜇B = 0; 𝐻𝐻1: 𝜇𝜇A −𝜇𝜇B ≠0, two-sided test
+𝑡𝑡𝑜𝑜𝑜𝑜𝑜𝑜=̅
+𝑑𝑑
+ˆ𝜎𝜎𝐷𝐷/ 𝑛𝑛=
+5.5
+1.239 = 4.44
+ො𝜎𝜎𝐷𝐷
+2 = 86
+7 = 12.29, ො𝜎𝜎𝐷𝐷= 3.505, 𝑆𝑆𝑆𝑆= ො𝜎𝜎𝐷𝐷
+𝑛𝑛= 3.505
+8
+= 1.239
+Critical values: 𝑡𝑡𝛼𝛼/2,𝜙𝜙= ±2.365 (for t distribution with 𝜙𝜙
+= 𝑛𝑛−1 = 7)  ⇒ reject 𝐻𝐻0, 𝑝𝑝= 0.0030
+95% CI: 5.5 ± 2.365 × 1.239 = 2.57, 8.43 MPa
+*Image created by Claude AI
+
+=== PDF PAGE 119 ===
+|  119
+ENGR 701 – Interdisciplinary Research Methods
+Test
+Statistic
+Reference (null)
+Confidence interval
+One-
+sample
+Welch (two 
+samples)
+Pooled 
+(equal 
+variances)
+Paired
+Decision (all rows): two-sided: reject 𝐻𝐻₀ if the absolute value of the observed 𝑡𝑡𝑜𝑜𝑜𝑜𝑜𝑜exceeds the critical 
+value with 𝛼𝛼/2 in each tail; one-sided: reject if the observed 𝑡𝑡𝑜𝑜𝑜𝑜𝑜𝑜lies beyond the critical value with 𝛼𝛼 in 
+the tail indicated by 𝐻𝐻₁. Equivalent: reject if 𝑝𝑝≤𝛼𝛼. If 𝜎𝜎𝑋𝑋is known, replace the sample SD by 𝜎𝜎𝑋𝑋 and t by 
+𝑁𝑁(0,1) (z-test).
+t-Tests: Summary of Formulas
+𝑀𝑀𝑛𝑛−𝜇𝜇0
+ˆ𝜎𝜎/ 𝑛𝑛
+𝑡𝑡𝑛𝑛−1̅
+𝑥𝑥± 𝑡𝑡𝛼𝛼/2, 𝑛𝑛−1
+ˆ𝜎𝜎
+𝑛𝑛
+ത𝑋𝑋−ത𝑌𝑌
+ˆ𝜎𝜎1
+2/𝑛𝑛1 + ˆ𝜎𝜎2
+2/𝑛𝑛2
+𝑡𝑡𝜙𝜙̅
+𝑥𝑥−ത𝑦𝑦± 𝑡𝑡𝛼𝛼/2,𝜙𝜙𝑆𝑆𝑆𝑆
+ത𝑋𝑋−ത𝑌𝑌
+ˆ𝜎𝜎𝑝𝑝1/𝑛𝑛1 + 1/𝑛𝑛2
+𝑡𝑡𝑛𝑛1+𝑛𝑛2−2̅
+𝑥𝑥−ത𝑦𝑦± 𝑡𝑡𝛼𝛼/2,𝜙𝜙ˆ𝜎𝜎𝑝𝑝
+1
+𝑛𝑛1
++ 1
+𝑛𝑛2
+ഥ𝐷𝐷
+ˆ𝜎𝜎𝐷𝐷/ 𝑛𝑛
+𝑡𝑡𝑛𝑛−1̅
+𝑑𝑑± 𝑡𝑡𝛼𝛼/2, 𝑛𝑛−1
+ˆ𝜎𝜎𝐷𝐷
+𝑛𝑛
+
+=== PDF PAGE 120 ===
+ANOVA
+
+=== PDF PAGE 121 ===
+|  121
+ENGR 701 – Interdisciplinary Research Methods
+Multiple Samples: Why Not Just Run Many t-Tests?
+Suppose that we want to compare between 9 samples (e.g., see if there is a performance 
+difference between 9 different parameter settings in an algorithm).
+How about turning the problem into multiple two-sample t-tests?
+Option 1 vs. Option 2
+Option 1 vs. Option 3
+Option 1 vs. Option 4
+…
+Option 8 vs. Option 9
+Probability that at least one test result is a Type I Error?
+Recall: 𝑃𝑃𝑛𝑛 independent events happening = ∏𝑖𝑖=1
+𝑛𝑛
+𝑃𝑃[event 𝑖𝑖].
+Total pairwise t-tests: 9 × 8/2 = 36 tests.
+𝑃𝑃single Type I Error = 𝛼𝛼= 0.05.
+Probability that all tests are correct: 1 −𝛼𝛼36 = 0.9536 = 0.158.
+Probability that at least one test result is a Type I Error:
+1 −𝑃𝑃all tests are correct = 1 −0.158 = 0.842
+
+=== PDF PAGE 122 ===
+|  122
+ENGR 701 – Interdisciplinary Research Methods
+ANOVA and Type I Error Rates
+ANOVA (Analysis of Variance) Hypotheses (for ANY ANOVA test): Instead of working 
+with 𝑘𝑘 samples by doing multiple two-sample tests, ANOVA does one global test at a 
+single level 𝛼𝛼: 
+• 𝐻𝐻0: 𝜇𝜇1 = 𝜇𝜇2 = ⋯= 𝜇𝜇𝜇 (single global question: are all population means exactly equal?) 
+• 𝐻𝐻1 = At least one of the population means is different.
+Consequence: ANOVA is unaffected by 
+sample size and number of groups (tests).
+Note: ANOVA is applied to comparing 
+sample means; there are other tools to 
+work with other parameters.
+Type I Error Rates
+Source: https://mattsosna.com/T-tests-vs-ANOVA/ 
+
+=== PDF PAGE 123 ===
+|  123
+ENGR 701 – Interdisciplinary Research Methods
+One-Way ANOVA: Introduction
+Meaning of “One-Way”: It tests the effects of one independent variable 
+(called the “factor”) on a dependent variable.
+Example: For tensile strength, one factor could be the supplier (other 
+factors could be alloys, oxidation, etc.) 
+Test used to test differences between 3 or more means.
+The test does not tell you which group is different, only that a statistically 
+significant difference exists.
+Follow up One-Way ANOVA with Tukey Tests to find out which means are 
+different.
+
+=== PDF PAGE 124 ===
+|  124
+ENGR 701 – Interdisciplinary Research Methods
+One-Way ANOVA: Model and Hypotheses
+Hypothesis for 𝑘𝑘 groups (𝜇𝜇𝑖𝑖 is the group 𝑖𝑖 mean):
+𝐻𝐻0: 𝜇𝜇1 = 𝜇𝜇2 = ⋯= 𝜇𝜇𝑘𝑘; 𝐻𝐻1: at least one 𝜇𝜇𝑖𝑖 differs.
+Model 
+𝑖𝑖 = 1, … , 𝑘𝑘 indexes the groups; 
+𝑗𝑗 = 1, … , 𝑛𝑛𝑛 the observations in group 𝑖𝑖; 
+𝑁𝑁= 𝑛𝑛1 + ⋯+ 𝑛𝑛𝑛 is the total number of observations.
+Observation 𝑗𝑗 in group 𝑖𝑖 modeled as:
+𝜀𝜀𝑖𝑖𝑖𝑖 is the error, i.i.d. ~𝑁𝑁0, 𝜎𝜎2 across all 
+groups (same variance in all groups).
+𝑌𝑌𝑖𝑖𝑖𝑖= 𝜇𝜇𝑖𝑖+ 𝜀𝜀𝑖𝑖𝑖𝑖
+ത𝑌𝑌𝑖𝑖⋅= 1
+𝑛𝑛𝑖𝑖
+෍
+𝑗𝑗=1
+𝑛𝑛𝑖𝑖
+𝑌𝑌𝑖𝑖𝑖𝑖
+Supplier A
+group mean
+Grand mean
+ത𝑌𝑌= 1
+𝑁𝑁෍
+𝑖𝑖=1
+𝑘𝑘
+෍
+𝑗𝑗=1
+𝑛𝑛𝑖𝑖
+𝑌𝑌𝑖𝑖𝑖𝑖
+*Image created by Claude AI
+
+=== PDF PAGE 125 ===
+|  125
+ENGR 701 – Interdisciplinary Research Methods
+Idea: capture the spread of the observations 
+around their own group mean measures 
+noise only, unconcerned with whether or not
+the true means are equal.
+Within-group sum of squares:
+Degrees of freedom: 𝑁𝑁 − 𝑘𝑘 There are 𝑁𝑁deviations, 
+but 𝑘𝑘group means were estimated from the data.
+𝑀𝑀𝑀𝑀𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊is a weighted average of the 𝑘𝑘 
+group sample variances (weights 𝑛𝑛𝑛 −1)
+Within-Group Variability: 𝑆𝑆𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊 and 𝑀𝑀𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊
+𝑆𝑆𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊= ෍
+𝑖𝑖=1
+𝑘𝑘
+෍
+𝑗𝑗=1
+𝑛𝑛𝑖𝑖
+𝑌𝑌𝑖𝑖𝑖𝑖−ത𝑌𝑌𝑖𝑖
+2
+Mean within-group sum of squares:
+𝑀𝑀𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊= 𝑆𝑆𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊
+𝑁𝑁−𝑘𝑘
+= ∑𝑖𝑖=1
+𝑘𝑘(𝑛𝑛𝑖𝑖−1) ො𝜎𝜎𝑖𝑖
+2
+𝑁𝑁−𝑘𝑘
+𝑀𝑀𝑀𝑀𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊estimates 𝜎𝜎2
+*Image created by Claude AI
+
+=== PDF PAGE 126 ===
+|  126
+ENGR 701 – Interdisciplinary Research Methods
+Idea: capture how far the group means ത𝑌𝑌𝑖𝑖are 
+from the grand mean ത𝑌𝑌, weighting each group 
+by its size (a mean based on more observations 
+is more precise)  measures noise plus any 
+real difference in the means.
+Between-Group Variability: 𝑆𝑆𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵 and 𝑀𝑀𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵
+𝑆𝑆𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵= ෍
+𝑖𝑖=1
+𝑘𝑘
+𝑛𝑛𝑖𝑖ത𝑌𝑌𝑖𝑖−ത𝑌𝑌2
+Between-group sum of squares:
+Mean between-group sum of squares:
+𝑀𝑀𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵= 𝑆𝑆𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵
+𝑘𝑘−1
+Degrees of freedom: 𝑘𝑘−1  There are 
+k group means with one constraint (their 
+weighted average is the grand mean).
+In general:
+𝐸𝐸𝑀𝑀𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵= 𝜎𝜎2 + ∑𝑖𝑖𝑛𝑛𝑖𝑖𝑁𝑁𝜇𝜇𝑖𝑖−∑𝑖𝑖𝑛𝑛𝑖𝑖𝜇𝜇𝑖𝑖2
+𝑁𝑁2 𝑘𝑘−1
+The extra term is 0 if and only 
+if all true means are equal. 
+Otherwise  𝑀𝑀𝑀𝑀𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵> 𝜎𝜎²
+*Image created by Claude AI
+
+=== PDF PAGE 127 ===
+|  127
+ENGR 701 – Interdisciplinary Research Methods
+F-value distribution: Under 𝐻𝐻𝐻 and the model assumptions, the F-value follows the “F-
+distribution”  𝐹𝐹~𝐹𝐹𝑘𝑘−1,𝑁𝑁−𝐾𝐾 under 𝐻𝐻0 (The F-distribution is defined by two parameters: 
+the numerator degrees of freedom and the denominator degrees of freedom).
+The test is upper-tailed: reject 𝐻𝐻𝐻 if 𝐹𝐹𝑜𝑜𝑜𝑜𝑜𝑜 exceeds 𝐹𝐹𝑘𝑘−1,𝑁𝑁−𝑘𝑘(𝛼𝛼) (the critical value with 
+probability 𝛼𝛼 above it), equivalently if the p-value (upper-tail area beyond the 
+observed 𝐹𝐹, 𝑝𝑝= 𝑃𝑃[𝐹𝐹𝑘𝑘−1,𝑁𝑁−𝑘𝑘≥𝐹𝐹𝑜𝑜𝑜𝑜𝑜𝑜]) is ≤𝛼𝛼.
+Differences in either direction increase 𝐹𝐹 (differences are applied squared), so 
+no “two-sided” version is needed.
+The F-Value Statistic
+Test statistic: 𝐹𝐹= 𝑀𝑀𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵
+𝑀𝑀𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊
+We have seen that under 𝐻𝐻0, 𝑀𝑀𝑀𝑀𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊estimates 𝜎𝜎2 
+and 𝑀𝑀𝑀𝑀𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵 estimates a 𝜎𝜎2 plus something more 
+when the means are different. 
+Large F-values  Evidence against 𝐻𝐻0. 
+If the means of each group were the same, it is unusual 
+to see F-values well above 1 if the differences were 
+totally due to chance  Larger values ⇒ more unusual.
+
+=== PDF PAGE 128 ===
+|  128
+ENGR 701 – Interdisciplinary Research Methods
+ANOVA Worked Example (1): Sums of Squares
+Example: Three Suppliers
+Supplier
+Observations (MPa)
+Mean
+Variance
+A
+498, 502, 495, 505, 500, 497
+499.50
+13.10
+B
+492, 507, 501, 496, 504, 498
+499.67
+29.87
+C
+508, 515, 511, 519, 512, 516
+513.50
+15.50
+Grand mean = 504.22 MPa
+Within groups: deviations from the group 
+mean, squared and added within each group:
+Supplier
+Deviations from group mean
+Sum of 
+squares
+A
+-1.50, 2.50, -4.50, 5.50, 0.50, -2.50
+65.50
+B
+-7.67, 7.33, 1.33, -3.67, 4.33, -1.67
+149.33
+C
+-5.50, 1.50, -2.50, 5.50, -1.50, 2.50
+77.50
+Between groups: group mean minus 
+grand mean, squared, times 𝑛𝑛𝑛 = 6:
+Supplier
+Mean
+Mean − grand mean
+6 × (…)²
+A
+499.50
+-4.72
+133.80
+B
+499.67
+-4.56
+124.52
+C
+513.50
+9.28
+516.46
+Tensile strength: three suppliers (𝑘𝑘= 3), 𝑛𝑛1 = 𝑛𝑛2 = 𝑛𝑛3 = 6, 𝑁𝑁= 18.
+Data
+𝑆𝑆𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊= 292.33
+𝑆𝑆𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵= 774.78
+
+=== PDF PAGE 129 ===
+|  129
+ENGR 701 – Interdisciplinary Research Methods
+ANOVA Worked Example (2): F-Test and Decision
+Example: Three Suppliers
+Critical value: F with 2 and 15 degrees of freedom at 𝛼𝛼
+= 0.05 is 𝐹𝐹2,15 𝛼𝛼= 3.68. Since 19.88 > 3.68 (p-value 
+= 6.1 × 10⁻⁵ < 0.05) ⇒ reject 𝑯𝑯₀.
+𝐹𝐹𝑜𝑜𝑜𝑜𝑜𝑜≫1  strong evidence that the mean tensile 
+strength is not the same for all three suppliers. 
+𝑀𝑀𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵= 𝑆𝑆𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵
+𝑘𝑘−1
+= 774.78
+2
+= 387.39
+𝑀𝑀𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊= 𝑆𝑆𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊
+𝑁𝑁−𝑘𝑘
+= 292.33
+15
+= 19.49
+𝐹𝐹𝑜𝑜𝑜𝑜𝑜𝑜= 𝑀𝑀𝑆𝑆𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵𝐵
+𝑀𝑀𝑆𝑆𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊𝑊
+= 387.39
+19.49 = 19.88
+The test says not all means are 
+equal, not which one(s) differ  
+for this we need a post-hoc 
+analysis (e.g., Tukey’s test). 
+*Image created by Claude AI

@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path('output/pdf/slide_material_not_on_cheat_sheet.tex');s=p.read_text();s=s.replace(r'\renewcommand{\arraystretch}{1.2}',r'\begingroup\small\renewcommand{\arraystretch}{1.1}').replace('\\end{tabularx}\n\n\\heading{4.', '\\end{tabularx}\n\\endgroup\n\n\\heading{4.');s=s.replace('disclosure audience/detail decisions, fact/bias/rights/risk checks, full statement','disclosure audience and detail decisions, accuracy, bias, rights and risk checks, statement');p.write_text(s)

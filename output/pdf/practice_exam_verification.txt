@@ -1,0 +1,6 @@
+ENGR-701 90-minute practice exam, prepared December 4, 2026.
+8 questions; 100 total points; subpart totals checked; 82-minute working budget plus 8-minute check. Timing is a design estimate, not a student trial.
+Exam: 10 US Letter pages (instructions, 8 question/writing pages, lookup page). Key: 4 US Letter pages. All 14 pages rendered and visually inspected; no overfull LaTeX boxes.
+Numerical answers and normal/t/F lookup values independently recalculated by AI. Lecture extensions include joint-pmf/conditional probability/covariance and the conceptual t-distribution/variance-SD distinction.
+Source documents: Statistics Homework--Solutions and Statistics slides (Oct. 15-29, 2026). Unofficial AI-generated practice resource.
+Print the exam at actual size. Single-sided printing leaves extra reverse-side working space. Keep the key separate until the timed attempt is complete.

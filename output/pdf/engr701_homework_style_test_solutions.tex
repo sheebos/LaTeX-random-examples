@@ -1,0 +1,248 @@
+% Standalone worked key. Compile with pdfLaTeX from the repository root.
+\documentclass[10pt,letterpaper]{article}
+\pdfminorversion=7
+\usepackage[margin=.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,array,tabularx,enumitem,xcolor,graphicx,microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\heading}[3]{\par\vspace{7pt}{\large\bfseries #1. #2}\hfill #3 points\par\hrule\vspace{4pt}}
+\newcommand{\partkey}[2]{\par\textbf{(#1)} #2\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\SE}{\mathrm{SE}}
+\begin{document}
+{\LARGE\bfseries Homework-Style Test: Worked Key}\par
+ENGR-701 statistics \quad\textbullet\quad 100 points \quad\textbullet\quad December 7, 2026
+
+Equivalent correct methods earn credit. Use the question subpart allocations as a self-marking rubric. Exact numerical $p$-values below are checks; the test only requires the supplied-table result. Small differences from rounding are expected.
+
+\heading{1}{Correlation and random processes}{6}
+\partkey{a}{Perfect negative linear dependence: $Y=a+bX$ with $b<0$ almost surely. It does not require $a=0$ or $b=-1$, so it does not imply $Y=-X$.}
+\partkey{b}{(i) A random variable; (ii) one sample path, a function of time; (iii) a single number.}
+\partkey{c}{A finite random vector has a finite index set. Under the course convention, a random process has an infinite index set, which may be discrete or continuous.}
+
+\heading{2}{Why divide by $n-1$?}{6}
+\partkey{a}{Start from the supplied identity and take expectations term by term. For each observation, $\E[(X_i-\mu)^2]=\sigma^2$. Since $M_n$ is unbiased, $\E[(M_n-\mu)^2]=\Var(M_n)=\sigma^2/n$. Hence}
+\[
+\E\!\left[\sum_i(X_i-M_n)^2\right]
+=\sum_i\sigma^2-n\frac{\sigma^2}{n}
+=n\sigma^2-\sigma^2=(n-1)\sigma^2.
+\]
+Divide by $n-1$:
+\[
+\E[s^2]=\frac{(n-1)\sigma^2}{n-1}=\sigma^2.
+\]
+Thus the estimator's expectation equals its target: it is unbiased. Normality is not required for this proof. A direct expansion using $\E[X_iM_n]$ as in the homework is equally valid.
+\partkey{b}{For $v_n=\frac1n\sum_i(X_i-M_n)^2$,}
+\[
+\E[v_n]=\frac{n-1}{n}\sigma^2,
+\qquad \operatorname{Bias}(v_n)=\E[v_n]-\sigma^2=-\frac{\sigma^2}{n}.
+\]
+It underestimates variance on average when $\sigma^2>0$. Do not infer that taking the square root of an unbiased variance estimator gives an unbiased SD estimator.
+
+\newpage
+\heading{3}{Read the plot and question the caption}{8}
+\partkey{a}{For B, $Q_1=8$ and $Q_3=16$ steps, so $\mathrm{IQR}=8$. The upper fence is $16+1.5(8)=28$ steps. The highest dot, 40, exceeds 28 and is a potential outlier. A Tukey upper whisker stops at the largest observed value not beyond the fence: \textbf{22}, not 28.}
+\partkey{b}{The figure uses minimum--maximum whiskers: B's upper whisker reaches 40 even though it is beyond the Tukey fence. Without a caption defining whiskers, readers can confuse full observed range with the non-outlier range or with uncertainty in a mean.}
+\partkey{c}{No. The figure describes sample distributions, and overlapping boxes do not establish equal population means. An appropriate independent-samples mean test, such as Welch's test, or a CI for the mean difference would quantify the uncertainty, subject to suitable assumptions.}
+\partkey{d}{Controller A failed in all 12 displayed trials. This finite sample does not establish failure on every future task.}
+
+\heading{4}{Confidence and precision for a process mean}{9}
+\partkey{a}{The parameter is the population mean strength $\theta=\mu$. The estimator is $M_n=\frac1n\sum_iX_i$; the observed estimate is 208 MPa.}
+\[
+\SE(M_n)=\frac{\sigma}{\sqrt n}=\frac{12}{8}=1.50\ \mathrm{MPa}.
+\]
+\partkey{b}{Use $\bar x\pm z_{\alpha/2}\SE$.}
+\begin{center}
+\begin{tabular}{lrrl}
+Confidence & Critical value & Margin (MPa) & CI (MPa)\\\hline
+90\% & 1.645 & 2.4675 & $[205.5325,210.4675]$\\
+95\% & 1.960 & 2.9400 & $[205.0600,210.9400]$\\
+99\% & 2.576 & 3.8640 & $[204.1360,211.8640]$
+\end{tabular}
+\end{center}
+Higher confidence uses a larger critical value and produces a wider interval from the same data.
+\partkey{c}{``Estimated population mean strength is 208 MPa, with a 95\% CI of 205.06 to 210.94 MPa. In repeated independent samples, 95\% of intervals made by this method would contain the fixed population mean.'' This is uncertainty about the mean; it does not contain 95\% of individual strengths.}
+\partkey{d}{Solve $E=z_{\alpha/2}\sigma/\sqrt n$ for $n$, then round upward:}
+\[
+n\ge\left(\frac{1.96(12)}1\right)^2=553.1904\ \Rightarrow\ \boxed{554}.
+\]
+\[
+n\ge\left(\frac{1.96(8)}1\right)^2=245.8624\ \Rightarrow\ \boxed{246}.
+\]
+Lower process variation reduces the count required for the same precision and confidence.
+
+\newpage
+\heading{5}{Monte Carlo output as a sample}{7}
+\partkey{a}{Use $M_n=\frac1n\sum_iY_i$. Linearity of expectation gives $\E[M_n]=\frac1n\sum_i\E[Y_i]=\theta$, so it is unbiased. The CLT supports an approximately normal sampling distribution of the mean for many i.i.d. finite-variance runs. The individual output distribution need not be Gaussian.}
+\partkey{b}{Use the \emph{output} SD, not an input-variable SD:}
+\[
+\widehat{\SE}=\frac{2.4}{\sqrt{900}}=.0800\ \mathrm{mm},\qquad E=1.96(.08)=.1568\ \mathrm{mm}.
+\]
+\[
+95\%\ \mathrm{CI}=7.60\pm.1568=[7.4432,7.7568]\ \mathrm{mm}.
+\]
+\partkey{c}{Use the pilot SD in the planning formula:}
+\[
+n\ge\left(\frac{1.96(2.4)}{.05}\right)^2=8851.0464\ \Rightarrow\ \boxed{8852\text{ total runs}}.
+\]
+Total time is $3(8852/900)=29.5067$ min. Additional time after the 900-run pilot is $29.5067-3=26.5067$ min. The estimate depends on the pilot SD approximating the unknown true output SD and on linear runtime scaling; it is not a guaranteed margin.
+
+\heading{6}{Detect a shortfall, then assess power}{12}
+\partkey{a}{Let $\mu$ be the population mean lifetime in hours. Test $H_0:\mu\ge1000$ against $H_1:\mu<1000$. A lower tail follows from the buyer's concern about insufficient life.}
+\partkey{b}{At the null boundary, $\SE=80/\sqrt{64}=10$ h and $z=(982-1000)/10=-1.80$. Thus $p=\Phi(-1.80)=1-.9641=.0359$. Reject at $.05$; there is evidence of a mean below 1000 h. Fail to reject at $.01$, since $.0359>.01$.}
+\partkey{c}{Reject when $z<-1.645$, or $\bar x<1000-1.645(10)=983.55$ h. A Type I error declares a shortfall when the mean is at least 1000 h. At $\mu=1000$, its probability is approximately $.05$; for larger null means it is smaller.}
+\partkey{d}{A Type II error misses a real shortfall. Keep the original cutoff fixed and evaluate the nonrejection probability under $\mu=970$:}
+\[
+\beta=P_{970}(\bar X\ge983.55)
+=1-\Phi\!\left(\frac{983.55-970}{10}\right)
+=1-\Phi(1.355).
+\]
+The supplied table gives $.0869<\beta<.0885$. Interpolation yields $\beta\approx.0877$, power $1-\beta\approx.9123$. Bounds or interpolation earn full credit.
+\partkey{e}{At $.01$, reject when $\bar x<1000-2.326(10)=976.74$ h. Then}
+\[
+\beta=1-\Phi\!\left(\frac{976.74-970}{10}\right)=1-\Phi(.674)\approx.2502,
+\quad\text{power}\approx.7498.
+\]
+Using the table, $.2483<\beta<.2514$ is sufficient. Type I error at the boundary falls from $.05$ to $.01$, while Type II error at the specified shortfall rises. Increasing $n$ at fixed $\alpha$ and fixed shortfall reduces SE and increases power.
+
+\newpage
+\heading{7}{A two-sided calibration check}{7}
+\partkey{a}{Let $\mu$ be the true mean sensor reading at the 50 kPa reference. $H_0:\mu=50$ versus $H_1:\mu\ne50$.}
+\partkey{b}{$\SE=2/\sqrt{25}=.4$ kPa; $z=(50.8-50)/.4=2$.}
+\[
+p=P(Z\le-2)+P(Z\ge2)=(1-.9772)+(1-.9772)=.0456.
+\]
+\partkey{c}{Reject at $.05$. There is evidence that the mean reading differs from 50 kPa; the estimated error is positive. If the mean were exactly 50, the chance of a 25-reading sample mean at least .8 kPa away from 50 in either direction would be about 4.56\%. The $p$-value is not the probability that the null is true. Exact check: $.04550$.}
+\partkey{d}{The 95\% CI is $50.8\pm1.96(.4)=[50.016,51.584]$ kPa. It excludes 50, agreeing with rejection of the corresponding two-sided test. Switching to one tail after observing the sign changes the planned analysis and does not preserve its intended error control.}
+
+\heading{8}{Two populations with known SDs}{9}
+\partkey{a}{Let $\mu_N,\mu_S$ be the population mean lifetimes. Test $H_0:\Delta=\mu_N-\mu_S=0$ versus $H_1:\Delta\ne0$. For independent samples,}
+\[
+\E_0[D]=0,\quad\Var(D)=\frac{16^2}{25}+\frac{12^2}{25}=16\ \mathrm{h}^2,
+\qquad D/\SE_D\sim N(0,1)\text{ under }H_0.
+\]
+The variances add because the two means are independent, so their covariance is zero. Gaussian lifetimes make this normal result exact.
+\partkey{b}{$\SE_D=\sqrt{16}=4$ h and $z=(92-80)/4=3$. From the table, $p=2(1-.9987)=.0026$. Reject: evidence of different mean lifetimes, with a positive estimated New-minus-Standard difference. Exact check: $.00270$.}
+\[
+95\%\ \mathrm{CI\ for\ }\Delta=12\pm1.96(4)=[4.16,19.84]\ \mathrm h.
+\]
+\begin{center}
+\includegraphics[width=.64\textwidth]{output/pdf/stats_test_figures/coating_means_key.pdf}
+\end{center}
+\partkey{c}{Example caption: ``Mean lifetime by coating, $n=25$ independent components per group. Whiskers are $\pm1$ known population SD (12 and 16 h), not SE or CI. Two-sided independent-samples z test, $p=.003$; the mean difference is statistically significant at $.05$.'' The supplied-table $.0026$ also rounds to $.003$.}
+\partkey{d}{No contradiction. SD measures variation among individual lifetimes; the test uses the smaller SE of the \emph{difference of sample means}. Overlapping SD whiskers do not determine statistical significance.}
+
+\newpage
+\heading{9}{Welch and pooled analyses}{10}
+\partkey{a}{Welch's test is the default because population variances are unknown and equality is not assumed. Observations are independent components with no natural matching, so a paired test is inappropriate.}
+\partkey{b}{Define $a=s_A^2/n_A=16/8=2$ and $b=s_B^2/n_B=100/12=8.33333$. Then}
+\[
+\SE_W=\sqrt{a+b}=3.21455\ \mathrm{MPa},\quad t_W=7/3.21455=2.17760,
+\]
+\[
+\nu=\frac{(a+b)^2}{a^2/(n_A-1)+b^2/(n_B-1)}
+=\frac{(2+8.33333)^2}{4/7+(8.33333)^2/11}=15.50975.
+\]
+Use df 15: the two-sided $.05$ critical value is $2.131$. Reject, since $2.17760>2.131$. Since $2.131<2.17760<2.602$, the two-sided table bound is $.02<p<.05$ (using df 15).
+\[
+95\%\ \mathrm{CI}=7\pm2.131(3.21455)
+=7\pm6.85021=[.14979,13.85021]\ \mathrm{MPa}.
+\]
+Exact check with the unrounded Welch df: $p\approx.04525$. The table-rounded analysis has the same decision.
+\partkey{c}{Impose equal variances for the comparison:}
+\[
+s_p^2=\frac{(8-1)4^2+(12-1)10^2}{8+12-2}
+=\frac{1212}{18}=67.33333\ \mathrm{MPa}^2.
+\]
+\[
+\SE_P=\sqrt{67.33333(1/8+1/12)}=3.74537\ \mathrm{MPa},\quad
+t_P=7/3.74537=1.86898,\quad \nu=18.
+\]
+The critical value is $2.101$. Fail to reject. Since $1.734<1.86898<2.101$, the two-sided bound is $.05<p<.10$. Exact check: $p\approx.07799$.
+\partkey{d}{The decisions differ: Welch rejects at $.05$, pooled does not. Report Welch as primary because equal population variances were not assumed, and the sample SDs differ substantially. The ratio of sample variances is $100/16=6.25$, which makes pooling questionable; it does not by itself prove unequal population variances. Do not select a test merely to obtain the desired significance.}
+
+\heading{10}{Paired measurements}{8}
+\partkey{a}{Each bar contributes one A and one B measurement; the two halves can share bar-specific properties. Analyze within-bar differences. With $\mu_D=\E[A-B]$, use $H_0:\mu_D=0$ versus $H_1:\mu_D\ne0$. Independent bars give independent pairs.}
+\partkey{b}{The differences are $1,2,0,3,2,4$ $\mu$m; $\bar d=2$. Their sum of squared deviations from 2 is $1+0+4+1+0+4=10$. Thus}
+\[
+s_D^2=10/5=2\ (\mu\mathrm m)^2,\quad s_D=\sqrt2,\quad
+\SE=\sqrt2/\sqrt6=.57735\ \mu\mathrm m,
+\]
+\[
+t=2/.57735=3.46410,\qquad \nu=6-1=5.
+\]
+\partkey{c}{The critical value is $2.571$; reject. Since $3.365<3.46410<4.032$, $.01<p<.02$. The 95\% CI is $2\pm2.571(.57735)=[.51563,3.48437]$ $\mu$m. A has greater mean corrosion depth than B, so B gives better protection in this comparison. Exact check: $p\approx.01796$.}
+
+\newpage
+\heading{11}{One-way ANOVA}{8}
+\partkey{a}{$H_0:\mu_A=\mu_B=\mu_C$; $H_1$: at least one mean differs. Here $k=3$, $N=10$, between df $=2$, within df $=7$.}
+\partkey{b}{The means are $10,12,16$ MPa. Unbiased group variances are $4,8/3,4$ MPa$^2$. The grand mean is weighted by sample size:}
+\[
+\bar Y=\frac{3(10)+4(12)+3(16)}{10}=12.6\ \mathrm{MPa}.
+\]
+\partkey{c}{Sum deviations within each group and weighted deviations between group means:}
+\[
+SS_W=2(4)+3(8/3)+2(4)=24\ \mathrm{MPa}^2,
+\]
+\[
+SS_B=3(10-12.6)^2+4(12-12.6)^2+3(16-12.6)^2=56.4\ \mathrm{MPa}^2.
+\]
+\[
+MS_W=24/7=3.42857,\quad MS_B=56.4/2=28.2,\quad F=28.2/(24/7)=8.225.
+\]
+The within mean square is the df-weighted average $[2s_A^2+3s_B^2+2s_C^2]/7$, not the equally weighted average of the three sample variances.
+\begin{center}
+\begin{tabular}{lrrrr}
+Source & SS & df & MS & F\\\hline
+Between treatments & 56.4 & 2 & 28.2 & 8.225\\
+Within treatments & 24.0 & 7 & 3.42857 &\\
+Total & 80.4 & 9 & &
+\end{tabular}
+\end{center}
+\partkey{d}{$F_{.05}(2,7)=4.737$. Reject, since $8.225>4.737$. Because $4.737<8.225<9.547$, $.01<p<.05$. There is evidence that the treatment mean strengths are not all equal. This does not say that every pair differs or identify the differing pairs. Follow with multiplicity-adjusted comparisons such as Tukey's test. The F test assumes independent observations, Gaussian errors within groups, and a common population variance. Exact check: $p\approx.01453$.}
+
+\heading{12}{Lecture extensions}{10}
+\partkey{a}{$P(X=1)=.10+.30=.40$; $P(Y=1)=.10+.30=.40$; $P(Y=1\mid X=1)=.30/.40=.75$.}
+\partkey{b}{Not independent: $P(X=1,Y=1)=.30\ne(.40)(.40)=.16$. Zero covariance alone would not imply independence; nonlinear dependence can remain.}
+\partkey{c}{$\E[X]=.4$, $\E[Y]=.4$, $\E[XY]=.3$. Therefore $\operatorname{Cov}(X,Y)=.3-(.4)(.4)=.14$. Defects and rework have a positive association; this calculation does not establish causation.}
+\partkey{d}{Estimating $\sigma$ with $s$ adds a random denominator. For independent Gaussian data, the resulting null statistic has a $t_{n-1}$ distribution with heavier tails than $N(0,1)$. The sample variance $s^2$ is unbiased for $\sigma^2$, but $s$ is generally biased downward for $\sigma$.}
+\partkey{e}{The LLN describes the sample mean approaching the population mean as sample size increases. The CLT describes the approximately normal distribution of the standardized sampling error $(M_n-\mu)/(\sigma/\sqrt n)$ for large $n$ (with $\sigma>0$). Neither theorem requires individual observations to become Gaussian.}
+
+\newpage
+{\Large\bfseries Source map and study use}\par
+The first 11 questions account for 90\% of the points and follow all 14 homework topic types. The questions use new scenarios or numbers. The final question deliberately samples additional lecture material.
+
+\begin{tabularx}{\textwidth}{@{}cl>{\raggedright\arraybackslash}X@{}}
+\textbf{Test Q} & \textbf{Homework basis} & \textbf{Statistics slides / skill practiced}\\\hline
+1 & 1--2 & 19--20, 27: correlation and process/vector interpretations.\\
+2 & 3 & 34--40: expectation proof of unbiased sample variance. A supplied identity scaffolds the proof.\\
+3 & 4 & 48--52: read box plots, identify a whisker convention, assess limits of visual claims.\\
+4 & 5 & 55--66: estimator versus estimate, SE, confidence, sample-size planning.\\
+5 & 6 & 67--72: Monte Carlo mean, CLT, output uncertainty, runtime scaling.\\
+6 & 7, 8, 11 & 74--108: planned tail direction, one-sample z, contextual errors, Type II probability and power. Uses a lower-tail variant.\\
+7 & 9 & 93--101: two-sided tail areas, p-value meaning, CI/test agreement.\\
+8 & 10 & 102--105: independent known-SD z test, variance of a difference, mean/SD figure and caption.\\
+9 & 12 & 115, 119: Welch df, pooled variance, CI and decision comparison.\\
+10 & 13 & 116--119: matched observations, difference variance and paired t test.\\
+11 & 14 & 121--129: unequal group counts, raw-data summaries, ANOVA, adjusted follow-up comparisons.\\
+12(a--c) & Lecture extension & 13--18, 21--25: joint pmf, conditioning, independence, expectations, covariance.\\
+12(d--e) & Lecture extension & 37--40, 110--114: t-statistic denominator, SD bias, LLN versus CLT.\\
+\end{tabularx}
+
+\textbf{Source documents.} \texttt{Solutions\_Statistics\_Homework.pdf}, especially Problems 1--14 (PDF pages 1--18) and its appendix (pages 19--23); \texttt{20261015\_to\_20261029\_Statistics-1.pdf}, supplied statistics slides, 129 PDF pages. Slide references above use the printed slide numbers, matching PDF page numbers. No external blog reading is needed: the practice figures are original and use synthetic data.
+
+\textbf{A source-notation correction.} The homework appendix's reverse-normal-lookup description on PDF page 19 appears to misstate the combined tail probability for a two-sided critical value. The correct relation is
+\[
+P(Z\ge z_{\alpha/2})=\alpha/2,\qquad P(|Z|\ge z_{\alpha/2})=\alpha.
+\]
+The lookup page in this test uses these conventions. Two-sided z-test $p$-values add the two outward tails. The variance estimator $s^2$ is unbiased; its square root $s$ is generally not, despite occasional informal ``unbiased SD'' wording in the source.
+
+\textbf{Suggested review.} After marking, redo each missed question without the solution in view. For tests, check parameter, design, assumptions, SE, reference distribution, tail, df, decision, and contextual conclusion. For plots, distinguish observation spread from uncertainty in an estimated mean.
+
+\textbf{Preparation note.} AI generated the questions, synthetic figures, lookup extracts, and worked solutions from the supplied materials. Numerical checks used local calculation code; PDFs were rendered for layout review. This does not assert student review. The timing suggestion is an estimate. This is an unofficial study resource.
+\end{document}

@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path('output/pdf/engr701_statistics_cheat_sheet.tex');s=p.read_text();s=s.replace(r'\begin{minipage}[t]{0.322\textwidth}\vspace{0pt}',r'\begin{minipage}[t]{0.322\textwidth}\setlength{\abovedisplayskip}{1.5pt}\setlength{\belowdisplayskip}{1.5pt}\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}\setlength{\jot}{1pt}\vspace{0pt}');p.write_text(s)

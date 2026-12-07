@@ -1,0 +1,9 @@
+{
+  "pages": 2,
+  "size": "US Letter",
+  "page_bounds": "pass",
+  "figure_text_bounds": "pass",
+  "overfull_boxes": 0,
+  "core_topic_presence": "pass",
+  "numerical_examples": "pass"
+}

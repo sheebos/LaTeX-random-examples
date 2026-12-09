@@ -1,0 +1,12 @@
+{
+  "pages": 20,
+  "original_problems": 14,
+  "points": 100,
+  "page_index": "pass",
+  "page_text_bounds": "pass",
+  "figure_text_bounds": "pass",
+  "overfull_boxes": 0,
+  "numerical_checks": "statistics_homework_solution_checks.json",
+  "all_20_rendered_pages_visually_inspected": true,
+  "final_pdf": "C:\\Users\\sherb\\OneDrive\\Documents\\GitHub\\LaTeX random examples\\output\\pdf\\engr701_statistics_homework_worked_solutions.pdf"
+}

@@ -1,0 +1,681 @@
+% Actual supplied homework, not the practice exam. Compile twice with pdfLaTeX.
+\documentclass[11pt,letterpaper]{article}
+\pdfminorversion=7
+\usepackage[margin=.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,array,tabularx,enumitem,xcolor,graphicx,microtype}
+\definecolor{navy}{HTML}{173E68}
+\definecolor{sampleblue}{HTML}{2153AC}
+\definecolor{teal}{HTML}{00665B}
+\definecolor{purple}{HTML}{713B83}
+\definecolor{orange}{HTML}{A3410A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=3pt,parsep=0pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\hs}{\mathcolor{purple}{\hat\sigma}}
+\newcommand{\SE}{\mathcolor{purple}{\mathrm{SE}}}
+\newcommand{\given}[1]{\par\textcolor{sampleblue}{\textbf{Given:} #1}\par}
+\newcommand{\partsol}[2]{\par\vspace{3pt}\textbf{\color{navy}(#1) #2}\par}
+\newcommand{\why}[1]{\par\textbf{Why this works:} #1\par}
+\newcommand{\note}[1]{\par\textcolor{orange}{\textbf{Reading note:} #1}\par}
+\newcommand{\answer}[1]{\par\begingroup\setlength{\fboxsep}{6pt}\noindent\fcolorbox{teal}{teal!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textcolor{teal}{\textbf{Answer.}} #1}}\endgroup\par}
+\newcommand{\problemhead}[4]{{\Large\bfseries\color{navy}#1. #2}\hfill\textbf{#3 points}\par{\small Source: homework PDF #4}\par\hrule\vspace{3pt}\label{q#1}}
+\newcommand{\problem}[4]{\newpage\problemhead{#1}{#2}{#3}{#4}}
+\newcommand{\continued}[2]{\newpage{\Large\bfseries\color{navy}#1. #2 (continued)}\par\hrule\vspace{3pt}}
+\newcommand{\fig}[2]{\begin{center}\includegraphics[width=#2\textwidth]{output/pdf/statistics_homework_solution_figures/#1.pdf}\end{center}}
+\begin{document}
+{\LARGE\bfseries\color{navy} Statistics Homework: Worked Solutions}\par
+{\large ENGR-701 \quad All 14 original problems \quad 100 points}\par
+December 8, 2026
+
+This document solves the homework in \textit{Solutions\_Statistics\_Homework.pdf}, using its actual data and original subpart labels. Each solution gives the method, calculation, and meaning of the result. The figures explain the same data or sampling distributions; no individual observations have been invented for summary-only problems.
+
+\textbf{How to read the colors}
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item \textcolor{sampleblue}{\textbf{Blue:}} givens and data summaries.
+\item \textcolor{purple}{\textbf{Purple:}} estimated spread, standard errors, and selected distribution graphics.
+\item \textcolor{teal}{\textbf{Teal:}} final answers and estimated effects.
+\item \textcolor{orange}{\textbf{Orange:}} rejection regions, error probabilities, and source-reading corrections.
+\end{itemize}
+Labels and line styles also explain the graphs, so color is not the only cue.
+
+\begin{center}
+\begin{tabular}{clrr}
+\textbf{Problem} & \textbf{Topic} & \textbf{Points} & \textbf{Starts on page}\\\hline
+1 & Perfect negative correlation & 5 & \pageref{q1}\\
+2 & Random processes and vectors & 5 & \pageref{q2}\\
+3 & Unbiased sample-variance proof & 10 & \pageref{q3}\\
+4 & Read and question the supplied figures & 5 & \pageref{q4}\\
+5 & Confidence intervals and sample sizes & 10 & \pageref{q5}\\
+6 & Monte Carlo uncertainty and runtime & 5 & \pageref{q6}\\
+7 & Hypotheses and contextual errors & 5 & \pageref{q7}\\
+8 & Battery-life lower-tail z test & 5 & \pageref{q8}\\
+9 & Sensor two-sided z test & 5 & \pageref{q9}\\
+10 & Coatings: two-sample z and figure & 10 & \pageref{q10}\\
+11 & Catalyst: Type I/II errors and power & 10 & \pageref{q11}\\
+12 & Welch and pooled t analyses & 10 & \pageref{q12}\\
+13 & Paired coating measurements & 10 & \pageref{q13}\\
+14 & Heat-treatment one-way ANOVA & 5 & \pageref{q14}
+\end{tabular}
+\end{center}
+
+\textbf{Notation.} $M_n$ is a random sample-mean estimator; $\bar x$ is its observed value. $\hs$ is the slides' estimated SD; $\phi$ denotes t degrees of freedom. $\Phi(z)=P(Z\le z)$ is the standard normal left-cumulative probability. Distribution calculations retain precision until reporting. Table rounding and numerical evaluations may differ slightly.
+
+{\small Prepared by Codex from the supplied homework and statistics slides. Calculations were recomputed locally, including independent numerical checks of the t and F probabilities. The original figures in Problem 4 are reproduced from the supplied homework; their readings remain approximate. This is an explanatory study solution, not a new instructor answer key.}
+
+\problem{1}{Perfect negative correlation}{5}{page 1}
+\given{$\rho_{X,Y}=-1$. The question asks for one sentence.}
+\answer{$Y$ is an exact linear function of $X$ with negative slope: $Y=a+bX$, where $b<0$, with probability 1.}
+This means the points lie on a decreasing straight line. It does not require $Y=-X$; the intercept may be nonzero and the slope need not be $-1$.
+\fig{q1_correlation}{.72}
+{\small Illustration only: $Y=10-2X$ has correlation $-1$ when $X$ has finite positive variance. These are not observations supplied by the homework.}
+
+\vspace{8pt}
+\problemhead{2}{Random processes and vectors}{5}{page 1}
+Write the process as $X(t,\omega)$. Think of $t$ as time and $\omega$ as which run of the experiment happened.
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\textbf{Part} & \textbf{Answer and simple meaning}\\\hline
+(a) Fix $t=t_0$ & \textbf{A random variable.} Compare the values from many runs at one fixed time.\\
+(b) Fix $\omega=\omega_0$ & \textbf{A function of time, or sample path.} Follow one run as time changes.\\
+(c) Fix both & \textbf{A single number.} Read one run at one time.\\
+(d) Compare index sets & A random vector has a \textbf{finite} index set, such as $\{0,\ldots,k-1\}$. A random process has an \textbf{infinite} index set under the course convention; it may be discrete or continuous.
+\end{tabularx}
+\fig{q2_processes}{.70}
+{\small Illustrative paths: the dashed vertical line fixes a time; the orange point fixes both a time and a particular path.}
+
+\problem{3}{Why sample variance is unbiased}{10}{pages 1--2}
+\given{Independent observations with common mean $\mu$ and variance $\sigma_X^2$; $M_n=\frac1n\sum_{j=1}^nX_j$, and $n>1$.}
+We must show that the estimator's expectation equals the population variance:
+\[
+\hs^2=\frac1{n-1}\sum_{j=1}^n(X_j-M_n)^2,
+\qquad \boxed{\E[\hs^2]=\sigma_X^2}.
+\]
+\partsol{Step 1}{Move constants and sums outside expectation}
+\[
+\E[\hs^2]=\frac1{n-1}\sum_{j=1}^n\E[(X_j-M_n)^2].
+\]
+Linearity of expectation lets us work with one squared deviation, then add the $n$ identical expected contributions.
+
+\partsol{Step 2}{Find the three expectations in the expansion}
+From $\Var(X_j)=\E[X_j^2]-\mu^2$,
+\[
+\E[X_j^2]=\sigma_X^2+\mu^2.
+\]
+Independence gives $\Var(M_n)=\sigma_X^2/n$, so
+\[
+\E[M_n^2]=\Var(M_n)+\E[M_n]^2=\sigma_X^2/n+\mu^2.
+\]
+The term $X_jM_n$ contains one copy of $X_j^2$ and $n-1$ cross-products:
+\[
+\begin{aligned}
+\E[X_jM_n]
+&=\frac1n\left(\E[X_j^2]+\sum_{k\ne j}\E[X_jX_k]\right)\\
+&=\frac1n\left(\sigma_X^2+\mu^2+(n-1)\mu^2\right)
+=\sigma_X^2/n+\mu^2.
+\end{aligned}
+\]
+For $j\ne k$, independence makes $\E[X_jX_k]=\E[X_j]\E[X_k]=\mu^2$.
+
+\partsol{Step 3}{Expand, substitute, and simplify}
+\[
+\begin{aligned}
+\E[(X_j-M_n)^2]
+&=\E[X_j^2]+\E[M_n^2]-2\E[X_jM_n]\\
+&=(\sigma_X^2+\mu^2)+(\sigma_X^2/n+\mu^2)
+ -2(\sigma_X^2/n+\mu^2)\\
+&=\sigma_X^2(1-1/n).
+\end{aligned}
+\]
+\[
+\E[\hs^2]=\frac{n}{n-1}\sigma_X^2(1-1/n)=\sigma_X^2.
+\]
+\answer{The sample variance with denominator $n-1$ is unbiased. Dividing the same squared-deviation sum by $n$ would have expectation $(n-1)\sigma_X^2/n$, which is too small when $\sigma_X^2>0$.}
+\note{The proof establishes unbiased \emph{variance}. Its square root $\hs$ is generally not exactly unbiased for the population SD.}
+
+\problem{4}{Read the supplied plots: token counts}{5}{pages 3--4}
+This is a plot-reading problem, so values below are approximate visual readings. The original first figure is reproduced here from the supplied homework, including its original model labels and whiskers.
+\fig{q4_original_tokens}{.96}
+
+\partsol{a}{Gemma quartiles, Tukey rule, and whisker convention}
+Read $Q_1\approx5.5$k and $Q_3\approx18.5$k output tokens per chain. Then
+\[
+\mathrm{IQR}\approx18.5\mathrm{k}-5.5\mathrm{k}=13\mathrm{k},
+\]
+\[
+\text{upper fence}\approx18.5\mathrm{k}+1.5(13\mathrm{k})=38\mathrm{k}.
+\]
+The highest dot is about 41k, above the 38k fence, so Tukey's rule would flag it as a potential outlier. A Tukey whisker would stop at the largest observed value inside the fence, approximately 27k.
+\answer{The shown whisker reaches roughly 41k, suggesting \textbf{minimum--maximum whiskers}, rather than Tukey whiskers. The missing definition matters because readers cannot reliably tell whether a whisker is the full range, a non-outlier range, or another summary.}
+
+\partsol{b}{Compare the requested pairs}
+\textbf{(i) Gemma4-26B-A4B versus Qwen3.5-9B: not settled.} Their sample medians are close (roughly 12k and 11k) and their boxes overlap heavily. The figure alone does not establish a population difference or equality.
+
+\textbf{(ii) Qwen3-Coder-30B-A3B versus Qwen3.5-9B: not settled, but suggestive.} The Coder median is higher (roughly 20k versus 11k), but within-model spread is large and the boxes overlap. A suitable hypothesis test or CI for a difference is needed for an inferential claim.
+
+\continued{4}{Read the supplied plots: failures and throughput}
+\fig{q4_original_throughput}{.94}
+{\small Original second figure from homework PDF page 4. Its caption counts failed setups as zero; the vertical axis is throughput in tokens/s. No underlying raw trial data were supplied.}
+
+\partsol{c}{All failures, no failures, and a zero first quartile}
+\begin{itemize}[leftmargin=*,itemsep=5pt]
+\item \textbf{Failed in every displayed run:} Llama3.1-8B, whose box and dots are at zero.
+\item \textbf{No failures in the displayed runs:} examples include GLM-5.2, Gemma4-26B-A4B, and Qwen3-Coder-Next; their displayed dots are above zero.
+\item \textbf{Qwen3.5-9B with $Q_1=0$:} roughly a quarter or more of its runs have zero throughput, so roughly a quarter or more failed under the figure's zero-failure convention. The exact fraction depends on the sample quantile convention and the raw data.
+\end{itemize}
+These claims describe the shown trials. A finite set of successful runs does not establish a zero future failure probability.
+
+\partsol{d}{One supported conclusion about GLM-5.2}
+\answer{In the trials shown, GLM-5.2 succeeded in every run and had much higher throughput, with a median around 1200 tokens/s and a box separated from those of the other models.}
+
+\why{A box shows sample quartiles, not a confidence interval for a population mean. The plots can show clear descriptive patterns while still leaving uncertainty about population comparisons.}
+\note{The source figures are attributed in the homework to Zhou and Freeman, Anthropic Frontier Red Team. This solution uses the supplied figures only; no external article is required to answer the question.}
+
+\problem{5}{Confidence intervals for steel strength}{10}{pages 5--6}
+\given{$\sigma_X=15$ MPa is known; $n=36$; $\bar x=352$ MPa; independent observations and a Gaussian sample mean.}
+\partsol{a}{Parameter, estimator, and SE}
+Target $\theta=\mu$ is the population mean rod strength. Its estimator is $\hat\Theta=M_n$; the observed estimate is $\bar x=352$ MPa.
+\[
+\SE=\frac{\sigma_X}{\sqrt n}=\frac{15}{6}=2.50\text{ MPa}.
+\]
+\partsol{b,c}{95\%, 90\%, and 99\% intervals}
+Use margin $E=z_{\alpha/2}\SE$ and CI $=\bar x\pm E$.
+\begin{center}
+\begin{tabular}{lrrl}
+Level & $z_{\alpha/2}$ & Margin $E$ (MPa) & CI (MPa)\\\hline
+90\% & 1.645 & 4.1125 & $[347.8875,356.1125]$\\
+95\% & 1.960 & 4.9000 & $[347.10,356.90]$\\
+99\% & 2.576 & 6.4400 & $[345.56,358.44]$
+\end{tabular}
+\end{center}
+\fig{q5_confidence_intervals}{.68}
+The same data produce the same center, 352 MPa. Higher confidence requires a larger critical value, so the interval is wider.
+
+\partsol{d}{Report the 95\% result}
+\answer{The population mean rod strength is estimated as 352 MPa, with a 95\% margin of error of 4.90 MPa and CI $[347.10,356.90]$ MPa. In repeated sampling, 95\% of intervals constructed by this method would contain the fixed population mean.}
+This is not a claim that 95\% of individual rods lie inside the interval.
+
+\partsol{e}{Required count for margin at most 1.5 MPa}
+\[
+n\ge\left(\frac{1.96(15)}{1.5}\right)^2=384.16
+\quad\Rightarrow\quad\boxed{n=385\text{ rods}}.
+\]
+\partsol{f}{Required count when SD drops to 10 MPa}
+\[
+n\ge\left(\frac{1.96(10)}{1.5}\right)^2=170.7378
+\quad\Rightarrow\quad\boxed{n=171\text{ rods}}.
+\]
+Always round up: rounding down would miss the requested margin bound.
+
+\problem{6}{Monte Carlo uncertainty and runtime}{5}{pages 6--7}
+\given{$n=2500$ independent runs, output mean $M_n=12.40$ mm, output sample SD $\hs_g=5.00$ mm; 2500 runs take 6 min.}
+\partsol{a}{Why averaging works}
+Write one random model output as $Y_i=g(\mathbf X^{(i)})$. The fixed target is $\theta=\E[g(\mathbf X)]$, and
+\[
+M_n=\frac1n\sum_iY_i,\qquad
+\E[M_n]=\frac1n\sum_i\E[Y_i]=\theta.
+\]
+Linearity of expectation gives unbiasedness. The law of large numbers explains consistency; the CLT justifies an approximately normal sampling distribution for a large i.i.d. finite-variance average.
+
+\partsol{b}{SE and 95\% CI}
+\[
+\widehat{\SE}=\frac{\hs_g}{\sqrt n}=\frac5{50}=.100\text{ mm},
+\qquad E=1.96(.100)=.196\text{ mm}.
+\]
+\answer{$\mathrm{CI}_{95\%}=12.40\pm.196=[12.204,12.596]$ mm for the \emph{expected model output}.}
+
+\partsol{c}{Runs for a 0.05 mm margin}
+Using the output SD as a pilot estimate,
+\[
+n\ge\left(\frac{1.96(5)}{.05}\right)^2=196^2
+=\boxed{38,416\text{ total runs}}.
+\]
+The planned count is approximate because the true output SD is unknown.
+
+\partsol{d}{Total simulation time}
+\[
+\text{total time}=6\frac{38,416}{2500}=\boxed{92.1984\text{ min}\approx92.20\text{ min}}.
+\]
+If continuing the existing pilot, additional time is $92.1984-6=86.1984$ min. The question asks for the total.
+\fig{q6_precision}{.84}
+\note{The homework's opening sentence combines the random output and its expectation. Here $Y_i$ is one output, while $\theta=\E[Y_i]$ is its expected value.}
+
+\problem{7}{Choose hypotheses and describe errors}{5}{pages 7--8}
+The question asks for the parameter, hypotheses, test direction, and contextual Type I/II errors. These are decisions about population means, not statements about a particular sample mean.
+
+\partsol{a}{Water contaminant and the 10 ppb limit}
+\textbf{Parameter.} $\mu$ = true mean contaminant concentration in the treated supply, measured in ppb.
+\[
+\boxed{H_0:\mu\le10\text{ ppb}\quad\text{versus}\quad H_1:\mu>10\text{ ppb}.}
+\]
+\textbf{Direction.} Upper-tailed, because the specified action is triggered only by evidence of a mean above 10 ppb.
+
+\textbf{Type I error.} Conclude that the mean exceeds the limit and trigger intervention when the true mean is actually at or below 10 ppb. This creates unnecessary treatment or regulatory cost.
+
+\textbf{Type II error.} Fail to detect an above-limit mean when the true mean exceeds 10 ppb. The problem remains undetected, with potentially serious consequences.
+
+\answer{The stated action rule determines the upper tail. Failing to reject this $H_0$ would not, by itself, prove the water is safe or certify that the mean is below the limit.}
+
+\partsol{b}{Bearing diameter and the 25.00 mm specification}
+\textbf{Parameter.} $\mu$ = true mean diameter of bearings from the supplier, measured in mm.
+\[
+\boxed{H_0:\mu=25.00\text{ mm}\quad\text{versus}\quad H_1:\mu\ne25.00\text{ mm}.}
+\]
+\textbf{Direction.} Two-sided, because either undersizing or oversizing causes assembly problems.
+
+\textbf{Type I error.} Conclude that the mean diameter differs from specification when it is actually 25.00 mm, causing an unnecessary rejection or supplier action.
+
+\textbf{Type II error.} Fail to detect that the mean diameter differs from 25.00 mm, allowing a process with a shifted mean to continue without detection.
+
+\why{Type I means rejecting a true null; Type II means failing to reject a false null. Translate those definitions using the specific parameter and action in each scenario.}
+\note{A mean-diameter test addresses the population mean. It does not establish that every individual bearing is within a dimensional tolerance.}
+
+\problem{8}{Battery life: a lower-tail z test}{5}{pages 8--9}
+\given{$\mu_0=800$ cycles; known $\sigma_X=60$ cycles; $n=36$; $\bar x=782$ cycles; planned $\alpha=.01$. Use the course normal model for the sample mean.}
+\partsol{a}{Parameter and hypotheses}
+Let $\mu$ be the population mean battery cycle life.
+\[
+H_0:\mu\ge800,\qquad H_1:\mu<800.
+\]
+This is lower-tailed because the buyer is concerned only about a mean shorter than claimed.
+
+\partsol{b}{Critical value and rejection region}
+One-tail area .01 gives $z_{.01}=2.326$. Use the negative value for a lower tail:
+\[
+\text{reject }H_0\text{ if }z_{\rm obs}<-2.326.
+\]
+For a continuous model, using $\le$ instead of $<$ makes no probability difference.
+
+\partsol{c}{Calculate the observed statistic}
+\[
+\SE=\frac{60}{\sqrt{36}}=10\text{ cycles},\qquad
+z_{\rm obs}=\frac{782-800}{10}=\boxed{-1.80}.
+\]
+\fig{q8_lower_tail}{.83}
+
+\partsol{d}{Decision at 1\%}
+\answer{Since $-1.80>-2.326$, \textbf{fail to reject} at $\alpha=.01$. The sample does not provide sufficient evidence at the 1\% level that mean life is below 800 cycles. This does not prove the manufacturer's claim.}
+As a check, $p=\Phi(-1.80)=1-.9641=.0359>.01$.
+
+\partsol{e}{Compare with a separately chosen 5\% level}
+At $.05$, the cutoff is $-1.645$. Now $-1.80<-1.645$, so reject; equivalently $.0359<.05$. A smaller $\alpha$ requires more extreme evidence and reduces false alarms. At fixed sample size and a fixed shortfall, it also raises the miss probability. Choose $\alpha$ before viewing data, not to force a preferred decision.
+
+\problem{9}{Sensor calibration: a two-sided z test}{5}{pages 9--10}
+\given{Reference flow 100 L/min; known $\sigma_X=4$ L/min; $n=64$; $\bar x=101.1$ L/min; planned $\alpha=.05$.}
+\partsol{a}{Parameter and hypotheses}
+$\mu$ is the true mean sensor reading at the 100 L/min reference. Both high and low errors matter:
+\[
+H_0:\mu=100,\qquad H_1:\mu\ne100.
+\]
+
+\partsol{b}{SE and test statistic}
+\[
+\SE=\frac4{\sqrt{64}}=.500\text{ L/min},\qquad
+z_{\rm obs}=\frac{101.1-100}{.5}=\boxed{2.20}.
+\]
+\partsol{c}{Add the two tail probabilities}
+\[
+\begin{aligned}
+p&=P(Z\le-2.20)+P(Z\ge2.20)\\
+&=(1-.9861)+(1-.9861)=.0139+.0139=\boxed{.0278}.
+\end{aligned}
+\]
+\fig{q9_two_tails}{.82}
+
+\partsol{d}{Meaning of the p-value}
+If the true mean reading were exactly 100 L/min, a sample mean at least 1.1 L/min away from 100 in either direction would occur in about 2.78\% of repeated samples of 64 readings under the null model. This is not the probability that the null hypothesis is true.
+
+\partsol{e}{Decision and contextual conclusion}
+\answer{Since $.0278<.05$, \textbf{reject $H_0$}. There is evidence that the mean sensor reading differs from 100 L/min; the positive observed error suggests it reads high on average.}
+The critical-value check agrees: $|2.20|>1.96$. A supplementary 95\% CI is $101.1\pm1.96(.5)=[100.12,102.08]$ L/min, which excludes 100.
+
+\problem{10}{Coatings: two independent means}{10}{pages 10--12}
+\given{Standard: $n_S=17$, $\bar x_S=120$ h, known $\sigma_S=22$ h. New: $n_N=17$, $\bar x_N=138$ h, known $\sigma_N=25$ h. Independent samples; $\alpha=.05$.}
+\partsol{a}{Parameters and hypotheses}
+$\mu_S$ and $\mu_N$ are the population mean times to failure under Standard and New coatings. Define $\Delta=\mu_N-\mu_S$.
+\[
+H_0:\Delta=0,\qquad H_1:\Delta\ne0.
+\]
+The question asks whether the coating \emph{changes} the mean, so use two sides.
+
+\partsol{b}{Null mean, variance, reference distribution, and statistic}
+For $D=\bar X_N-\bar X_S$, the mean under $H_0$ is zero. Independence removes covariance:
+\[
+\begin{aligned}
+\Var(D)&=\Var(\bar X_N)+\Var(\bar X_S)-2\Cov(\bar X_N,\bar X_S)\\
+&=\frac{25^2}{17}+\frac{22^2}{17}=65.23529\text{ h}^2.
+\end{aligned}
+\]
+\[
+\SE_D=\sqrt{65.23529}=8.07684\text{ h},\qquad
+z_{\rm obs}=\frac{138-120}{8.07684}=\boxed{2.22860}.
+\]
+Under $H_0$, $Z=D/\SE_D\sim N(0,1)$ exactly for Gaussian means, approximately under the stated normal approximation otherwise. Variances add because each mean contributes its own independent sampling variation.
+
+\partsol{c}{Two-sided p-value}
+\[
+p=P(Z\le-|z_{\rm obs}|)+P(Z\ge|z_{\rm obs}|).
+\]
+Round $|z_{\rm obs}|$ to 2.23 for the table. With $\Phi(2.23)=.9871$,
+\[
+p\approx2(1-.9871)=\boxed{.0258}.
+\]
+Numerical evaluation without rounding gives .02584085; both round to \textbf{.03 to two decimals}, as requested for the figure.
+
+\partsol{d}{Decision by both methods}
+\answer{Reject at $.05$: $.0258<.05$ and $|2.22860|>1.960$. There is evidence of a population mean time-to-failure difference; the estimated New-minus-Standard difference is 18 h.}
+\why{A gap of 18 h is compared with the sampling SD of that gap, 8.08 h. The test asks how surprising a gap this large would be if the population means were equal.}
+
+\continued{10}{Coatings: publish and interpret the figure}
+\partsol{e}{Mean bars, known-SD whiskers, and p-value bracket}
+\fig{q10_coatings}{.95}
+\textbf{Caption.} Time to failure for Standard and New coatings, $n=17$ independent components per group. Bars show sample means; whiskers show $\pm1$ known population SD (22 h and 25 h), not SE or CI. Two-sided independent-samples z test, $p=.03$ (rounded to two decimals). The y-axis starts at zero.
+
+\partsol{f(i)}{Why the 18-hour gap alone cannot settle the question}
+Two samples from equal populations generally have different means because different units happened to be sampled. The observed gap is compatible with two explanations:
+\begin{enumerate}
+\item A real population mean difference plus ordinary sampling noise.
+\item Equal population means, with the gap arising from sampling noise alone.
+\end{enumerate}
+The p-value quantifies how unusual a gap at least this large would be under the second explanation. The sample gap alone does not quantify that uncertainty.
+
+\partsol{f(ii)}{Why overlapping SD whiskers do not contradict rejection}
+The SD whiskers cover Standard $120\pm22=[98,142]$ h and New $138\pm25=[113,163]$ h. They overlap, but describe spread among \emph{individual lifetimes}.
+\[
+\SE(\bar X_S)=22/\sqrt{17}=5.3358\text{ h},\qquad
+\SE(\bar X_N)=25/\sqrt{17}=6.0634\text{ h}.
+\]
+The SE of their difference is only $\sqrt{5.3358^2+6.0634^2}=8.0768$ h. Therefore a difference can be statistically detectable even when individual-SD ranges overlap.
+
+\answer{The observed SD overlap is consistent with the z-test result. For an additional effect-size summary, the 95\% CI for $\mu_N-\mu_S$ is $18\pm1.96(8.07684)=[2.17,33.83]$ h.}
+
+\problem{11}{Catalyst improvement: false alarms and misses}{10}{pages 12--14}
+\given{$H_0:\mu\le78\%$ versus $H_1:\mu>78\%$; known $\sigma_X=4$ percentage points; $n=30$; planned $\alpha=.05$. Use the course normal model for the sample mean.}
+\partsol{a}{Rejection region expressed as a sample-mean cutoff}
+\[
+\SE=\frac4{\sqrt{30}}=.7302967\text{ percentage points}.
+\]
+Reject if $Z>1.645$. Rearranging $Z=(M_n-78)/\SE$ gives
+\[
+c=78+1.645(.7302967)=79.201338\%.
+\]
+\answer{Reject $H_0$ when $\bar x>79.2013\%$, approximately 79.20\%. Retain the unrounded cutoff for subsequent probability calculations.}
+
+\partsol{b(i)}{What a Type I error means}
+Declare that the catalyst improves mean yield when it actually does not ($\mu\le78\%$), potentially adopting a catalyst with no real gain.
+
+\partsol{b(ii)}{Probability of a Type I error at $\mu=78\%$}
+\[
+\begin{aligned}
+P_{78}(M_n>c)
+&=1-\Phi\!\left(\frac{79.201338-78}{.7302967}\right)\\
+&=1-\Phi(1.645)\approx\boxed{.05}.
+\end{aligned}
+\]
+This equals the planned $\alpha$, apart from critical-value rounding. At null means below 78\%, the rejection probability is smaller.
+
+\partsol{c(i)}{What a Type II error means}
+Fail to detect a genuine improvement. With a true mean of 80\%, this means missing a catalyst that raises mean yield by 2 percentage points.
+
+\partsol{c(ii)}{Miss probability and power at $\mu=80\%$}
+Keep the original cutoff fixed and evaluate the nonrejection event under the alternative:
+\[
+\begin{aligned}
+\beta&=P_{80}(M_n\le79.201338)\\
+&=\Phi\!\left(\frac{79.201338-80}{.7302967}\right)
+=\Phi(-1.093613)\approx\boxed{.13706},\\
+\text{power}&=1-\beta\approx\boxed{.86294}.
+\end{aligned}
+\]
+\why{The null determines the cutoff. The true alternative mean determines the miss probability. Do not move the cutoff to 80 when calculating power.}
+
+\continued{11}{Catalyst improvement: change alpha or sample size}
+\partsol{d}{Lower the significance level to .01}
+Use $z_{.01}=2.326$, keeping $n=30$:
+\[
+c_{.01}=78+2.326(.7302967)=79.698670\%.
+\]
+The new rejection region is $\bar x>79.6987\%$. At $\mu=78\%$, the Type I error probability is approximately .01. At $\mu=80\%$,
+\[
+\beta_{.01}=\Phi\!\left(\frac{79.698670-80}{.7302967}\right)
+=\Phi(-.412613)\approx.33995,
+\quad\text{power}\approx.66005.
+\]
+Thus false alarms become less likely ($.05\to.01$) and misses become more likely ($.1371\to.3399$) at the specified improvement.
+\fig{q11_power}{.91}
+{\small Blue curves: null mean 78\%. Purple curves: true alternative mean 80\%. Orange shaded null-right area: Type I error $\alpha$. Light-purple alternative-left area: Type II error $\beta$. The unshaded alternative-right area is power. Dashed lines are the respective rejection cutoffs.}
+
+\partsol{e}{Increase to 50 batches, with the original $\alpha=.05$}
+More observations reduce $\SE$ and increase power for the same real improvement. An optional numerical check gives
+\[
+\SE=4/\sqrt{50}=.5656854,\quad c=78+1.645(.5656854)=78.93055\%,
+\]
+\[
+\beta=\Phi\!\left(\frac{78.93055-80}{.5656854}\right)\approx.02934,
+\qquad\text{power}\approx.97066.
+\]
+\note{Using the rounded 79.70 cutoff prematurely shifts the third decimal of the standardized value. The unrounded calculation above gives about $-.4126$; the final miss probability still rounds to .340.}
+
+\problem{12}{Supplier comparison: Welch t test}{10}{pages 14--16}
+\given{Independent supplier samples: $n_1=10$, $\bar x_1=502.4$ MPa, $\hs_1=6.1$ MPa; $n_2=15$, $\bar x_2=495.8$ MPa, $\hs_2=12.3$ MPa. Population SDs unknown; $\alpha=.05$.}
+\[
+H_0:\mu_1-\mu_2=0,\qquad H_1:\mu_1-\mu_2\ne0.
+\]
+\partsol{a}{Default method and why this is not paired}
+Use \textbf{Welch's two-sample t test}: it allows unequal population variances. The samples come from different independent components with no natural matching, so a paired test is inappropriate. Unequal sample counts are not the fundamental reason; the lack of a paired design is.
+
+\partsol{b}{Welch SE, t statistic, df, critical value, p-value, and CI}
+First calculate the observed difference and each mean's estimated variance contribution:
+\[
+d=502.4-495.8=6.6\text{ MPa},\quad
+a=6.1^2/10=3.721,\quad b=12.3^2/15=10.086.
+\]
+\[
+\SE_W=\sqrt{a+b}=\sqrt{13.807}=3.715777\text{ MPa},
+\qquad t_W=\frac{6.6}{3.715777}=1.776210.
+\]
+Welch's approximate degrees of freedom are
+\[
+\phi_W=\frac{(a+b)^2}{a^2/(n_1-1)+b^2/(n_2-1)}
+=\frac{13.807^2}{3.721^2/9+10.086^2/14}=21.65138.
+\]
+The two-sided .05 critical value at these df is $t_{.025,21.65138}=2.075811$. The two-sided probability is
+\[
+p=2P(T_{21.65138}\ge|1.776210|)=\boxed{.0897549}.
+\]
+\[
+\mathrm{CI}_{95\%}=6.6\pm2.075811(3.715777)
+=\boxed{[-1.11325,14.31325]\text{ MPa}}.
+\]
+\answer{Fail to reject: $p\approx.0898>.05$, $|1.7762|<2.0758$, and the CI includes zero. There is insufficient evidence of different supplier population mean strengths at the 5\% level.}
+\note{With hand tables, use df 21 if instructed to round down. Then $t_{.025,21}\approx2.080$, giving CI about $[-1.13,14.33]$ MPa and the same decision. At df 21, $t_{.05}\approx1.721<1.776<t_{.025}\approx2.080$, so $.05<p_{\rm two}<.10$. Small independent samples call for roughly Gaussian populations without severe outliers.}
+
+\continued{12}{Supplier comparison: pooled analysis and comparison}
+\partsol{c}{Pooled (Student) analysis under an equal-variance assumption}
+For this comparison, impose a common population variance. Combine sample variances with df weights:
+\[
+\begin{aligned}
+\hs_p^2
+&=\frac{(10-1)6.1^2+(15-1)12.3^2}{10+15-2}\\
+&=\frac{334.89+2118.06}{23}=\boxed{106.65\text{ MPa}^2},
+\qquad \hs_p=10.32715\text{ MPa}.
+\end{aligned}
+\]
+\[
+\SE_p=\hs_p\sqrt{1/10+1/15}=4.216041\text{ MPa},
+\quad t_p=6.6/4.216041=1.565450,
+\quad\phi_p=23.
+\]
+At df 23, the two-sided .05 critical value is $t_{.025,23}=2.068658$ and
+\[
+p=2P(T_{23}\ge1.565450)=\boxed{.131134}.
+\]
+Fail to reject because $1.56545<2.06866$ and $.13113>.05$.
+
+\partsol{d}{Compare the two analyses}
+\begin{center}
+\begin{tabular}{lrrrr}
+Method & SE (MPa) & Statistic & df & Two-sided p\\\hline
+Welch & 3.71578 & 1.77621 & 21.65138 & .08975\\
+Pooled & 4.21604 & 1.56545 & 23 & .13113
+\end{tabular}
+\end{center}
+Both methods fail to reject at .05. The p-values differ because pooling changes the assumed variance structure and the resulting SE.
+\[
+\text{sample variance ratio}=12.3^2/6.1^2\approx4.066.
+\]
+That substantial ratio makes the equal-population-variance assumption questionable, although sample differences alone do not prove unequal population variances. \textbf{Welch is the safer primary analysis here.}
+\fig{q12_intervals}{.88}
+{\small Optional comparison: Welch's 95\% CI is $[-1.113,14.313]$ MPa; the corresponding pooled CI is $[-2.122,15.322]$ MPa. Both include zero. The homework only explicitly requests a CI for Welch.}
+
+\problem{13}{Paired coatings on halves of the same bars}{10}{pages 16--17}
+\given{Six bars; coating A on each left half and B on each right half. Depth units are $\mu$m.}
+\partsol{a}{Why paired, parameter, and hypotheses}
+Each bar supplies one A and one B measurement, so its two halves can share bar-specific properties. Define $D=\text{Left}-\text{Right}=A-B$ and $\mu_D=\E[D]$.
+\[
+H_0:\mu_D=0,\qquad H_1:\mu_D\ne0.
+\]
+Analyze within-bar differences; assume bars are independent and differences approximately Gaussian for the small-sample t reference.
+\partsol{b}{Differences and all requested calculations}
+\begin{center}
+\begin{tabular}{lrrrrrr}
+Bar & 1 & 2 & 3 & 4 & 5 & 6\\\hline
+Left (A) & 12.1 & 15.4 & 9.8 & 18.2 & 13.5 & 16.0\\
+Right (B) & 10.6 & 14.1 & 8.9 & 16.5 & 12.6 & 14.2\\
+$d_i=A-B$ & 1.5 & 1.3 & .9 & 1.7 & .9 & 1.8
+\end{tabular}
+\end{center}
+\[
+\bar d=8.1/6=1.35\ \mu\mathrm m,\qquad
+\sum_i(d_i-\bar d)^2=.755\ (\mu\mathrm m)^2.
+\]
+\[
+\hs_D^2=.755/5=.151,\quad\hs_D=\sqrt{.151}=.388587\ \mu\mathrm m,
+\]
+\[
+\SE=\frac{.388587}{\sqrt6}=.158640\ \mu\mathrm m,
+\quad t_{\rm obs}=\frac{1.35}{.158640}=8.509831,\quad\phi=6-1=5.
+\]
+At $\alpha=.05$, the two-sided critical value is $t_{.025,5}=2.570582$ (about 2.571). The two-sided p-value is $2P(T_5\ge8.509831)=.00036855$.
+\[
+\mathrm{CI}_{95\%}=1.35\pm2.570582(.158640)
+=\boxed{[.94220,1.75780]\ \mu\mathrm m}.
+\]
+\answer{Reject $H_0$. A has greater mean corrosion depth than B, by an estimated 1.35 $\mu$m; the 95\% interval for A-minus-B is approximately .94 to 1.76 $\mu$m. Lower corrosion depth favors B.}
+\fig{q13_paired}{.76}
+\note{The unbiased quantity is $\hs_D^2$, not generally $\hs_D$. Also, because A is always left and B always right in the stated design, a causal coating interpretation assumes no systematic left/right effect.}
+
+\problem{14}{One-way ANOVA: organize the raw data}{5}{pages 17--18}
+\given{Vickers hardness (HV): A = 241,229,252,236,247; B = 259,248,262,255,251,260; C = 238,244,233,240. Test at $\alpha=.05$.}
+\partsol{a}{Hypotheses, model, counts, and df}
+\[
+H_0:\mu_A=\mu_B=\mu_C,\qquad H_1:\text{at least one population mean differs}.
+\]
+Model: $Y_{ij}=\mu_i+\varepsilon_{ij}$, with independent errors distributed $N(0,\sigma^2)$ and a common population variance. Here $k=3$ and $N=5+6+4=15$.
+\[
+\mathrm{df}_{\rm Between}=k-1=2,\qquad
+\mathrm{df}_{\rm Within}=N-k=12.
+\]
+\partsol{b}{Means, unbiased group variances, and grand mean}
+For each group, add its observations for the mean, then square deviations from that group mean and divide their sum by $n_i-1$.
+\begin{center}
+\begin{tabular}{lrrrrr}
+Group & $n_i$ & Sum & Mean $\bar Y_i$ & Variance $\hs_i^2$ & Within SS\\\hline
+A & 5 & 1205 & 241.00000 & 81.50000 & 326.00000\\
+B & 6 & 1535 & 255.83333 & 30.16667 & 150.83333\\
+C & 4 & 955 & 238.75000 & 20.91667 & 62.75000
+\end{tabular}
+\end{center}
+The grand mean must weight by group counts:
+\[
+\bar Y=\frac{5(241)+6(255.83333)+4(238.75)}{15}
+=\frac{3695}{15}=\boxed{246.33333\text{ HV}}.
+\]
+\fig{q14_raw_data}{.93}
+The figure shows the actual 15 observations. The question of interest is whether the separated sample means are larger than expected from within-group variation alone.
+
+\continued{14}{One-way ANOVA: calculate and interpret F}
+\partsol{c}{Within and between sums of squares and mean squares}
+\[
+SS_{\rm Within}=326+150.833333+62.75
+=\boxed{539.583333\text{ HV}^2}.
+\]
+\[
+MS_{\rm Within}=539.583333/12=\boxed{44.965278\text{ HV}^2}.
+\]
+For the between sum, compare each group mean with the grand mean and multiply its squared gap by its group count:
+\[
+\begin{aligned}
+SS_{\rm Between}
+&=5(241-246.33333)^2+6(255.83333-246.33333)^2\\
+&\quad+4(238.75-246.33333)^2\\
+&=142.222222+541.500000+230.027778\\
+&=\boxed{913.750000\text{ HV}^2},\\
+MS_{\rm Between}&=913.75/2=\boxed{456.875000\text{ HV}^2}.
+\end{aligned}
+\]
+The required weighted-variance check is
+\[
+\frac{(5-1)81.5+(6-1)(30.1666667)+(4-1)(20.9166667)}{15-3}
+=44.965278=MS_{\rm Within}.
+\]
+Use df weights $n_i-1$, not equal weights across the three variances.
+
+\partsol{d}{F statistic, critical value, p-value, and decision}
+\[
+F_{\rm obs}=\frac{456.875}{44.965278}=\boxed{10.160618},
+\qquad F\sim F_{2,12}\text{ under }H_0.
+\]
+Upper-tail .05 critical value: $F_{.05}(2,12)=3.885294$. The upper-tail probability is $P(F_{2,12}\ge10.160618)=.00261915$. Since $10.1606>3.8853$ and $.002619<.05$, reject.
+\begin{center}
+\begin{tabular}{lrrrr}
+Source & SS & df & MS & F\\\hline
+Between treatments & 913.75000 & 2 & 456.87500 & 10.16062\\
+Within treatments & 539.58333 & 12 & 44.96528 &\\
+Total & 1453.33333 & 14 & &
+\end{tabular}
+\end{center}
+\partsol{e}{Engineering conclusion, limits, follow-up, assumptions}
+\answer{Mean hardness is not the same for all three treatments. ANOVA does not say which pairs differ or that every pair differs. Follow with multiplicity-adjusted comparisons such as Tukey's test.}
+The F test assumes independent observations, Gaussian errors within groups, and equal population variances. Check residual/within-group plots and the experimental design. The group variances differ, which warrants attention; small samples alone do not establish or refute equal population variances.
+\note{The supplied solution prints 539.61 in one within-SS addition. Recomputing from the original data gives 539.583333; retaining full precision produces the values above. The decision is unchanged.}
+
+\newpage
+{\Large\bfseries\color{navy} Reading the solutions and checking your work}\par\hrule
+\label{notes}
+\partsol{1}{The same five questions organize most tests}
+\begin{enumerate}
+\item \textbf{What is the population parameter?} Use $\mu$, $\mu_1-\mu_2$, $\mu_D$, or the set of treatment means.
+\item \textbf{What design produced the observations?} Independent groups and paired units use different SE formulas.
+\item \textbf{Is population SD known or estimated?} Known SDs support the z methods; estimated SDs lead to the t methods here.
+\item \textbf{Which distribution and tail are relevant?} Two-sided z/t tests add two tails. The ANOVA F test uses one upper tail, with numerator and denominator df in that order.
+\item \textbf{What can the result support?} Rejecting provides evidence against the null. Failing to reject does not prove equality. Effect size and its CI describe the size and precision of the estimated difference.
+\end{enumerate}
+
+\partsol{2}{Rounding, table bounds, and precise values}
+Normal p-values can be calculated directly from the supplied left-tail table. For t and F, a table may only support a probability bound. Numerical values in this study solution are included because the homework requests p-values and its appendix permits software evaluation. During table-only practice, a justified bound is preferable to invented precision.
+
+Welch df is approximate even before rounding to a table row. When a question instructs rounding down, use that row consistently for the CI and critical-value comparison. The more precise df calculations shown here explain the supplied key's numerical benchmarks.
+
+\partsol{3}{Source-reading corrections used in this document}
+\begin{itemize}[leftmargin=*,itemsep=6pt]
+\item \textbf{Two-sided critical tails.} The homework appendix's reverse-lookup wording on PDF page 19 appears to give the wrong combined-tail area. Correctly, $P(Z>z_{\alpha/2})=\alpha/2$ and $P(|Z|>z_{\alpha/2})=\alpha$.
+\item \textbf{Variance versus SD.} $\hs^2$ is unbiased for $\sigma_X^2$ under the stated sample assumptions. Its square root $\hs$ is generally not unbiased for $\sigma_X$.
+\item \textbf{Random output versus expected output.} For Monte Carlo, $Y_i=g(\mathbf X^{(i)})$ is random; $\theta=\E[Y_i]$ is the target expected value.
+\item \textbf{ANOVA arithmetic.} Raw-data recomputation gives $SS_{\rm Within}=539.583333$, resolving the small inconsistent sum in the supplied solution.
+\end{itemize}
+
+\partsol{4}{Sources and figure provenance}
+\textit{Statistics Homework--Solutions} (23 pages):\par
+\texttt{Solutions\_Statistics\_Homework.pdf}, in \texttt{Stats\_Cheat\_sheet}. Questions 1--14 occupy PDF pages 1--18; the appendix occupies pages 19--23.
+
+\textit{Statistics} lecture slides (Oct. 15--29, 2026), \texttt{20261015\_to\_20261029\_Statistics-1.pdf}, supplied in the same folder. These guide notation and interpretation.
+
+Problem 4's two original plots are cropped reproductions from the homework; other figures were generated for this solution. Illustrative graphs for Problems 1--2 are labeled as such. All later data graphics use the stated homework numbers, without simulating missing raw observations. AI prepared the explanations, computations, and new graphics; numerical checks and layout inspection do not assert student review.
+\end{document}

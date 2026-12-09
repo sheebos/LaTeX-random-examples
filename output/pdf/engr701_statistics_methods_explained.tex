@@ -1,0 +1,663 @@
+% Study companion, separate from the two-page cheat sheet.
+% Compile with pdfLaTeX from the repository root. Uses the existing vector figures.
+\documentclass[11pt,letterpaper]{article}
+\pdfminorversion=7
+\usepackage[margin=.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,array,tabularx,enumitem,xcolor,graphicx,microtype}
+\definecolor{navy}{HTML}{194A71}
+\definecolor{rust}{HTML}{97420D}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=3pt,parsep=0pt}
+\newcommand{\hs}{\hat\sigma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SE}{\mathrm{SE}}
+\newcommand{\method}[3]{\newpage{\Large\bfseries\color{navy}#1. #2}\par{\small\color{rust}#3}\par\hrule\vspace{4pt}}
+\newcommand{\labelp}[1]{\par\textbf{\color{navy}#1}\par}
+\newcommand{\remember}[1]{\par\textbf{Remember:} #1\par}
+\newcommand{\figurep}[2]{\begin{center}\includegraphics[width=#2\textwidth]{output/pdf/visual_cheatsheet_figures/#1.pdf}\end{center}}
+\begin{document}
+{\LARGE\bfseries\color{navy} Statistics Methods, Explained Simply}\par
+{\large ENGR-701 study companion}\hfill December 7, 2026
+
+This guide explains the methods on your cheat sheet in the notation of the slides. Start with the question you are trying to answer, then follow the steps on that method's page. Each calculation example is worked through; you do not need software to follow it.
+
+\labelp{Find the method you need}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xl@{}}
+\textbf{What the problem asks} & \textbf{Page}\\\hline
+Describe a sample: mean, variance, SD; why divide by $n-1$? & 2\\
+Interpret correlation or a random process & 3\\
+Read plots, find quartiles, identify potential outliers & 4\\
+Use the normal table to find probabilities or critical values & 5\\
+Estimate a population mean with a CI; plan sample size & 6\\
+Estimate a model's expected output with Monte Carlo & 7\\
+Set up a hypothesis test and interpret a p-value & 8\\
+Test one mean when population SD is known: z test & 9\\
+Compare independent means when both SDs are known & 10\\
+Find Type I/II error probabilities and power & 11\\
+Test one mean when population SD is unknown: t test & 12\\
+Compare independent means: Welch t test (default) & 13\\
+Compare independent means assuming equal variances & 14\\
+Compare measurements from the same or matched units & 15\\
+Compare three or more group means: one-way ANOVA & 16--17\\
+Lecture support: probability, LLN/CLT; final checklist & 18
+\end{tabularx}
+
+\labelp{The symbols you will keep seeing}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+$\mu$, $\sigma_X$, $\sigma_X^2$ & Population mean, SD, and variance: properties of the whole population.\\
+$n$, $X_j$, $x_j$ & Sample size; random observation $j$; its observed number.\\
+$M_n$, $\bar x$ & Sample-mean estimator before sampling; the mean calculated from your actual sample.\\
+$\hs$, $\hs^2$ & Estimated SD and variance, using the slides' hat notation. Some books write $s$ and $s^2$.\\
+$\theta$, $\hat\Theta$, $\hat\theta$ & Fixed target, random estimator, and the estimate you actually calculate.\\
+$\SE$, $\alpha$, $\phi$ & Standard error; significance level; degrees of freedom.\\
+$\E[X]$, $\sum_j$, $\sqrt n$ & Expected value; add terms over $j$; square root of $n$.
+\end{tabularx}
+
+\textbf{Notation rule.} A hat means ``estimated.'' A bar means ``averaged.'' Capital letters usually describe random quantities; lowercase letters describe observed numbers. $N(\mu,\sigma^2)$ lists the mean and \emph{variance}, not the SD.
+
+{\small Based on the supplied \textit{Statistics} slides (Oct. 15--29, 2026) and \textit{Statistics Homework--Solutions}. Slide and homework references appear on each page. Examples are illustrative unless labeled as a course example. This AI-assisted study guide is a separate reading document; the two-page cheat sheet is unchanged.}
+
+\method{1}{Sample mean, variance, and standard deviation}{Slides 34--40; Homework 3}
+\labelp{The idea}
+The mean says where the data are centered. The variance and SD say how spread out the data are. Use these whenever the problem gives raw measurements instead of summaries.
+
+\labelp{The slide equations, in words}
+\[
+M_n=\frac1n\sum_{j=1}^nX_j,
+\qquad \hs^2=\frac1{n-1}\sum_{j=1}^n(X_j-M_n)^2.
+\]
+For actual numbers, replace $X_j$ by $x_j$ and $M_n$ by $\bar x$. To get the mean, add and divide by $n$. To get variance, subtract the mean, square each difference, add, and divide by $n-1$. Then $\hs=\sqrt{\hs^2}$.
+
+\labelp{Example: measurements 2, 4, 6 mm}
+\begin{enumerate}
+\item Count: $n=3$. Mean: $\bar x=(2+4+6)/3=4$ mm.
+\item Differences from the mean: $-2,0,2$ mm.
+\item Squared differences: $4,0,4$ mm$^2$; their sum is 8 mm$^2$.
+\item Variance: $\hs^2=8/(3-1)=4$ mm$^2$.
+\item SD: $\hs=\sqrt4=2$ mm.
+\end{enumerate}
+SD returns to the original measurement units. Variance has squared units because the differences were squared.
+
+\labelp{Why the denominator is $n-1$: the homework proof}
+``Unbiased'' means that the estimator is correct \emph{on average over repeated samples}. For i.i.d. observations with mean $\mu$ and variance $\sigma_X^2$, the notes give
+\[
+\E[M_n]=\mu,\qquad \Var(M_n)=\sigma_X^2/n.
+\]
+Expand one squared difference and take its expectation:
+\[
+\E[(X_j-M_n)^2]=\E[X_j^2]+\E[M_n^2]-2\E[X_jM_n].
+\]
+Here $\E[X_j^2]=\sigma_X^2+\mu^2$, and both $\E[M_n^2]$ and $\E[X_jM_n]$ equal $\sigma_X^2/n+\mu^2$. Substitution leaves $\sigma_X^2(1-1/n)$. Therefore
+\[
+\E[\hs^2]=\frac{n\,\sigma_X^2(1-1/n)}{n-1}=\sigma_X^2.
+\]
+The sum has $n$ terms, but its expected size is only $(n-1)\sigma_X^2$. Dividing by $n-1$ corrects for estimating the mean from the same data. Dividing by $n$ would give an estimate that is too small on average.
+\remember{The variance estimator $\hs^2$ is unbiased. Its square root $\hs$ is generally not exactly unbiased for the population SD. Use your calculator's \emph{sample} SD setting.}
+
+\method{2}{Correlation and random processes}{Slides 19--20, 23--27; Homework 1--2}
+\labelp{Correlation: do two quantities move together?}
+\[
+\rho_{X,Y}=\frac{\Cov(X,Y)}{\sigma_X\sigma_Y},\qquad
+\Cov(X,Y)=\E[XY]-\E[X]\E[Y].
+\]
+Covariance measures joint variation. Dividing by the two SDs removes the units and gives a coefficient between $-1$ and $1$ (when both SDs are finite and positive).
+
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\textbf{Coefficient} & \textbf{Simple interpretation}\\\hline
+$\rho_{X,Y}=1$ & Exact increasing straight-line relationship.\\
+$\rho_{X,Y}=-1$ & Exact decreasing straight-line relationship.\\
+$\rho_{X,Y}=0$ & Zero linear covariance; other kinds of dependence may remain.
+\end{tabularx}
+
+\textbf{Homework-style answer.} If $\rho_{X,Y}=-1$, write: ``$Y=aX+b$ for constants $a<0$ and $b$, with probability 1.'' The negative slope matters. The intercept does not have to be zero, and the slope does not have to be $-1$.
+
+\textbf{Example.} If $Y=10-2X$ and $X$ has positive finite variance, every increase of 1 in $X$ reduces $Y$ by exactly 2. Thus $\rho_{X,Y}=-1$.
+
+\remember{The notes sometimes use ``correlation'' for $\E[XY]$. The \emph{correlation coefficient} is the normalized quantity $\rho_{X,Y}$. Independence implies zero covariance, but zero covariance does not in general imply independence.}
+
+\labelp{Random process: many possible time histories}
+Write a process as $X(t,\omega)$. Think of $t$ as a time and $\omega$ as which experimental run happened. For example, each run could produce one temperature trace.
+
+\begin{enumerate}
+\item \textbf{Fix $t=t_0$, vary $\omega$.} Compare temperatures from many runs at one time. You get a \textbf{random variable}.
+\item \textbf{Fix $\omega=\omega_0$, vary $t$.} Follow one run through time. You get a \textbf{sample path}, a function of time.
+\item \textbf{Fix both.} Read one run at one time. You get a \textbf{single number}.
+\end{enumerate}
+Under the slides' convention, a random vector is a finite indexed collection; a random process has an infinite index set. That set can represent discrete times or a continuous time interval.
+
+\method{3}{Read plots and identify potential outliers}{Slides 43, 48--52, 69; Homework 4 and 10}
+\labelp{Start by reading the caption}
+Find the measured quantity, units, sample size, and meaning of the whiskers. A dot may be one observation or a mean; whiskers may be SD, SE, CI, or a range. Their meaning comes from the caption.
+\figurep{boxplot}{.61}
+\textbf{Box plot.} The box runs from $Q_1$ (25th percentile) to $Q_3$ (75th percentile). Its line is the median. The box covers the middle half of the data. Its width here, or height in a vertical plot, is $\mathrm{IQR}=Q_3-Q_1$.
+
+\labelp{Tukey's rule, step by step}
+\begin{enumerate}
+\item Find $Q_1,Q_3$ and calculate the IQR.
+\item Calculate fences $L_f=Q_1-1.5\mathrm{IQR}$ and $U_f=Q_3+1.5\mathrm{IQR}$.
+\item Flag observations outside the fences as potential outliers.
+\item Put whiskers at the most extreme \emph{observed points inside} the fences.
+\end{enumerate}
+\textbf{Example.} If $Q_1=8$, $Q_3=16$, then IQR $=8$ and fences are $-4$ and $28$. An observation of 40 is flagged. If the next-highest value is 22, the upper Tukey whisker ends at \textbf{22}, not 28. A whisker reaching 40 suggests a different convention, such as min--max.
+
+\textbf{If you must calculate sample quartiles:} sort the observations, use $p=.25,.50,.75$, and follow the slide's interpolation:
+\[
+h=1+(n-1)p,\quad k=\lfloor h\rfloor,\quad f=h-k,\quad
+\hat q_p=x_{(k)}+f[x_{(k+1)}-x_{(k)}].
+\]
+If $h$ is an integer, just use $x_{(h)}$. Otherwise go fraction $f$ of the way from observation $k$ to observation $k+1$.
+For ordered data $2,4,6,8$, the first quartile uses $h=1+3(.25)=1.75$, so $\hat q_{.25}=2+.75(4-2)=3.5$.
+
+\labelp{What the other plots answer}
+Histogram: what shape does the distribution have? Scatter plot: how do two variables relate? Empirical CDF: what fraction of observations are at or below $x$? Box plot: how do group centers and spreads compare?
+\remember{SD shows individual spread; SE shows how sample means vary; a CI shows uncertainty about a parameter. Overlapping boxes or SD whiskers do not settle whether population means differ. A potential outlier is not automatically a bad measurement.}
+
+\method{4}{Use the standard normal table}{Slides 58, 85--87, 94; Homework appendix A1--A3}
+\labelp{The idea}
+The table turns a position on the bell curve into an area, or an area into a position. Area means probability. The homework's table gives the \emph{left} area:
+\[
+\Phi(z)=P(Z\le z),\qquad Z\sim N(0,1).
+\]
+If $X\sim N(\mu,\sigma_X^2)$, standardize \emph{one observation} by $(X-\mu)/\sigma_X$. For a \emph{sample mean}, the spread is $\sigma_X/\sqrt n$ instead.
+
+\labelp{Find a probability from a z-value}
+For $z=1.75$, find row 1.7 and column .05. The table entry is .9599.
+\begin{enumerate}
+\item Left area: $P(Z\le1.75)=.9599$.
+\item Right area: $P(Z\ge1.75)=1-.9599=.0401$.
+\item Negative left area, by symmetry: $P(Z\le-1.75)=.0401$.
+\item Middle area: $P(-1.75<Z<1.75)=.9599-.0401=.9198$.
+\item Both outside tails: $P(|Z|\ge1.75)=2(.0401)=.0802$.
+\end{enumerate}
+\remember{A two-sided probability uses both tails. For any interval, subtract the two left areas: $P(a<Z<b)=\Phi(b)-\Phi(a)$.}
+
+\labelp{Find a critical z-value from a tail area}
+The slides use $z_q$ to mean the positive value with probability $q$ \emph{above} it: $P(Z>z_q)=q$. If you only have a left-area table, search for $1-q$ inside the table.
+
+\begin{center}
+\begin{tabular}{lrr}
+Purpose & Area above positive cutoff & Cutoff\\\hline
+Upper-tail test, $\alpha=.05$ & .05 & $z_{.05}=1.645$\\
+Lower-tail test, $\alpha=.05$ & .05 by symmetry & $-z_{.05}=-1.645$\\
+Two-sided test / 95\% CI & .025 & $z_{.025}=1.960$\\
+Two-sided 90\% CI & .05 & $z_{.05}=1.645$\\
+Two-sided 99\% CI & .005 & $z_{.005}=2.576$
+\end{tabular}
+\end{center}
+For a two-sided level-$\alpha$ test, split $\alpha$ equally between the tails. Each tail is $\alpha/2$; the combined area is $\alpha$. This corrects a two-tail wording issue in the homework appendix.
+
+\labelp{What if your table is not a left-area table?}
+Read its heading and shading first. Some tables give right areas or area between 0 and $z$. Do not apply the left-area rules until you know what the entries represent.
+
+\method{5}{Confidence intervals and sample-size planning}{Slides 55--69; Homework 5}
+\labelp{The idea and when to use it}
+A confidence interval gives an estimate \emph{plus an allowance for sampling uncertainty}. Use this when asked to estimate a mean and give a range. This page covers a known population SD, with an exactly or approximately normal sample mean.
+\[
+\SE=\frac{\sigma_X}{\sqrt n},\qquad
+E=z_{\alpha/2}\SE,\qquad\mathrm{CI}=\bar x\pm E.
+\]
+$\SE$ is the SD of the mean estimator. $E$ is the margin of error, or half-width. $1-\alpha$ is the confidence level.
+
+\labelp{Course example: slide 65}
+Given $\bar x=493$ MPa, $\sigma_X=20$ MPa, $n=25$, find a 95\% CI.
+\begin{enumerate}
+\item Compute SE: $20/\sqrt{25}=4$ MPa.
+\item Convert confidence to tail area: $\alpha=.05$; each tail is .025.
+\item Look up $z_{.025}=1.96$.
+\item Compute the margin: $E=1.96(4)=7.84$ MPa.
+\item Add and subtract: $493\pm7.84=[485.16,500.84]$ MPa.
+\end{enumerate}
+\textbf{Meaning.} The estimated mean is 493 MPa. In repeated sampling, 95\% of intervals made by this method would contain the fixed population mean $\mu$. The interval does not contain 95\% of individual strengths. If population SD is unknown, use the t method on page 12 instead.
+
+\labelp{Plan how many measurements you need}
+Rearrange the same margin formula:
+\[
+n\ge\left(\frac{z_{\alpha/2}\sigma_X}{E}\right)^2.
+\]
+\begin{enumerate}
+\item Choose the confidence level and the \emph{desired} margin $E$.
+\item Insert the SD and critical value.
+\item Square the result, then round the sample count \emph{up}.
+\end{enumerate}
+\textbf{Example.} To get a 95\% margin of at most 2 MPa when $\sigma_X=20$ MPa:
+\[
+n\ge(1.96\times20/2)^2=384.16\quad\Rightarrow\quad n=385.
+\]
+\remember{Higher confidence makes a wider interval. More observations make it narrower. Halving the margin requires four times as many observations. If you use a pilot SD instead of a known SD, the planned count is an estimate.}
+
+\method{6}{Monte Carlo estimation}{Slides 70--72; Homework 6}
+\labelp{The idea}
+When a model has random inputs, one run gives one possible output. Run it many times and average the outputs to estimate their expected value.
+\[
+Y_i=g(\mathbf X^{(i)}),\qquad
+\theta=\E[g(\mathbf X)],\qquad
+\hat\theta_n=\frac1n\sum_{i=1}^nY_i.
+\]
+$\mathbf X^{(i)}$ is the input vector for run $i$; $g$ is the model; $Y_i$ is its output. The target $\theta$ is a fixed expected output. The number of runs $n$ plays the same role as sample size in a laboratory experiment.
+
+\labelp{The calculation steps}
+\begin{enumerate}
+\item Generate inputs independently across runs and record each output $Y_i$.
+\item Average the outputs to obtain $\hat\theta_n$.
+\item Compute the output sample SD $\hs_g$.
+\item Estimate $\SE\approx\hs_g/\sqrt n$.
+\item For many i.i.d. finite-variance runs, use $\hat\theta_n\pm1.96\hs_g/\sqrt n$ for an approximate 95\% CI.
+\end{enumerate}
+
+\labelp{Example}
+900 runs give $\hat\theta_n=7.60$ mm and $\hs_g=2.40$ mm.
+\[
+\SE\approx2.40/30=.0800\ \mathrm{mm},\qquad
+E=1.96(.08)=.1568\ \mathrm{mm}.
+\]
+The CI is $7.60\pm.1568=[7.4432,7.7568]$ mm. It describes uncertainty in the expected output, not the range of individual model outputs.
+
+\labelp{Plan precision and runtime}
+Use the output SD as a pilot estimate in the sample-size rule:
+\[
+n\ge\left(\frac{1.96\hs_g}{E}\right)^2.
+\]
+For $E=.05$ mm, this gives $(1.96\times2.4/.05)^2=8851.0464$, so use \textbf{8852 total runs}. If the first 900 took 3 minutes and time scales linearly:
+\[
+\text{total time}=3\frac{8852}{900}=29.51\text{ min},\quad
+\text{additional time}=29.51-3=26.51\text{ min}.
+\]
+\remember{Use the SD of the \emph{outputs}, not the inputs. Linearity of expectation explains unbiasedness; the LLN explains convergence of the average; the CLT explains the approximately normal error. The pilot SD makes planning approximate.}
+
+\method{7}{Set up and interpret a hypothesis test}{Slides 74--108; Homework 7--9}
+\labelp{The idea}
+A hypothesis test asks whether the data are unusual enough under a specified starting claim to reject that claim. It does not prove a claim true or false with certainty.
+
+\labelp{Use this same sequence for z, t, and ANOVA}
+\begin{enumerate}
+\item \textbf{Define the population parameter.} For example, $\mu$ is true mean lifetime, in hours. It is not the observed sample mean $\bar x$.
+\item \textbf{State $H_0$ and $H_1$.} The alternative $H_1$ describes the departure you want to detect.
+\item \textbf{Choose $\alpha$ and the direction before the data.} $\alpha$ is the planned false-alarm tolerance.
+\item \textbf{Choose the method from the design and SD information.} Ask: one sample, independent groups, or pairs? Known or estimated SD?
+\item \textbf{Calculate SE and the test statistic.} For z and t, subtract the null value from the estimate and divide by SE.
+\item \textbf{Use the null distribution.} Find a critical value or p-value using the correct tail and, for t or F, the correct df.
+\item \textbf{Decide and explain.} Reject if $p\le\alpha$; otherwise fail to reject. State the conclusion about the population in the problem's units and context.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{lll}
+Question & Hypotheses & Direction\\\hline
+Is the mean lower? & $H_0:\mu\ge\mu_0$; $H_1:\mu<\mu_0$ & Lower tail\\
+Is the mean higher? & $H_0:\mu\le\mu_0$; $H_1:\mu>\mu_0$ & Upper tail\\
+Is it different either way? & $H_0:\mu=\mu_0$; $H_1:\mu\ne\mu_0$ & Two tails
+\end{tabular}
+\end{center}
+
+\labelp{What the p-value actually means}
+Assume the null model is true. The p-value is the probability of a result at least as extreme as yours in the direction or directions named in $H_1$. A small p-value says your result is unusual under that null model.
+
+\textbf{Example interpretation.} A two-sided $p=.03$ means that, under the null model, about 3\% of repeated samples would produce a statistic at least as far from the null value in either direction. It does \emph{not} mean that $H_0$ has a 3\% probability of being true.
+
+\remember{``Fail to reject'' means insufficient evidence for $H_1$ at the chosen level. It does not mean the means are equal. Statistical significance also does not tell you whether an effect is large enough to matter in practice; inspect the estimated effect and its CI.}
+
+\method{8}{One-sample z test: population SD known}{Slides 81--101; Homework 8--9}
+\labelp{When to use it}
+You compare one population mean $\mu$ with a claimed value $\mu_0$, and population SD $\sigma_X$ is known. Observations should be independent, with a Gaussian sample mean exactly or by a justified approximation.
+\[
+Z=\frac{M_n-\mu_0}{\sigma_X/\sqrt n},\qquad
+z_{\rm obs}=\frac{\bar x-\mu_0}{\sigma_X/\sqrt n}.
+\]
+The numerator is the observed gap from the claim. The denominator is the typical sampling variation of a mean. The answer tells you how many SEs the sample mean is from the claim.
+
+\labelp{Example: test for a lifetime shortfall}
+Claimed mean: at least 1000 h. Given $\sigma_X=80$ h, $n=64$, $\bar x=982$ h. The buyer planned a lower-tail test at $\alpha=.05$.
+\begin{enumerate}
+\item Define $\mu$ = true population mean lifetime.
+\item State $H_0:\mu\ge1000$ versus $H_1:\mu<1000$.
+\item Compute $\SE=80/\sqrt{64}=10$ h.
+\item Compute $z_{\rm obs}=(982-1000)/10=-1.80$.
+\item Lower-tail p-value: $p=\Phi(-1.80)=1-.9641=.0359$.
+\item Since $.0359<.05$, reject. There is evidence that mean lifetime is below 1000 h.
+\end{enumerate}
+\textbf{Critical-value check.} The lower-tail cutoff is $-1.645$. Since $-1.80<-1.645$, the statistic lies in the rejection region. At $\alpha=.01$, the cutoff is $-2.326$ and this sample would fail to reject.
+
+\labelp{Choose the p-value formula to match the planned question}
+\[
+\begin{array}{ll}
+\text{Lower tail:} & p=\Phi(z_{\rm obs}),\\[3pt]
+\text{Upper tail:} & p=1-\Phi(z_{\rm obs}),\\[3pt]
+\text{Two tails:} & p=\Phi(-|z_{\rm obs}|)+1-\Phi(|z_{\rm obs}|).
+\end{array}
+\]
+For a two-sided calibration test, both readings too high and readings too low matter, so both tails count. The absolute value makes the formula work for either sign of $z_{\rm obs}$.
+\remember{Known SD means population $\sigma_X$ is supplied as known. A sample SD calculated from your observations is an estimate; that calls for a t method, not this known-SD formula.}
+
+\method{9}{Two-sample z test: both population SDs known}{Slides 102--105, 119; Homework 10}
+\labelp{When to use it}
+Two independent groups have known population SDs, and you want to compare their population means. Keep the subtraction direction consistent. Here group 1 is Standard and group 2 is New; use New minus Standard.
+\[
+D=\bar Y-\bar X,\qquad
+\SE_D=\sqrt{\sigma_2^2/n_2+\sigma_1^2/n_1}.
+\]
+Independent samples have zero covariance, so their mean variances \emph{add}, even though the means are subtracted. Under equal means, $\E[D]=0$ and $D/\SE_D\sim N(0,1)$ when the group means are Gaussian.
+
+\labelp{Example: two coatings}
+\begin{center}
+\begin{tabular}{lrrr}
+Group & $n$ & Observed mean (h) & Known population SD (h)\\\hline
+Standard (1) & 25 & $\bar x=80$ & $\sigma_1=12$\\
+New (2) & 25 & $\bar y=92$ & $\sigma_2=16$
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item State $H_0:\mu_2-\mu_1=0$ versus $H_1:\mu_2-\mu_1\ne0$, at $\alpha=.05$.
+\item Difference: $d=92-80=12$ h.
+\item SE: $\SE_D=\sqrt{16^2/25+12^2/25}=\sqrt{16}=4$ h.
+\item Statistic: $z_{\rm obs}=12/4=3$.
+\item Two-tail area: $p=2[1-\Phi(3)]=2(1-.9987)=.0026$ from the rounded table. A more precise calculation gives .00270.
+\item Reject. The mean lifetime differs; the estimated New-minus-Standard effect is positive.
+\end{enumerate}
+
+\labelp{Describe the effect with a confidence interval}
+\[
+\mathrm{CI}_{95\%}\text{ for }\mu_2-\mu_1
+=12\pm1.96(4)=[4.16,19.84]\text{ h}.
+\]
+The interval excludes zero, agreeing with the two-sided test. It estimates how much larger the New mean is, rather than only reporting significance.
+
+\labelp{If the problem asks for a figure}
+Plot the two means, label lifetime in hours, start bar axes at zero, and state $n=25$ per group. If asked for SD whiskers, use $\pm12$ and $\pm16$ h. Add a comparison bracket and label $p=.003$ if reporting three decimals. State ``two-sided independent-samples z test'' in the caption.
+\remember{Overlapping SD whiskers do not contradict a significant test. SD describes individual variation; the test uses the smaller SE of the \emph{difference of means}.}
+
+\method{10}{Type I error, Type II error, and power}{Slides 106--108; Homework 7 and 11}
+\labelp{The idea}
+A test can make two different mistakes. A Type I error is a false alarm: reject a true $H_0$. A Type II error is a miss: fail to reject when the specified alternative is true. Power is the probability of detecting that alternative.
+\[
+\alpha=P(\text{reject at the null boundary}),\quad
+\beta=P_{\mu_1}(\text{fail to reject}),\quad\text{power}=1-\beta.
+\]
+$\mu_1$ here is a specified true alternative mean, not ``group 1'' from a two-group test. You cannot calculate a single numerical power without choosing a true alternative.
+
+\labelp{Example: reuse the lower-tail lifetime test}
+The original design has $\mu_0=1000$ h, $\sigma_X=80$ h, $n=64$, $\SE=10$ h, and $\alpha=.05$.
+\begin{enumerate}
+\item \textbf{Find the rejection cutoff under the null.} Reject if
+\[
+\bar x<c,\qquad c=\mu_0-z_\alpha\SE=1000-1.645(10)=983.55\text{ h}.
+\]
+\item \textbf{Type I error.} At $\mu=1000$, incorrectly declare a shortfall when $\bar X<983.55$. Its probability is approximately .05; it is smaller for null means above 1000.
+\item \textbf{Specify a real shortfall.} Suppose true mean lifetime is $\mu_1=970$ h. Keep the rejection cutoff at 983.55; do not recenter it at 970.
+\item \textbf{Find the miss event.} We miss the shortfall if $\bar X\ge983.55$ under the 970-hour population:
+\[
+\beta=1-\Phi\!\left(\frac{983.55-970}{10}\right)
+=1-\Phi(1.355)\approx.0877.
+\]
+\item \textbf{Find power.} $1-.0877=.9123$, or about 91.2\%.
+\end{enumerate}
+Using table values at 1.35 and 1.36 gives $.0869<\beta<.0885$; that bound is sufficient if an exact value is not available.
+
+\textbf{For an upper-tail test:} reject when $\bar x>c=\mu_0+z_\alpha\SE$. The miss is on the left, so $\beta=\Phi((c-\mu_1)/\SE)$ instead. The same sequence applies: null cutoff first, alternative probability second.
+
+\labelp{How design choices change the result}
+Lowering $\alpha$ to .01 gives $c=1000-2.326(10)=976.74$ h. At the same true mean 970, $\beta=1-\Phi(.674)\approx.2502$, so power is about .7498. Fewer false alarms now come with more missed shortfalls.
+
+\remember{At fixed $\alpha$ and fixed true effect, increasing $n$ reduces SE and increases power. $\beta$ is not $1-\alpha$. The sampling distribution used for power is centered at the \emph{alternative}, while the cutoff was chosen using the null.}
+
+\method{11}{One-sample t test: population SD unknown}{Slides 110--114, 119; lecture extension supporting Homework 12--13}
+\labelp{The idea and when to use it}
+Use this for one population mean when you estimate SD from the sample. Replace the known $\sigma_X$ by $\hs$. Because the denominator now varies from sample to sample, use a t distribution rather than an exact standard normal distribution.
+\[
+T=\frac{M_n-\mu_0}{\hs/\sqrt n}\sim t_\phi\text{ under }H_0,
+\qquad\phi=n-1.
+\]
+This is exact for independent Gaussian observations. For other distributions it is an approximation whose quality depends on sample size, shape, and outliers. Degrees of freedom tell you which t curve and table row to use.
+
+\labelp{Example: test a mean strength}
+Given $n=9$, $\bar x=52$ MPa, and $\hs=3$ MPa, test $H_0:\mu=50$ versus $H_1:\mu\ne50$ at $\alpha=.05$.
+\begin{enumerate}
+\item Estimate SE: $\hs/\sqrt n=3/3=1$ MPa.
+\item Calculate $t_{\rm obs}=(52-50)/1=2$.
+\item Find df: $\phi=9-1=8$.
+\item For a two-sided .05 test, use the \emph{one-tail} .025 column: $t_{.025,8}=2.306$.
+\item Compare: $|2|<2.306$, so fail to reject. There is insufficient evidence of a population mean different from 50 MPa at .05.
+\end{enumerate}
+\textbf{p-value bound.} The df-8 row gives $t_{.05,8}=1.860$ and $t_{.025,8}=2.306$. Because $1.860<2<2.306$, one-tail area is between .025 and .05. Double it: $.05<p_{\rm two}<.10$.
+
+\labelp{The matching t confidence interval}
+\[
+\bar x\pm t_{\alpha/2,n-1}\frac{\hs}{\sqrt n}
+=52\pm2.306(1)=[49.694,54.306]\text{ MPa}.
+\]
+It includes 50, agreeing with the test. Compared with a z interval using the same SE, the t interval is wider because its critical value allows for estimating the SD.
+
+\remember{A t-table heading may give one-tail or two-tail probabilities. Check the heading before choosing a column. Do not divide $\hs$ by $n$; the denominator is $\sqrt n$.}
+
+\method{12}{Welch t test: independent groups}{Slides 115 and 119; Homework 12}
+\labelp{When to use it}
+Compare two independent population means when SDs are estimated and equal population variances are not assumed. This is the slides' default two-sample t method. Let $\mu_1-\mu_2$ be the target; observed means are $\bar x,\bar y$.
+For the small-sample example below, assume Gaussian populations without severe outliers.
+\[
+a=\frac{\hs_1^2}{n_1},\quad b=\frac{\hs_2^2}{n_2},\quad
+\SE=\sqrt{a+b},\quad t_W=\frac{\bar x-\bar y}{\sqrt{a+b}}
+\]
+for a zero null difference. Estimate the t degrees of freedom with
+\[
+\phi=\frac{(a+b)^2}{a^2/(n_1-1)+b^2/(n_2-1)}.
+\]
+
+\labelp{Example: suppliers A and B}
+\begin{center}
+\begin{tabular}{lrrr}
+Supplier & $n$ & Observed mean (MPa) & Estimated SD (MPa)\\\hline
+A (1) & 8 & $\bar x=107$ & $\hs_1=4$\\
+B (2) & 12 & $\bar y=100$ & $\hs_2=10$
+\end{tabular}
+\end{center}
+Test $H_0:\mu_1-\mu_2=0$ against $H_1:\mu_1-\mu_2\ne0$, at .05.
+\begin{enumerate}
+\item Compute mean-variance pieces: $a=4^2/8=2$; $b=10^2/12=8.33333$.
+\item Add and square-root: $\SE=\sqrt{10.33333}=3.21455$ MPa.
+\item Divide the observed gap by SE: $t_W=7/3.21455=2.17760$.
+\item Compute df: $\phi=(10.33333)^2/[2^2/7+(8.33333)^2/11]=15.50975$.
+\item For this hand-table example, use the next lower integer, df 15. The two-sided .05 critical value is $t_{.025,15}=2.131$.
+\item Since $2.17760>2.131$, reject. There is evidence of different population mean strengths; A's estimated mean is higher.
+\end{enumerate}
+\labelp{Confidence interval and p-value bound}
+\[
+(\bar x-\bar y)\pm t_{.025,15}\SE
+=7\pm2.131(3.21455)=[.14979,13.85021]\text{ MPa}.
+\]
+At df 15, $t_{.01}=2.602$. Since $2.131<|t_W|<2.602$, the two-sided bound is $.02<p<.05$. Unrounded-df numerical check: $p\approx.04525$.
+\remember{Square each SD before dividing by its sample size. Welch df is approximate and can be noninteger. The independent-groups formula is not appropriate for naturally paired observations.}
+
+\method{13}{Pooled (Student) t test}{Slides 115 and 119; Homework 12}
+\labelp{When to use it}
+The groups are independent and Gaussian, and equal \emph{population} variances are justified. Pooling means combining the two sample variances into one estimate of that common variance.
+\[
+\hs_p^2=\frac{(n_1-1)\hs_1^2+(n_2-1)\hs_2^2}{n_1+n_2-2}.
+\]
+The weights $n_i-1$ give larger samples more influence. Then
+\[
+\SE=\hs_p\sqrt{1/n_1+1/n_2},\qquad
+t_p=\frac{\bar x-\bar y}{\SE},\qquad\phi=n_1+n_2-2
+\]
+for a zero null difference. The matching CI is $(\bar x-\bar y)\pm t_{\alpha/2,\phi}\SE$.
+
+\labelp{Comparison example: use the same suppliers}
+For teaching comparison only, impose equal variances on the page-13 data: $n_1=8$, $n_2=12$, $\hs_1=4$, $\hs_2=10$, mean difference 7 MPa.
+\begin{enumerate}
+\item Combine variances:
+\[
+\hs_p^2=\frac{7(4^2)+11(10^2)}{18}=\frac{1212}{18}=67.33333\text{ MPa}^2.
+\]
+\item Square-root for pooled SD: $\hs_p=\sqrt{67.33333}=8.20569$ MPa.
+\item Compute $\SE=8.20569\sqrt{1/8+1/12}=3.74537$ MPa.
+\item Compute $t_p=7/3.74537=1.86898$; df $\phi=18$.
+\item At .05 two-sided, $t_{.025,18}=2.101$. Since $1.86898<2.101$, fail to reject. The table gives $.05<p<.10$ because $t_{.05,18}=1.734$.
+\end{enumerate}
+\textbf{CI check.} $7\pm2.101(3.74537)\approx[-.86902,14.86902]$ MPa, which includes zero.
+
+\labelp{Why the pooled and Welch decisions differ here}
+Pooling changes the SE and df. In this example the pooled SE is larger, so its statistic is smaller. Welch rejects at .05; pooled does not. The sample SDs 4 and 10 make the common-variance assumption questionable, and it was not assumed in the problem. Welch is the primary analysis here.
+\remember{Do not choose whichever test gives the result you want. Choose by the design and assumptions. Similar sample SDs do not prove equal population variances; different sample SDs do not alone prove unequal population variances.}
+
+\method{14}{Paired t test: analyze the differences}{Slides 116--119; Homework 13}
+\labelp{When to use it}
+The same unit is measured twice, or each unit has a natural match. The two observations inside one pair may depend on each other. Different pairs should be independent. The slides define
+\[
+D_i=Y_i-X_i,\qquad\mu_D=\mu_2-\mu_1.
+\]
+With before/after data, let $X_i$ be before and $Y_i$ after. Then a positive difference means an increase. Other directions are valid if you define and keep them consistently.
+
+\labelp{The calculation steps}
+\begin{enumerate}
+\item Subtract within each pair to get $d_i=y_i-x_i$.
+\item Find $\bar d=\sum_i d_i/n$, the mean difference.
+\item Find $\hs_D^2=\sum_i(d_i-\bar d)^2/(n-1)$, then $\hs_D=\sqrt{\hs_D^2}$.
+\item Use the \emph{difference} SD in $\SE=\hs_D/\sqrt n$.
+\item For $H_0:\mu_D=0$, calculate $t_{\rm obs}=\bar d/\SE$ and use df $\phi=n-1$.
+\end{enumerate}
+
+\labelp{Example: six after-minus-before differences}
+\[
+1,\quad2,\quad0,\quad3,\quad2,\quad4\ \text{MPa}.
+\]
+Their mean is $\bar d=12/6=2$ MPa. Squared deviations from 2 sum to $1+0+4+1+0+4=10$ MPa$^2$.
+\[
+\hs_D^2=10/5=2,\quad\hs_D=\sqrt2=1.41421,\quad
+\SE=\frac{\sqrt2}{\sqrt6}=.57735\text{ MPa}.
+\]
+\[
+t_{\rm obs}=2/.57735=3.46410,\qquad\phi=5.
+\]
+Test $H_0:\mu_D=0$ against $H_1:\mu_D\ne0$ at .05. The critical value is $t_{.025,5}=2.571$. Reject because $3.46410>2.571$. Using $t_{.01,5}=3.365$ and $t_{.005,5}=4.032$ gives $.01<p_{\rm two}<.02$.
+
+\labelp{Confidence interval and conclusion}
+\[
+\bar d\pm t_{.025,5}\frac{\hs_D}{\sqrt n}
+=2\pm2.571(.57735)=[.51563,3.48437]\text{ MPa}.
+\]
+There is evidence of a positive mean after-minus-before change. The estimated average increase is 2 MPa.
+\remember{$n$ is the number of pairs, not twice that count. For a small sample, the Gaussian assumption concerns the \emph{differences}. Equal sample sizes by themselves do not make a design paired.}
+
+\method{15}{One-way ANOVA: what the equations measure}{Slides 121--127; Homework 14}
+\labelp{The idea and when to use it}
+Use one-way ANOVA to compare three or more population means for one factor, such as supplier or treatment. Instead of running many separate t tests, ask one global question:
+\[
+H_0:\mu_1=\mu_2=\cdots=\mu_k,\qquad
+H_1:\text{at least one mean differs}.
+\]
+The model is $Y_{ij}=\mu_i+\varepsilon_{ij}$. $i$ identifies a group; $j$ identifies an observation in that group. Assume independent Gaussian errors with the same population variance in every group.
+\figurep{anova_parts}{.57}
+\labelp{Read the equations as four simple operations}
+\begin{enumerate}
+\item \textbf{Find the weighted grand mean.} With $N=\sum_i n_i$ total observations:
+\[
+\bar Y=\frac{\sum_i n_i\bar Y_i}{N}.
+\]
+Multiply each group mean by that group's count, add, then divide by the total count. Do not simply average group means when counts differ.
+\item \textbf{Measure spread inside groups.}
+\[
+SS_{\rm Within}=\sum_i\sum_j(Y_{ij}-\bar Y_i)^2
+=\sum_i(n_i-1)\hs_i^2.
+\]
+Each observation is compared with its \emph{own group mean}. This measures within-group noise.
+\item \textbf{Measure separation between groups.}
+\[
+SS_{\rm Between}=\sum_i n_i(\bar Y_i-\bar Y)^2.
+\]
+Each group mean is compared with the \emph{grand mean}, weighted by its count.
+\item \textbf{Put them on comparable scales, then divide.}
+\[
+MS_{\rm Within}=\frac{SS_{\rm Within}}{N-k},\quad
+MS_{\rm Between}=\frac{SS_{\rm Between}}{k-1},\quad
+F=\frac{MS_{\rm Between}}{MS_{\rm Within}}.
+\]
+Each ``mean square'' is a sum of squares divided by its df. A large ratio means group means are separated relative to the noise inside groups.
+\end{enumerate}
+
+\method{15 continued}{One-way ANOVA: a complete small example}{Slides 124--129; Homework 14}
+\begin{center}
+\begin{tabular}{lrlrr}
+Group & $n_i$ & Strengths (MPa) & Mean $\bar Y_i$ & Variance $\hs_i^2$\\\hline
+A & 3 & 8, 10, 12 & 10 & 4\\
+B & 4 & 10, 12, 14, 12 & 12 & $8/3$\\
+C & 3 & 14, 16, 18 & 16 & 4
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item \textbf{Count and average.} $k=3$, $N=10$, and
+\[
+\bar Y=[3(10)+4(12)+3(16)]/10=12.6\text{ MPa}.
+\]
+\item \textbf{Within-group sum of squares.} Each group has squared deviations summing to 8, so
+\[
+SS_{\rm Within}=2(4)+3(8/3)+2(4)=24\text{ MPa}^2.
+\]
+\item \textbf{Between-group sum of squares.}
+\[
+\begin{aligned}
+SS_{\rm Between}&=3(10-12.6)^2+4(12-12.6)^2+3(16-12.6)^2\\
+&=20.28+1.44+34.68=56.4\text{ MPa}^2.
+\end{aligned}
+\]
+\item \textbf{Divide each SS by its own df.}
+\[
+MS_{\rm Within}=24/(10-3)=24/7=3.42857,\quad
+MS_{\rm Between}=56.4/(3-1)=28.2.
+\]
+\item \textbf{Calculate F.} $F_{\rm obs}=28.2/(24/7)=8.225$. Its null reference is $F_{2,7}$: between df first, within df second.
+\item \textbf{Use the upper-tail F table.} At $\alpha=.05$, $F_{.05}(2,7)=4.737$. Since $8.225>4.737$, reject. Also $F_{.01}(2,7)=9.547$, so $.01<p<.05$.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+Source & SS & df & MS & F\\\hline
+Between & 56.4 & 2 & 28.2 & 8.225\\
+Within & 24.0 & 7 & 3.42857 &\\
+Total & 80.4 & 9 & &
+\end{tabular}
+\end{center}
+\textbf{Conclusion.} There is evidence that not all population mean strengths are equal. ANOVA does not establish that every pair differs or identify which pairs differ. Use adjusted follow-up comparisons, such as Tukey's test, for that question.
+
+\remember{Always divide \emph{between by within}. F is nonnegative and this test uses only the upper tail; do not double its p-value. Check $SS_{\rm Total}=SS_{\rm Between}+SS_{\rm Within}$ and total df $N-1$.}
+
+\method{16}{Supporting ideas and a final checklist}{Probability: slides 13--25; LLN/CLT: 37--39; lecture support}
+\labelp{Expectation, conditioning, and independence}
+For a discrete random variable, expected value is a probability-weighted average:
+\[
+\E[g(X)]=\sum_x g(x)p_X(x).
+\]
+If $X$ is continuous with density $f_X$, replace the sum by $\int g(x)f_X(x)\,dx$. Probability is area under a density, not the density height at a point.
+
+\textbf{Conditional probability} restricts attention to an event that happened, then rescales:
+\[
+P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)>0.
+\]
+Example: if $P(A\cap B)=.30$ and $P(B)=.40$, then $P(A\mid B)=.75$. The denominator is the event you are told to condition on.
+
+\textbf{For a joint probability table:} sum a row or column to get a marginal. Independence requires $p_{X,Y}(x,y)=p_X(x)p_Y(y)$ for every pair. One failed equality is enough to show dependence. To get $\E[XY]$, multiply each cell probability by that cell's $xy$, then add.
+
+\labelp{What the LLN and CLT each tell you}
+\textbf{LLN:} as you average more i.i.d. observations, the average approaches the true mean. This explains why repeated simulation helps estimate an expectation.
+
+\textbf{CLT:} for i.i.d. finite-variance observations with $\sigma_X>0$, the standardized sampling error approaches a standard normal distribution:
+\[
+\frac{M_n-\mu}{\sigma_X/\sqrt n}\ \approx\ N(0,1)\text{ for large }n.
+\]
+This explains normal-based uncertainty intervals for large samples. Neither result says that individual observations turn Gaussian. A fixed cutoff such as $n=30$ does not automatically overcome extreme skewness or outliers.
+
+\labelp{Before you finish any calculation}
+\begin{enumerate}
+\item Have I defined the population parameter and the subtraction direction?
+\item Are observations independent, or should I work with paired differences?
+\item Is the population SD known, or am I using an estimate $\hs$?
+\item Did I use SE of the \emph{estimate}, rather than SD of individual data?
+\item Did I choose the right tail, table heading, and df?
+\item Does the conclusion say what the population evidence supports?
+\end{enumerate}
+
+{\small\textbf{Reading notes.} Sources: \texttt{20261015\_to\_20261029\_Statistics-1.pdf} and \texttt{Solutions\_Statistics\_Homework.pdf}. This guide uses $\hs$ and $\phi$ as in the slides. Formula explanations and new examples are simplified for study. Two source details are corrected: $\hs^2$ is unbiased but $\hs$ generally is not; two-sided critical tails total $\alpha$, with $\alpha/2$ in each tail. The pooled-test example is an assumption comparison, not a recommendation to pool the unequal-SD supplier data.}
+\end{document}
